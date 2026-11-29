@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { LandingPage } from './components/landing/LandingPage';
 import { MobileFrame } from './components/MobileFrame';
 import { OnboardingView } from './components/OnboardingView';
 import { HomeDashboardView } from './components/HomeDashboardView';
@@ -24,10 +25,17 @@ import {
   publishToNostrRelays,
 } from './services/nostr';
 import { fetchLiveBitcoinState, createLightningInvoice } from './services/lightning';
+import { ArrowLeft, ExternalLink, Smartphone, Globe, Radio } from 'lucide-react';
 
 export function App() {
-  // Navigation & View States
-  const [isOnboarded, setIsOnboarded] = useState(false);
+  // Page Mode: 'landing' (VERTEX-style Marketing Showcase) or 'app' (Mobile Phone App)
+  const [pageView, setPageView] = useState<'landing' | 'app'>('landing');
+
+  // Currency Selector
+  const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'SATS'>('XOF');
+
+  // Navigation & View States within App
+  const [isOnboarded, setIsOnboarded] = useState(true); // Default to dashboard for instant exploration
   const [activeTab, setActiveTab] = useState<'home' | 'circles' | 'cards' | 'profile'>('home');
   const [selectedDialect, setSelectedDialect] = useState<Dialect>('wolof');
 
@@ -59,10 +67,7 @@ export function App() {
 
   // Payment completed via Voice or Ramp
   const handlePaymentSuccess = async (amount: number, circleName: string) => {
-    // Generate cryptographic lightning invoice & payment hash
     const invoice = await createLightningInvoice(amount, `Contribution to ${circleName}`);
-
-    // Create & sign real Nostr event
     const identity = getOrCreateNostrIdentity();
     const event = await createContributionEvent(
       selectedCircle.id,
@@ -72,7 +77,6 @@ export function App() {
       identity
     );
 
-    // Broadcast to live relays in background
     publishToNostrRelays(event);
 
     const newTx: Transaction = {
@@ -132,138 +136,170 @@ export function App() {
   };
 
   return (
-    <div className="relative">
-      {/* Top Banner for Judges & Desktop Users */}
-      <div className="hidden md:flex fixed top-3 left-1/2 -translate-x-1/2 z-50 bg-[#111A14]/95 backdrop-blur-md px-5 py-2 rounded-full border border-lime-neon/40 shadow-2xl items-center space-x-3 text-xs text-white">
-        <span className="font-extrabold text-lime-neon flex items-center space-x-1">
-          <span>⚡ KWEZE Prototype:</span>
-        </span>
-        <button
-          onClick={() => setIsOnboarded(false)}
-          className={`px-3 py-1 rounded-full font-bold transition-all ${
-            !isOnboarded ? 'bg-lime-neon text-forest-900' : 'bg-white/10 hover:bg-white/20'
-          }`}
-        >
-          1. Onboarding
-        </button>
-        <button
-          onClick={() => {
-            setIsOnboarded(true);
-            setActiveTab('home');
-          }}
-          className={`px-3 py-1 rounded-full font-bold transition-all ${
-            isOnboarded && activeTab === 'home'
-              ? 'bg-lime-neon text-forest-900'
-              : 'bg-white/10 hover:bg-white/20'
-          }`}
-        >
-          2. Home Dashboard
-        </button>
-        <button
-          onClick={() => {
-            setIsOnboarded(true);
-            setActiveTab('circles');
-          }}
-          className={`px-3 py-1 rounded-full font-bold transition-all ${
-            isOnboarded && activeTab === 'circles'
-              ? 'bg-lime-neon text-forest-900'
-              : 'bg-white/10 hover:bg-white/20'
-          }`}
-        >
-          3. Transactions & Chart
-        </button>
-        <button
-          onClick={() => setIsVoiceOpen(true)}
-          className="px-3 py-1 rounded-full font-bold bg-lime-neon/20 text-lime-neon hover:bg-lime-neon hover:text-forest-900 border border-lime-neon/30 transition-all"
-        >
-          🎙️ Live Voice AI
-        </button>
-        <button
-          onClick={() => setIsInspectorOpen(true)}
-          className="px-3.5 py-1 rounded-full font-black bg-lime-neon text-forest-900 shadow-neon hover:bg-lime-hover transition-all flex items-center space-x-1"
-        >
-          <span>🔍 Protocol Inspector</span>
-        </button>
+    <div className="min-h-screen bg-[#F6F7F0] text-[#111A14]">
+      {/* Top Controller Bar for Hackathon Judges & Desktop Users */}
+      <div className="sticky top-0 z-50 bg-[#0C1E17] text-white py-2 px-4 border-b border-forest-800/50 flex items-center justify-between shadow-md text-xs">
+        <div className="flex items-center space-x-2">
+          <span className="font-black text-[#D6F830] tracking-wider uppercase flex items-center space-x-1">
+            <span>⚡ KWEZE</span>
+          </span>
+          <span className="text-gray-400 hidden sm:inline">•</span>
+          <span className="text-gray-300 font-medium hidden sm:inline">
+            Dakar Bitcoin Hack 2026 Prototype
+          </span>
+        </div>
+
+        {/* View Switcher: Landing Page vs Mobile App */}
+        <div className="flex items-center space-x-1 bg-white/10 p-1 rounded-full border border-white/15">
+          <button
+            onClick={() => setPageView('landing')}
+            className={`px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 ${
+              pageView === 'landing'
+                ? 'bg-[#D6F830] text-[#0C231E] shadow-sm'
+                : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>Showcase Website</span>
+          </button>
+
+          <button
+            onClick={() => setPageView('app')}
+            className={`px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 ${
+              pageView === 'app'
+                ? 'bg-[#D6F830] text-[#0C231E] shadow-sm'
+                : 'text-gray-300 hover:text-white'
+            }`}
+          >
+            <Smartphone className="w-3.5 h-3.5" />
+            <span>Mobile App</span>
+          </button>
+        </div>
+
+        {/* Protocol Inspector Shortcut */}
+        <div className="flex items-center space-x-2">
+          <button
+            onClick={() => setIsInspectorOpen(true)}
+            className="px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-[#D6F830] font-bold text-[11px] border border-[#D6F830]/30 transition-all flex items-center space-x-1"
+          >
+            <Radio className="w-3 h-3 text-[#D6F830] animate-pulse" />
+            <span>Inspector</span>
+          </button>
+        </div>
       </div>
 
-      <MobileFrame>
-        {/* Real-time Notification Banner */}
-        {bannerNotice && (
-          <div className="sticky top-10 z-40 mx-4 mb-2 bg-forest-900 text-lime-neon text-xs font-bold px-4 py-2.5 rounded-2xl shadow-card flex items-center justify-between border border-lime-neon/30 animate-in fade-in duration-200">
-            <span>{bannerNotice}</span>
+      {/* Main View Router */}
+      {pageView === 'landing' ? (
+        <LandingPage
+          onLaunchApp={() => setPageView('app')}
+          onOpenVoice={() => {
+            setPageView('app');
+            setIsVoiceOpen(true);
+          }}
+          onOpenInspector={() => setIsInspectorOpen(true)}
+          activeCurrency={activeCurrency}
+          onChangeCurrency={setActiveCurrency}
+        />
+      ) : (
+        /* Mobile App View (With Option to return to landing) */
+        <div className="py-6 px-3 flex flex-col items-center">
+          <div className="w-full max-w-[420px] mb-3 flex items-center justify-between text-xs font-bold text-gray-600">
             <button
-              onClick={() => setBannerNotice(null)}
-              className="text-white/60 hover:text-white text-xs ml-2"
+              onClick={() => setPageView('landing')}
+              className="flex items-center space-x-1 hover:text-black transition-colors"
             >
-              ✕
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back to Showcase Website</span>
+            </button>
+            <button
+              onClick={() => setIsInspectorOpen(true)}
+              className="text-forest-800 hover:underline flex items-center space-x-1"
+            >
+              <span>Inspect Protocol</span>
+              <ExternalLink className="w-3 h-3" />
             </button>
           </div>
-        )}
 
-        {/* View Routing */}
-        {!isOnboarded ? (
-          <OnboardingView
-            onComplete={() => setIsOnboarded(true)}
-            selectedDialect={selectedDialect}
-            onSelectDialect={setSelectedDialect}
-          />
-        ) : (
-          <>
-            {activeTab === 'home' && (
-              <HomeDashboardView
-                circles={circles}
-                selectedCircle={selectedCircle}
-                onSelectCircle={setSelectedCircle}
-                onOpenVoice={() => setIsVoiceOpen(true)}
-                onOpenRamp={(mode) => {
-                  setRampMode(mode);
-                  setIsRampOpen(true);
-                }}
-                onOpenAnalytics={() => setActiveTab('circles')}
-                onOpenBallot={() => setIsBallotOpen(true)}
-                onOpenSwap={() => setIsSwapOpen(true)}
-              />
+          <MobileFrame>
+            {/* Real-time Notification Banner */}
+            {bannerNotice && (
+              <div className="sticky top-10 z-40 mx-4 mb-2 bg-forest-900 text-lime-neon text-xs font-bold px-4 py-2.5 rounded-2xl shadow-card flex items-center justify-between border border-lime-neon/30 animate-in fade-in duration-200">
+                <span>{bannerNotice}</span>
+                <button
+                  onClick={() => setBannerNotice(null)}
+                  className="text-white/60 hover:text-white text-xs ml-2"
+                >
+                  ✕
+                </button>
+              </div>
             )}
 
-            {activeTab === 'circles' && (
-              <CircleAnalyticsView
-                circle={selectedCircle}
-                transactions={transactions}
-                onBack={() => setActiveTab('home')}
-                onOpenBallot={() => setIsBallotOpen(true)}
-                onOpenRamp={(mode) => {
-                  setRampMode(mode);
-                  setIsRampOpen(true);
-                }}
-              />
-            )}
-
-            {activeTab === 'cards' && (
-              <CardsVaultView
-                circles={circles}
-                onOpenRamp={(mode) => {
-                  setRampMode(mode);
-                  setIsRampOpen(true);
-                }}
-              />
-            )}
-
-            {activeTab === 'profile' && (
-              <ProfileView
+            {/* View Routing inside Mobile App */}
+            {!isOnboarded ? (
+              <OnboardingView
+                onComplete={() => setIsOnboarded(true)}
                 selectedDialect={selectedDialect}
                 onSelectDialect={setSelectedDialect}
               />
-            )}
+            ) : (
+              <>
+                {activeTab === 'home' && (
+                  <HomeDashboardView
+                    circles={circles}
+                    selectedCircle={selectedCircle}
+                    onSelectCircle={setSelectedCircle}
+                    onOpenVoice={() => setIsVoiceOpen(true)}
+                    onOpenRamp={(mode) => {
+                      setRampMode(mode);
+                      setIsRampOpen(true);
+                    }}
+                    onOpenAnalytics={() => setActiveTab('circles')}
+                    onOpenBallot={() => setIsBallotOpen(true)}
+                    onOpenSwap={() => setIsSwapOpen(true)}
+                  />
+                )}
 
-            {/* Bottom Nav Bar with Floating Voice Button */}
-            <BottomNavBar
-              activeTab={activeTab}
-              onSelectTab={setActiveTab}
-              onOpenVoice={() => setIsVoiceOpen(true)}
-            />
-          </>
-        )}
-      </MobileFrame>
+                {activeTab === 'circles' && (
+                  <CircleAnalyticsView
+                    circle={selectedCircle}
+                    transactions={transactions}
+                    onBack={() => setActiveTab('home')}
+                    onOpenBallot={() => setIsBallotOpen(true)}
+                    onOpenRamp={(mode) => {
+                      setRampMode(mode);
+                      setIsRampOpen(true);
+                    }}
+                  />
+                )}
+
+                {activeTab === 'cards' && (
+                  <CardsVaultView
+                    circles={circles}
+                    onOpenRamp={(mode) => {
+                      setRampMode(mode);
+                      setIsRampOpen(true);
+                    }}
+                  />
+                )}
+
+                {activeTab === 'profile' && (
+                  <ProfileView
+                    selectedDialect={selectedDialect}
+                    onSelectDialect={setSelectedDialect}
+                  />
+                )}
+
+                {/* Bottom Nav Bar with Floating Voice Button */}
+                <BottomNavBar
+                  activeTab={activeTab}
+                  onSelectTab={setActiveTab}
+                  onOpenVoice={() => setIsVoiceOpen(true)}
+                />
+              </>
+            )}
+          </MobileFrame>
+        </div>
+      )}
 
       {/* Global Interactive Modals */}
       <VoiceAssistantModal
