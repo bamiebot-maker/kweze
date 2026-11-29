@@ -125,14 +125,14 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
                 <div className="w-7 h-5 bg-[#C9B037]/80 rounded-md border border-[#8C7B26]/30 flex items-center justify-center">
                   <div className="w-5 h-3 border border-amber-900/30 rounded-sm"></div>
                 </div>
-                <span className="text-[11px] font-semibold text-teal-950/80">Nostr NIP-33 Vault</span>
+                <span className="text-[11px] font-semibold text-teal-950/80">Soroban Smart Escrow</span>
               </div>
               <h4 className="text-base font-extrabold text-teal-950 leading-tight">
                 {selectedCircle.name}
               </h4>
               <p className="text-xs font-bold text-teal-900 mt-0.5">
                 Pot: {selectedCircle.totalPot.toLocaleString()} CFA{' '}
-                <span className="text-[10px] font-medium text-teal-800">(≈ 369k sats)</span>
+                <span className="text-[10px] font-medium text-teal-800">(≈ $820 USDC)</span>
               </p>
             </div>
 
@@ -155,26 +155,26 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
             </div>
           </div>
 
-          {/* Card 2: Deep Forest Green Lightning Card */}
+          {/* Card 2: Deep Forest Green Stellar Card */}
           <div
             onClick={() => onOpenRamp('deposit')}
             className="flex-shrink-0 w-[275px] h-[175px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="flex items-start justify-between">
               <span className="text-xs font-bold text-lime-neon uppercase tracking-wide">
-                Bitcoin Reserve
+                Stellar Reserve
               </span>
-              <Zap className="w-4 h-4 text-lime-neon" />
+              <Sparkles className="w-4 h-4 text-lime-neon" />
             </div>
 
             <div className="my-auto">
-              <span className="text-[11px] text-gray-300">Self-Custodial Vault</span>
-              <h4 className="text-2xl font-black text-white tracking-tight">185,420 sats</h4>
-              <span className="text-xs font-medium text-lime-neon">≈ 251,000 CFA • $168 USD</span>
+              <span className="text-[11px] text-gray-300">Soroban Smart Escrow</span>
+              <h4 className="text-2xl font-black text-white tracking-tight">$1,250 USDC</h4>
+              <span className="text-xs font-medium text-lime-neon">≈ 762,500 CFA • Zero Devaluation</span>
             </div>
 
             <div className="flex items-center justify-between text-[11px] text-gray-300 border-t border-white/10 pt-1">
-              <span>aissatou@kweze.cash</span>
+              <span>⭐ aissatou.stellar</span>
               <span className="bg-lime-neon/20 text-lime-neon px-2 py-0.5 rounded-full font-bold text-[10px]">
                 Active
               </span>
