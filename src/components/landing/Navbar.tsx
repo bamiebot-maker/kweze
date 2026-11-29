@@ -24,7 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all select-none">
       <div className="max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
-        {/* Brand Logo - Bold geometric uppercase matching VERTEX */}
+        {/* Brand Logo - Bold geometric uppercase */}
         <div className="flex items-center space-x-10">
           <a
             href="#"
@@ -36,15 +36,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </a>
 
-          {/* Clean Production Desktop Navigation Links (Matches VERTEX exactly) */}
+          {/* Clean Production Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center space-x-8 text-[13px] font-bold text-[#4A5568]">
-            <a href="#circles" className="hover:text-[#0C1E17] transition-colors">
-              Home
-            </a>
             <a href="#circles" className="hover:text-[#0C1E17] transition-colors">
               Circles
             </a>
-            <a href="#how-it-works" className="hover:text-[#0C1E17] transition-colors">
+            <a href="#compare" className="hover:text-[#0C1E17] transition-colors">
               Compare
             </a>
             <a href="#benefits" className="hover:text-[#0C1E17] transition-colors">
@@ -57,14 +54,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               Security
             </a>
             <a href="#contact" className="hover:text-[#0C1E17] transition-colors">
-              Contact
+              Contact &amp; FAQ
             </a>
           </nav>
         </div>
 
         {/* Right CTA & Region Selector */}
         <div className="hidden sm:flex items-center space-x-4">
-          {/* Region / Currency Dropdown Pill (Matches Canada ▾ in VERTEX) */}
+          {/* Region / Currency Dropdown Pill */}
           <div className="relative">
             <button
               onClick={() => setCurrencyDropdownOpen(!currencyDropdownOpen)}
@@ -96,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Primary Action Button (Matches "Apply Now" dark pill in VERTEX) */}
+          {/* Primary Action Button */}
           <button
             onClick={onApplyNow}
             className="h-11 px-7 rounded-full bg-[#0C231E] hover:bg-[#071713] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center space-x-2"
@@ -127,19 +124,22 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="sm:hidden bg-white border-b border-gray-200 px-6 py-4 space-y-3">
           <nav className="flex flex-col space-y-2 text-sm font-bold text-gray-800">
             <a href="#circles" onClick={() => setMobileMenuOpen(false)} className="py-1">
-              Circles
+              Circles Directory
             </a>
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-1">
-              Compare
+            <a href="#compare" onClick={() => setMobileMenuOpen(false)} className="py-1">
+              Compare Protocol
             </a>
             <a href="#benefits" onClick={() => setMobileMenuOpen(false)} className="py-1">
               Benefits
             </a>
+            <a href="#reviews" onClick={() => setMobileMenuOpen(false)} className="py-1">
+              Reviews &amp; Stories
+            </a>
             <a href="#security" onClick={() => setMobileMenuOpen(false)} className="py-1">
-              Security
+              Security Architecture
             </a>
             <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-1">
-              Contact
+              Contact &amp; FAQ
             </a>
           </nav>
 

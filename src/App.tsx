@@ -28,7 +28,7 @@ import { fetchLiveBitcoinState, createLightningInvoice } from './services/lightn
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 export function App() {
-  // Page Mode: 'landing' (Production VERTEX Marketing Website) or 'app' (Mobile Phone App)
+  // Page Mode: 'landing' (Production Kweze Protocol Website) or 'app' (Mobile Phone App)
   const [pageView, setPageView] = useState<'landing' | 'app'>('landing');
 
   // Currency Selector

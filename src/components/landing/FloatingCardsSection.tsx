@@ -94,7 +94,7 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
               onClick={onExplore}
               className="h-13 px-8 rounded-full bg-[#D6F830] hover:bg-[#C5E824] active:scale-95 text-[#0C231E] font-black text-xs uppercase tracking-wider shadow-md hover:shadow-neon transition-all flex items-center space-x-2 cursor-pointer"
             >
-              <span>Get Vertex Card</span>
+              <span>Get a Kweze Circle</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
