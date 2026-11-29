@@ -4,21 +4,21 @@ import { Check, X, ShieldAlert, Sparkles } from 'lucide-react';
 export const CompareSection: React.FC = () => {
   const comparisonRows = [
     {
-      feature: 'Inflation Protection',
+      feature: 'Inflation & Purchasing Power',
       description: 'Preserves purchasing power over 6–12 month savings cycles',
       traditional: { text: 'None (Loses 20-30% to fiat depreciation)', good: false },
       banks: { text: 'None (Low 1-2% interest vs 25% inflation)', good: false },
-      kweze: { text: 'Held in Bitcoin Satoshis (Hard Money)', good: true },
+      kweze: { text: 'Held in Stellar USDC (Zero Devaluation Risk)', good: true },
     },
     {
       feature: 'Treasurer Embezzlement & Theft',
       description: 'Physical cash box vulnerability and runaway organizers',
       traditional: { text: 'High Risk (Treasurer steals cash box)', good: false },
       banks: { text: 'Low Risk (Insured, but high bureaucracy)', good: true },
-      kweze: { text: 'Zero Custodial Risk (Multi-Sig Time-Locks)', good: true },
+      kweze: { text: 'Zero Custodial Risk (Soroban Smart Escrow)', good: true },
     },
     {
-      feature: 'Defaulter Protection (Early Pot Winners)',
+      feature: 'Defaulter Protection (Early Winners)',
       description: 'Member takes Round 2 jackpot and vanishes',
       traditional: { text: 'Severe Pain (Group loses full balance)', good: false },
       banks: { text: 'Seizes physical collateral / land titles', good: false },
@@ -29,21 +29,21 @@ export const CompareSection: React.FC = () => {
       description: 'Use for non-literate and informal market traders',
       traditional: { text: 'Informal verbal, paper notebooks', good: true },
       banks: { text: 'Complex English/French legal paperwork', good: false },
-      kweze: { text: 'Voice-First AI (Wolof, Pidgin, French, Swahili)', good: true },
+      kweze: { text: 'Voice AI (Wolof, Pidgin, French) + SEP-30 Recovery', good: true },
     },
     {
       feature: 'Fairness of Payout Order',
       description: 'Determining who takes the pot in which week',
       traditional: { text: 'Folded paper in hat (Often rigged by elder)', good: false },
       banks: { text: 'Credit bureau scoring algorithms', good: false },
-      kweze: { text: 'Provably Fair Cowrie Ballot on Bitcoin', good: true },
+      kweze: { text: 'Provably Fair Cowrie Ballot on Stellar', good: true },
     },
     {
-      feature: 'Cash In / Cash Out Rails',
+      feature: 'Cash In / Cash Out Rails & Fees',
       description: 'Moving local fiat money in and out seamlessly',
       traditional: { text: 'Dangerous physical cash transport', good: false },
-      banks: { text: 'Slow 3-day bank clearing, branch visits', good: false },
-      kweze: { text: 'Instant Wave, Orange Money, OPay & Lightning', good: true },
+      banks: { text: 'Slow 3-day bank clearing, high fee barriers', good: false },
+      kweze: { text: '4-Sec Wave & MoneyGram • 0.00001 XLM fee', good: true },
     },
   ];
 
@@ -51,13 +51,13 @@ export const CompareSection: React.FC = () => {
     <section id="compare" className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-gray-100">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-          Protocol Advantage
+          Protocol Advantage on Stellar
         </span>
         <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.035em] text-[#0C1E17] leading-tight mb-4">
-          Why Kweze? Compare The Difference
+          Why Kweze on Stellar? Compare The Difference
         </h2>
         <p className="text-base sm:text-lg text-gray-600 font-medium leading-relaxed">
-          See how the Kweze sovereign protocol transforms traditional African informal circles and replaces bureaucratic commercial banks.
+          See how Kweze’s Soroban smart contract protocol transforms traditional African informal circles and replaces bureaucratic commercial banks.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export const CompareSection: React.FC = () => {
             <div className="text-center text-gray-300">Commercial Banks</div>
             <div className="text-center text-[#D6F830] flex items-center justify-center space-x-1">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Kweze Protocol</span>
+              <span>Kweze (Stellar + Soroban)</span>
             </div>
           </div>
 

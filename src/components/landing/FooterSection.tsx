@@ -19,10 +19,10 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
               <span className="w-2.5 h-2.5 bg-[#D6F830] rounded-full"></span>
             </div>
             <p className="text-sm sm:text-base text-gray-400 font-medium max-w-md mb-6 leading-relaxed">
-              The sovereign African community savings protocol. Protecting rotating tontines, esusu, and chamas with Bitcoin Lightning, Nostr web-of-trust, and local Voice AI.
+              The sovereign African community savings protocol on Stellar. Protecting rotating tontines, esusu, and chamas with Soroban smart contracts, Yellow Card anchors, and local Voice AI.
             </p>
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#D6F830]">
-              <span>Issued on Bitcoin Lightning &amp; Nostr Relays</span>
+              <span>Issued on Stellar Network &amp; Soroban Smart Contracts</span>
             </div>
           </div>
 
@@ -44,12 +44,12 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
               </li>
               <li>
                 <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
-                  Bitcoin Lightning Time-Locks
+                  Soroban Smart Escrow
                 </button>
               </li>
               <li>
                 <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
-                  Wave &amp; Orange Money Ramps
+                  Wave &amp; MoneyGram Anchors
                 </button>
               </li>
             </ul>
@@ -72,8 +72,8 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
                 </a>
               </li>
               <li>
-                <button onClick={onOpenInspector} className="hover:text-white transition-colors">
-                  Protocol Inspector
+                <button onClick={onOpenInspector} className="hover:text-white transition-colors cursor-pointer">
+                  Soroban Protocol Inspector
                 </button>
               </li>
               <li>
@@ -87,13 +87,15 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
 
         {/* Bottom row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-medium">
-          <p>© 2026 Kweze Protocol. All rights reserved. Open-source FOSS.</p>
+          <p>© 2026 Kweze Protocol. Built on Stellar &amp; Soroban. Open-source FOSS.</p>
           <div className="flex items-center space-x-4 mt-4 sm:mt-0">
             <span>Non-Custodial</span>
             <span>•</span>
-            <span>BIP-340 Signed</span>
+            <span>Soroban WASM</span>
             <span>•</span>
-            <span>Lightning Zero-Conf</span>
+            <span>4-Sec Finality</span>
+            <span>•</span>
+            <span>0.00001 XLM Fees</span>
           </div>
         </div>
       </div>

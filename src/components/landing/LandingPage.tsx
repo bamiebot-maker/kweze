@@ -16,8 +16,8 @@ interface LandingPageProps {
   onApplyNow: () => void;
   onOpenVoice: () => void;
   onOpenInspector: () => void;
-  activeCurrency: 'XOF' | 'NGN' | 'SATS';
-  onChangeCurrency: (curr: 'XOF' | 'NGN' | 'SATS') => void;
+  activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
+  onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Users, Zap, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Users, Sparkles, ShieldCheck, Clock, CheckCircle2 } from 'lucide-react';
 
 interface CircleItem {
   id: string;
@@ -7,10 +7,10 @@ interface CircleItem {
   location: string;
   country: string;
   flag: string;
-  category: 'XOF' | 'NGN' | 'GHS' | 'KES' | 'SATS';
+  category: 'XOF' | 'NGN' | 'GHS' | 'KES' | 'USDC';
   contributionText: string;
   potText: string;
-  satsEquivalent: string;
+  stellarEquivalent: string;
   cadence: string;
   membersCurrent: number;
   membersTotal: number;
@@ -22,7 +22,7 @@ interface CirclesDirectorySectionProps {
 }
 
 export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = ({ onJoinCircle }) => {
-  const [activeFilter, setActiveFilter] = useState<'ALL' | 'XOF' | 'NGN' | 'GHS' | 'KES' | 'SATS'>('ALL');
+  const [activeFilter, setActiveFilter] = useState<'ALL' | 'XOF' | 'NGN' | 'GHS' | 'KES' | 'USDC'>('ALL');
 
   const circles: CircleItem[] = [
     {
@@ -34,7 +34,7 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
       category: 'XOF',
       contributionText: '50,000 CFA',
       potText: '500,000 CFA',
-      satsEquivalent: '≈ 369,000 sats',
+      stellarEquivalent: '≈ $820 USDC',
       cadence: 'Weekly • 10 Rounds',
       membersCurrent: 8,
       membersTotal: 10,
@@ -42,14 +42,14 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
     },
     {
       id: 'c-lagos-1',
-      name: 'Computer Village Tech Ajo',
-      location: 'Ikeja, Lagos',
+      name: 'Balogun Wholesale Ajo',
+      location: 'Lagos Island, Nigeria',
       country: 'Nigeria',
       flag: '🇳🇬',
       category: 'NGN',
-      contributionText: '₦100,000 NGN',
-      potText: '₦1,000,000 NGN',
-      satsEquivalent: '≈ 742,000 sats',
+      contributionText: '₦150,000 NGN',
+      potText: '₦1,500,000 NGN',
+      stellarEquivalent: '≈ $1,000 USDC',
       cadence: 'Weekly • 10 Rounds',
       membersCurrent: 9,
       membersTotal: 10,
@@ -57,14 +57,14 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
     },
     {
       id: 'c-kumasi-1',
-      name: 'Kejetia Market Traders Susu',
+      name: 'Kejetia Market Queens Susu',
       location: 'Kumasi, Ghana',
       country: 'Ghana',
       flag: '🇬🇭',
       category: 'GHS',
       contributionText: '1,000 GHS',
       potText: '10,000 GHS',
-      satsEquivalent: '≈ 410,000 sats',
+      stellarEquivalent: '≈ $680 USDC',
       cadence: 'Bi-Weekly • 10 Rounds',
       membersCurrent: 7,
       membersTotal: 10,
@@ -79,7 +79,7 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
       category: 'KES',
       contributionText: '10,000 KES',
       potText: '120,000 KES',
-      satsEquivalent: '≈ 520,000 sats',
+      stellarEquivalent: '≈ $930 USDC',
       cadence: 'Monthly • 12 Rounds',
       membersCurrent: 10,
       membersTotal: 12,
@@ -87,29 +87,29 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
     },
     {
       id: 'c-global-1',
-      name: 'African Bitcoin Builders Reserve',
+      name: 'Pan-African Stellar Builders Reserve',
       location: 'Pan-African Sovereign',
       country: 'Global',
-      flag: '⚡',
-      category: 'SATS',
-      contributionText: '50,000 sats',
-      potText: '400,000 sats',
-      satsEquivalent: '$365 USD',
-      cadence: 'Weekly • 8 Rounds',
-      membersCurrent: 6,
-      membersTotal: 8,
+      flag: '⭐',
+      category: 'USDC',
+      contributionText: '$100 USDC',
+      potText: '$1,000 USDC',
+      stellarEquivalent: '1,000 Stellar USDC',
+      cadence: 'Weekly • 10 Rounds',
+      membersCurrent: 8,
+      membersTotal: 10,
       status: 'Open',
     },
     {
       id: 'c-thies-1',
-      name: 'Thiès Artisan Leather Cooperative',
+      name: 'Thiès Artisan Leather Guild',
       location: 'Thiès, Senegal',
       country: 'Senegal',
       flag: '🇸🇳',
       category: 'XOF',
       contributionText: '25,000 CFA',
       potText: '250,000 CFA',
-      satsEquivalent: '≈ 184,500 sats',
+      stellarEquivalent: '≈ $410 USDC',
       cadence: 'Weekly • 10 Rounds',
       membersCurrent: 10,
       membersTotal: 10,
@@ -124,13 +124,13 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
         <div>
           <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-            Active Pan-African Circles
+            Active Pan-African Circles on Stellar
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.035em] text-[#0C1E17] leading-tight">
             Browse Verified Community Pools
           </h2>
           <p className="text-sm sm:text-base text-gray-600 font-medium mt-2 max-w-xl">
-            Join an existing trusted guild or start your own private circle with friends, market associates, or trade unions.
+            Join an existing trusted guild or launch your own private circle with market partners, protected by Stellar Soroban smart contracts.
           </p>
         </div>
 
@@ -142,12 +142,12 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
             { id: 'NGN' as const, label: '🇳🇬 Nigeria (NGN)' },
             { id: 'GHS' as const, label: '🇬🇭 Ghana (GHS)' },
             { id: 'KES' as const, label: '🇰🇪 Kenya (KES)' },
-            { id: 'SATS' as const, label: '⚡ Sats (BTC)' },
+            { id: 'USDC' as const, label: '⭐ Stellar USDC' },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveFilter(tab.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeFilter === tab.id
                   ? 'bg-forest-800 text-lime-neon shadow-sm'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -168,23 +168,14 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
           >
             <div>
               {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center space-x-2">
-                  <span className="text-2xl">{circle.flag}</span>
-                  <div>
-                    <h4 className="text-base font-black text-gray-950 leading-tight">
-                      {circle.name}
-                    </h4>
-                    <span className="text-[11px] text-gray-500 font-medium">
-                      {circle.location}
-                    </span>
-                  </div>
-                </div>
-
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-2xl">{circle.flag}</span>
                 <span
-                  className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
+                  className={`text-[11px] font-bold px-3 py-1 rounded-full ${
                     circle.status === 'Open'
-                      ? 'bg-lime-subtle text-forest-900 border border-lime-neon'
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : circle.status === 'Starting Soon'
+                      ? 'bg-amber-100 text-amber-800'
                       : 'bg-gray-200 text-gray-700'
                   }`}
                 >
@@ -192,64 +183,52 @@ export const CirclesDirectorySection: React.FC<CirclesDirectorySectionProps> = (
                 </span>
               </div>
 
-              {/* Pool Financial Details */}
-              <div className="bg-white rounded-2xl p-4 border border-gray-100 mb-5">
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide block">
-                      Weekly Deposit
-                    </span>
-                    <span className="text-sm font-black text-gray-900 block">
-                      {circle.contributionText}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wide block">
-                      Payout Jackpot
-                    </span>
-                    <span className="text-sm font-black text-forest-800 block">
-                      {circle.potText}
-                    </span>
-                  </div>
-                </div>
+              <h4 className="text-xl font-black text-gray-950 mb-1 leading-snug">{circle.name}</h4>
+              <p className="text-xs text-gray-500 font-semibold mb-6">{circle.location}</p>
 
-                <div className="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between text-[11px]">
-                  <span className="text-gray-500 font-medium">{circle.cadence}</span>
-                  <span className="font-extrabold text-amber-600 font-mono">
-                    {circle.satsEquivalent}
-                  </span>
+              {/* Pool Metrics Box */}
+              <div className="bg-white rounded-2xl p-4 border border-gray-200/70 mb-5 space-y-3">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-gray-500">Weekly Pot:</span>
+                  <span className="text-base font-black text-forest-900">{circle.potText}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-semibold text-emerald-700 border-t border-gray-100 pt-2">
+                  <span>Stellar Anchor Value:</span>
+                  <span className="font-extrabold">{circle.stellarEquivalent}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs font-medium text-gray-500 border-t border-gray-100 pt-2">
+                  <span>Contribution:</span>
+                  <span className="font-bold text-gray-800">{circle.contributionText} / round</span>
                 </div>
               </div>
 
-              {/* Members Capacity Bar */}
-              <div className="mb-6">
-                <div className="flex justify-between text-xs font-bold text-gray-700 mb-1.5">
-                  <span className="flex items-center space-x-1">
-                    <Users className="w-3.5 h-3.5 text-forest-800" />
-                    <span>Members Joined</span>
-                  </span>
-                  <span>
-                    {circle.membersCurrent} / {circle.membersTotal}
-                  </span>
-                </div>
-                <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-forest-800 rounded-full"
-                    style={{
-                      width: `${(circle.membersCurrent / circle.membersTotal) * 100}%`,
-                    }}
-                  ></div>
-                </div>
+              {/* Cadence & Members Progress */}
+              <div className="flex items-center justify-between text-xs font-semibold text-gray-600 mb-2">
+                <span className="flex items-center space-x-1">
+                  <Clock className="w-3.5 h-3.5 text-forest-800" />
+                  <span>{circle.cadence}</span>
+                </span>
+                <span className="flex items-center space-x-1">
+                  <Users className="w-3.5 h-3.5 text-forest-800" />
+                  <span>{circle.membersCurrent} / {circle.membersTotal}</span>
+                </span>
+              </div>
+
+              {/* Progress Bar */}
+              <div className="w-full h-2 rounded-full bg-gray-200 overflow-hidden mb-6">
+                <div
+                  className="h-full bg-lime-neon rounded-full"
+                  style={{ width: `${(circle.membersCurrent / circle.membersTotal) * 100}%` }}
+                ></div>
               </div>
             </div>
 
-            {/* Action */}
             <button
               onClick={() => onJoinCircle(circle.id)}
-              className="w-full h-12 bg-forest-800 hover:bg-forest-900 active:scale-95 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 shadow-sm transition-all"
+              className="w-full h-12 rounded-xl bg-forest-800 hover:bg-forest-900 active:scale-95 text-lime-neon font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
-              <span>Join Circle</span>
-              <ArrowRight className="w-3.5 h-3.5 text-lime-neon" />
+              <span>Join Circle on Stellar</span>
+              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
         ))}

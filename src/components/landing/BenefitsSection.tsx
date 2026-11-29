@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, ShieldCheck, Smartphone, Mic, Lock, TrendingUp } from 'lucide-react';
+import { Sparkles, ShieldCheck, Smartphone, Mic, Lock, TrendingUp } from 'lucide-react';
 
 interface BenefitsSectionProps {
   onStartCircle: () => void;
@@ -17,24 +17,24 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
       {/* Headline */}
       <div className="text-center max-w-3xl mx-auto mb-20">
         <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-          Tailored For Real Economies
+          Tailored For Real Economies on Stellar
         </span>
         <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-0.035em] text-[#0C1E17] leading-tight mb-4">
           Built For The Way Africa Builds Wealth
         </h2>
         <p className="text-base sm:text-lg text-gray-600 font-medium">
-          Whether you run a 15-member wholesale guild at Sandaga or save 500 CFA daily from your vegetable stall, Kweze replaces fragile paper ledgers with cryptographic certainty.
+          Whether you run a 15-member wholesale guild at Sandaga or save 500 CFA daily from your vegetable stall, Kweze replaces fragile paper ledgers with Stellar's Soroban smart contract guarantees.
         </p>
       </div>
 
-      {/* Flagship Side-by-Side Savings Tiers */}
+      {/* Flagship Side-by-Side Savings Tiers on Stellar */}
       <div className="mb-20">
         <div className="text-center mb-10">
           <h3 className="text-3xl sm:text-4xl font-black text-[#0C1E17] tracking-tight">
             Two Powerful Modes. One Sovereign Standard.
           </h3>
           <p className="text-sm sm:text-base text-gray-500 font-medium mt-1">
-            Pick the circle structure that matches your community's contribution frequency and liquidity scale.
+            Pick the circle structure that matches your community's contribution frequency and liquidity scale on Stellar.
           </p>
         </div>
 
@@ -43,13 +43,13 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           <div className="rounded-[40px] bg-[#0C231E] p-9 sm:p-14 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group min-h-[380px]">
             <div className="relative z-10 mb-8">
               <span className="text-xs font-bold text-[#D6F830] uppercase tracking-wider block mb-3">
-                High-Value Cooperatives
+                High-Value Cooperatives on Stellar
               </span>
               <h4 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-4">
                 Wholesale Guilds &amp; Trade Ajo
               </h4>
               <p className="text-base text-gray-300 font-medium leading-relaxed max-w-md">
-                For trade unions, electronics importers, and diaspora pools saving 5M to 50M CFA. Multi-sig Lightning escrow, Garant co-signing, and automated Nostr ledger audits protect every contributor.
+                For trade unions, electronics importers, and diaspora pools saving 5M to 50M CFA. Soroban smart contract escrow, Garant co-signing, and automated USDC payouts protect every vendor on-chain.
               </p>
             </div>
 
@@ -60,7 +60,7 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
               >
                 Start Wholesale Circle
               </button>
-              <Zap className="w-6 h-6 text-[#D6F830]" />
+              <Sparkles className="w-6 h-6 text-[#D6F830]" />
             </div>
           </div>
 
@@ -68,13 +68,13 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
           <div className="rounded-[40px] bg-[#D6F830] p-9 sm:p-14 text-[#0C231E] shadow-xl flex flex-col justify-between relative overflow-hidden group min-h-[380px]">
             <div className="relative z-10 mb-8">
               <span className="text-xs font-black text-[#0C231E]/75 uppercase tracking-wider block mb-3">
-                Grassroots Micro-Savers
+                Grassroots Micro-Savers on Stellar
               </span>
               <h4 className="text-3xl sm:text-4xl font-black text-[#0C231E] leading-tight mb-4">
                 Daily Susu &amp; Market Tontines
               </h4>
               <p className="text-base text-[#0C231E]/80 font-bold leading-relaxed max-w-md">
-                For market stall vendors, drivers, and informal artisans. Deposit 500 CFA or ₦1,000 daily via USSD or Wave, check balances by Voice in Wolof or Pidgin, and cash out with zero bank queues.
+                For market stall vendors, drivers, and informal artisans. Deposit 500 CFA or ₦1,000 daily via USSD or Wave, check balances by Voice in Wolof or Pidgin, and cash out with zero bank queues via Yellow Card anchors.
               </p>
             </div>
 
@@ -85,17 +85,17 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
               >
                 Start Daily Susu
               </button>
-              <span className="text-2xl font-black">⚡ KWEZE</span>
+              <span className="text-2xl font-black">⭐ KWEZE</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* The 4 Sovereign Guarantees */}
+      {/* The 4 Sovereign Guarantees on Stellar */}
       <div className="pt-4">
         <div className="text-center mb-10">
           <h3 className="text-3xl sm:text-4xl font-black text-[#0C1E17] tracking-tight">
-            The 4 Sovereign Guarantees
+            The 4 Sovereign Guarantees on Stellar
           </h3>
           <p className="text-sm sm:text-base text-gray-500 font-medium mt-1">
             Engineered specifically to solve the core failure modes of informal African community finance.
@@ -116,41 +116,41 @@ export const BenefitsSection: React.FC<BenefitsSectionProps> = ({
             </div>
           </div>
 
-          {/* Benefit 2: Zero Custodial Risk */}
+          {/* Benefit 2: Zero Custodial Risk (Soroban) */}
           <div className="bg-[#E4F5F8] border border-[#CDEAEF] rounded-3xl p-7 shadow-soft flex flex-col justify-between min-h-[230px]">
             <div className="w-11 h-11 rounded-2xl bg-white text-forest-800 flex items-center justify-center font-black mb-4 shadow-sm text-lg">
               🔒
             </div>
             <div>
-              <h4 className="text-lg font-black text-gray-950 mb-1.5">Zero Custodial Theft</h4>
+              <h4 className="text-lg font-black text-gray-950 mb-1.5">Soroban Smart Escrow</h4>
               <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
-                No treasurer holds the physical cash box under their bed. Funds lock in multi-sig Lightning time-locks and release automatically.
+                No treasurer holds the physical cash box under their bed. Funds lock in Soroban smart contracts and disburse automatically.
               </p>
             </div>
           </div>
 
-          {/* Benefit 3: Inflation Shield */}
+          {/* Benefit 3: Inflation Shield (Stellar USDC) */}
           <div className="bg-[#FAFBF6] border border-gray-200/80 rounded-3xl p-7 shadow-soft flex flex-col justify-between min-h-[230px]">
-            <div className="w-11 h-11 rounded-2xl bg-white text-amber-600 flex items-center justify-center font-black mb-4 shadow-sm text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-white text-emerald-600 flex items-center justify-center font-black mb-4 shadow-sm text-lg">
+              🛡️
+            </div>
+            <div>
+              <h4 className="text-lg font-black text-gray-950 mb-1.5">Stable USDC Shield</h4>
+              <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
+                Stored in 1:1 backed Stellar USDC. Round 10 winners receive full purchasing power with zero crypto crash risk.
+              </p>
+            </div>
+          </div>
+
+          {/* Benefit 4: Instant Mobile Ramps & Sub-Cent Fees */}
+          <div className="bg-[#FAFBF6] border border-gray-200/80 rounded-3xl p-7 shadow-soft flex flex-col justify-between min-h-[230px]">
+            <div className="w-11 h-11 rounded-2xl bg-white text-blue-600 flex items-center justify-center font-black mb-4 shadow-sm text-lg">
               ⚡
             </div>
             <div>
-              <h4 className="text-lg font-black text-gray-950 mb-1.5">Hard Money Shield</h4>
+              <h4 className="text-lg font-black text-gray-950 mb-1.5">4-Sec Rails &amp; Sub-Cent Fees</h4>
               <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
-                Stored in Bitcoin Satoshis. Round 10 winners receive full purchasing power that outpaces 25%+ local currency inflation.
-              </p>
-            </div>
-          </div>
-
-          {/* Benefit 4: Instant Mobile Money */}
-          <div className="bg-[#FAFBF6] border border-gray-200/80 rounded-3xl p-7 shadow-soft flex flex-col justify-between min-h-[230px]">
-            <div className="w-11 h-11 rounded-2xl bg-white text-emerald-600 flex items-center justify-center font-black mb-4 shadow-sm text-lg">
-              📱
-            </div>
-            <div>
-              <h4 className="text-lg font-black text-gray-950 mb-1.5">Instant Mobile Ramps</h4>
-              <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed">
-                Instant Wave, Orange Money, and OPay integration. Payouts arrive in local mobile money in under 3 seconds.
+                Cost is only 0.00001 XLM ($0.000001). Instant Wave, Orange Money, and MoneyGram physical cash-out.
               </p>
             </div>
           </div>

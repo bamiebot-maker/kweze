@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Sparkles, ShieldCheck } from 'lucide-react';
 
 interface FloatingCardsSectionProps {
   onExplore: () => void;
@@ -36,17 +36,17 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
           <div className="absolute center w-[240px] sm:w-[290px] h-[150px] sm:h-[180px] rounded-2xl bg-gradient-to-br from-[#103E33] via-[#0C2D24] to-[#071D17] p-5 shadow-2xl border border-teal-500/30 -rotate-[2deg] hover:rotate-0 transition-transform duration-300 flex flex-col justify-between text-white z-20">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black tracking-widest uppercase text-[#D6F830]">
-                LIGHTNING TIME-LOCK VAULT
+                SOROBAN SMART ESCROW
               </span>
-              <Zap className="w-4 h-4 text-[#D6F830] fill-[#D6F830]" />
+              <Sparkles className="w-4 h-4 text-[#D6F830]" />
             </div>
             <div>
-              <span className="text-[10px] font-semibold text-gray-300 block">Multi-Sig Escrow</span>
-              <h4 className="text-xl sm:text-2xl font-black text-white">185,420 sats</h4>
-              <span className="text-[11px] font-bold text-[#D6F830]">≈ $168.50 USD • Inflation Protected</span>
+              <span className="text-[10px] font-semibold text-gray-300 block">Stellar USDC Vault</span>
+              <h4 className="text-xl sm:text-2xl font-black text-white">$1,250 USDC</h4>
+              <span className="text-[11px] font-bold text-[#D6F830]">≈ 765,000 CFA • Zero Devaluation</span>
             </div>
             <div className="flex items-center justify-between text-[9px] text-gray-300 border-t border-white/10 pt-1">
-              <span>Nostr Relays Gossiped</span>
+              <span>Automated Weekly Payout</span>
               <span className="text-[8px] font-black bg-[#D6F830] text-forest-900 px-2 py-0.5 rounded-full">
                 NON-CUSTODIAL
               </span>
@@ -63,7 +63,7 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
             </div>
             <div>
               <span className="text-[10px] font-bold opacity-75 block">Weekly Pot</span>
-              <h4 className="text-base sm:text-lg font-black text-[#0C231E]">₦1,000,000 NGN</h4>
+              <h4 className="text-base sm:text-lg font-black text-[#0C231E]">₦1,500,000 NGN</h4>
             </div>
             <div className="flex items-center justify-between text-[9px] font-bold opacity-80 border-t border-[#0C231E]/15 pt-1">
               <span>Round 5 of 10</span>
@@ -72,11 +72,11 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
           </div>
         </div>
 
-        {/* Section Headline & Copy: Authentic African Community Messaging */}
+        {/* Section Headline & Copy: Authentic African Community Messaging on Stellar */}
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-10 border-t border-gray-200/80">
           <div>
             <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-              Sovereign Community Finance
+              Sovereign Community Finance on Stellar
             </span>
             <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-0.035em] text-[#0C1E17] leading-tight">
               The community vault that opens doors for everyone
@@ -85,7 +85,7 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
 
           <div className="flex flex-col items-start md:items-end text-left md:text-right space-y-4">
             <p className="text-base sm:text-lg text-gray-600 font-medium max-w-lg leading-relaxed">
-              No collateral deed papers. No invasive bank loan officers. Just your trusted circle, secured by Bitcoin cryptographic time-locks and social reputation.
+              No collateral deed papers. No invasive bank loan officers. Just your trusted circle, secured by Soroban smart contracts, SEP-30 social key recovery, and sub-cent fees.
             </p>
             <button
               onClick={onExplore}

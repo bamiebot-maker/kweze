@@ -9,23 +9,23 @@ export const ContactFaqSection: React.FC = () => {
   const faqs = [
     {
       q: 'How do I deposit money into my circle using Wave or Orange Money?',
-      a: 'When it is time for your weekly contribution, Kweze generates an instant Wave deep link or Orange Money USSD prompt. Your local CFA is automatically swapped non-custodially into Bitcoin Satoshis inside the circle smart vault.',
+      a: 'When it is time for your weekly contribution, Kweze connects directly to Stellar anchors like Yellow Card. You approve an instant Wave or Orange Money USSD prompt on your phone. Your local CFA or Naira is automatically converted into Stellar USDC inside the Soroban smart contract escrow with virtually zero fees (0.00001 XLM).',
     },
     {
       q: 'What happens if a member collects an early round and refuses to pay remaining weeks?',
-      a: 'Kweze operates on a 5-layer security architecture: First, the member’s upfront Security Bond is immediately slashed and redistributed to the pool. Second, if they took Weeks 1–3, their Guarantor’s future pot acts as secondary collateral, and the 70/30 retention buffer covers upcoming weeks. Finally, an immutable Proof-of-Default event is gossiped across all African Nostr relays, permanently blacklisting their identity and phone number from all community circles nationwide.',
+      a: 'Kweze operates on a 5-layer Soroban security architecture: First, the member’s upfront Security Bond locked in the smart contract is automatically slashed and redistributed to the pool. Second, if they took Weeks 1–3, their Guarantor’s future pot acts as secondary collateral, and the 70/30 retention buffer covers upcoming weeks. Finally, their on-chain identity is permanently blacklisted across all African merchant nodes.',
     },
     {
       q: 'How does the Cowrie Ballot prove the payout turn order wasn’t rigged?',
-      a: 'Traditional tontines use folded paper tickets in a hat, which elders can secretly manipulate. Kweze uses a cryptographic Commit-Reveal algorithm where every member generates a random secret, combined with the latest Bitcoin Block Hash from the blockchain. The resulting Master Entropy deterministically shuffles the slots. Once a member taps a cowrie, their turn is revealed and burned in real-time. Anyone can verify the mathematical proof on our Protocol Inspector.',
+      a: 'Traditional tontines use folded paper tickets in a hat, which elders can secretly manipulate. Kweze uses a cryptographic Commit-Reveal algorithm anchored to the Stellar ledger sequence number and close time. The resulting cryptographic entropy deterministically shuffles the rotation slots. Once a member taps a cowrie, their turn is revealed on-chain in real-time.',
     },
     {
-      q: 'Do market vendors need to understand seed phrases or Bitcoin hashes?',
-      a: 'No. Kweze is designed for oral culture and varying literacy levels. Users can simply press the microphone button and speak in Wolof, Nigerian Pidgin, French, or English. All amounts are displayed in familiar local currencies (CFA, NGN, GHS) with Satoshis as the underlying inflation shield.',
+      q: 'Do market vendors need to understand seed phrases or crypto wallets?',
+      a: 'No. Kweze is designed for oral culture and varying literacy levels. Users can simply press the microphone button and speak in Wolof, Nigerian Pidgin, French, or English. Furthermore, through Stellar’s SEP-30 standard, if a market woman loses her phone, trusted peers in her circle can help her recover her account without seed phrases.',
     },
     {
       q: 'Can members trade or swap their payout week if they have an emergency?',
-      a: 'Yes! Kweze features a Peer-to-Peer Slot Swap protocol. If you drew Week 7 but have school fees due in Week 2, you can propose a swap with Member 2, with an optional Satoshis bounty. When both members sign with their keys, the rotation order updates automatically.',
+      a: 'Yes! Kweze features a Peer-to-Peer Slot Swap protocol on Soroban. If you drew Week 8 but have school fees due in Week 2, you can propose an on-chain swap with Member 2, with an optional USDC incentive. When both members sign, the Soroban rotation order updates automatically.',
     },
   ];
 
@@ -41,7 +41,7 @@ export const ContactFaqSection: React.FC = () => {
         {/* Left Col: Frequently Asked Questions Accordion */}
         <div>
           <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-            Clear Answers
+            Clear Answers on Stellar
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-[-0.035em] text-[#0C1E17] leading-tight mb-8">
             Frequently Asked Questions
@@ -55,7 +55,7 @@ export const ContactFaqSection: React.FC = () => {
               >
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-extrabold text-gray-950 hover:text-forest-900 transition-colors"
+                  className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-extrabold text-gray-950 hover:text-forest-900 transition-colors cursor-pointer"
                 >
                   <span className="pr-4">{faq.q}</span>
                   {openFaq === idx ? (
@@ -78,13 +78,13 @@ export const ContactFaqSection: React.FC = () => {
         {/* Right Col: Community Contact & Hub Support */}
         <div className="bg-[#FAFBF6] rounded-[36px] border border-gray-200/90 p-8 sm:p-10 shadow-card">
           <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
-            Direct Support
+            Direct Support on Stellar
           </span>
           <h3 className="text-2xl sm:text-3xl font-black text-gray-950 leading-tight mb-2">
             Start a Circle in Your Market
           </h3>
           <p className="text-xs sm:text-sm text-gray-600 font-medium mb-6">
-            Need onboarding assistance for your merchant guild, artisan union, or family tontine? Connect with our regional support nodes.
+            Need onboarding assistance for your women's guild, artisan union, or family tontine? Connect with our regional Stellar community nodes.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -130,7 +130,7 @@ export const ContactFaqSection: React.FC = () => {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-gray-700 block mb-1">Message or Cooperative Name</label>
+              <label className="text-xs font-bold text-gray-700 block mb-1">Cooperative or Guild Name</label>
               <textarea
                 rows={3}
                 required
@@ -143,33 +143,19 @@ export const ContactFaqSection: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full h-13 rounded-full bg-forest-800 hover:bg-forest-900 active:scale-95 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 shadow-sm transition-all"
+              className="w-full h-12 rounded-xl bg-forest-800 hover:bg-forest-900 active:scale-95 text-lime-neon font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer"
             >
-              {submitted ? (
-                <>
-                  <CheckCircle2 className="w-4 h-4 text-lime-neon" />
-                  <span>Message Sent! We will contact you on WhatsApp.</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-3.5 h-3.5 text-lime-neon" />
-                  <span>Submit Inquiry to Regional Node</span>
-                </>
-              )}
+              <Send className="w-4 h-4" />
+              <span>Request Guild Onboarding</span>
             </button>
-          </form>
 
-          {/* Regional Hubs Address */}
-          <div className="mt-8 pt-6 border-t border-gray-200/80 grid grid-cols-2 gap-4 text-[11px] text-gray-600 font-medium">
-            <div>
-              <span className="font-extrabold text-gray-900 block">Dakar Node</span>
-              <span>Marché Sandaga • Dakar-Plateau</span>
-            </div>
-            <div>
-              <span className="font-extrabold text-gray-900 block">Lagos Node</span>
-              <span>Computer Village • Ikeja, Lagos</span>
-            </div>
-          </div>
+            {submitted && (
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center space-x-2">
+                <CheckCircle2 className="w-4 h-4" />
+                <span>Thank you! A regional Stellar node ambassador will reach out on WhatsApp.</span>
+              </div>
+            )}
+          </form>
         </div>
       </div>
     </section>

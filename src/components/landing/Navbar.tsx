@@ -3,8 +3,8 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onApplyNow: () => void;
-  activeCurrency: 'XOF' | 'NGN' | 'SATS';
-  onChangeCurrency: (curr: 'XOF' | 'NGN' | 'SATS') => void;
+  activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
+  onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -18,7 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const currencyOptions = [
     { code: 'XOF' as const, label: 'Senegal (CFA)', flag: '🇸🇳' },
     { code: 'NGN' as const, label: 'Nigeria (NGN)', flag: '🇳🇬' },
-    { code: 'SATS' as const, label: 'Global (Sats)', flag: '⚡' },
+    { code: 'USDC' as const, label: 'Stellar (USDC)', flag: '⭐' },
   ];
 
   return (

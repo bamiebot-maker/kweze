@@ -32,7 +32,7 @@ export function App() {
   const [pageView, setPageView] = useState<'landing' | 'app'>('landing');
 
   // Currency Selector
-  const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'SATS'>('XOF');
+  const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'USDC' | 'SATS'>('XOF');
 
   // Navigation & View States within App
   const [isOnboarded, setIsOnboarded] = useState(true);
