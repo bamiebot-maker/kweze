@@ -6,10 +6,9 @@ import { SpendCashbackSection } from './SpendCashbackSection';
 import { FloatingCardsSection } from './FloatingCardsSection';
 import { BenefitsSection } from './BenefitsSection';
 import { FooterSection } from './FooterSection';
-import { Smartphone, Sparkles, Zap, Radio } from 'lucide-react';
 
 interface LandingPageProps {
-  onLaunchApp: () => void;
+  onApplyNow: () => void;
   onOpenVoice: () => void;
   onOpenInspector: () => void;
   activeCurrency: 'XOF' | 'NGN' | 'SATS';
@@ -17,7 +16,7 @@ interface LandingPageProps {
 }
 
 export const LandingPage: React.FC<LandingPageProps> = ({
-  onLaunchApp,
+  onApplyNow,
   onOpenVoice,
   onOpenInspector,
   activeCurrency,
@@ -25,61 +24,40 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   return (
     <div className="min-h-screen bg-white text-[#111A14] flex flex-col font-sans selection:bg-[#D6F830] selection:text-[#0C231E]">
-      {/* Top Banner (Matches Lime Strip in Mockup) */}
-      <TopBanner onLearnMore={onLaunchApp} />
+      {/* Top Banner (Slim Lime Strip Matching VERTEX) */}
+      <TopBanner onLearnMore={onApplyNow} />
 
-      {/* Main Navbar */}
+      {/* Main Navbar (Matching VERTEX) */}
       <Navbar
-        onLaunchApp={onLaunchApp}
-        onOpenInspector={onOpenInspector}
+        onApplyNow={onApplyNow}
         activeCurrency={activeCurrency}
         onChangeCurrency={onChangeCurrency}
       />
 
-      {/* Main Hero Section (Matches Mockup 1) */}
+      {/* Main Hero Section (Wide, Expansive, High-Resolution Matching VERTEX) */}
       <HeroSection
-        onStartCircle={onLaunchApp}
+        onStartCircle={onApplyNow}
         onOpenVoice={onOpenVoice}
       />
 
-      {/* Section 2: "Earn cashback everytime you spend" (Matches Mockup 1 Bottom) */}
-      <SpendCashbackSection onLearnRamps={onLaunchApp} />
+      {/* Section 2: "Earn cashback everytime you spend" (Matches VERTEX Mockup 1 Bottom) */}
+      <SpendCashbackSection onLearnRamps={onApplyNow} />
 
-      {/* Section 3: 3 Floating Metallic Cards Showcase (Matches Mockup 2) */}
-      <FloatingCardsSection onExplore={onLaunchApp} />
+      {/* Section 3: 3 Floating Metallic Cards Showcase (Matches VERTEX Mockup 2) */}
+      <FloatingCardsSection onExplore={onApplyNow} />
 
-      {/* Section 4: Benefits & Upgrade Card (Matches Mockup 3) */}
+      {/* Section 4: Benefits & Upgrade Card (Matches VERTEX Mockup 3) */}
       <BenefitsSection
-        onStartCircle={onLaunchApp}
+        onStartCircle={onApplyNow}
         onOpenVoice={onOpenVoice}
         onOpenInspector={onOpenInspector}
       />
 
-      {/* Footer */}
+      {/* Clean Production Footer */}
       <FooterSection
         onOpenInspector={onOpenInspector}
-        onLaunchApp={onLaunchApp}
+        onLaunchApp={onApplyNow}
       />
-
-      {/* Persistent Floating Quick Launch Pill (Bottom Right) */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center space-x-2">
-        <button
-          onClick={onOpenInspector}
-          className="hidden md:flex items-center space-x-1.5 px-4 py-2.5 rounded-full bg-[#0C231E] hover:bg-[#071713] text-white text-xs font-bold shadow-xl border border-white/20 transition-all hover:scale-105"
-        >
-          <Radio className="w-3.5 h-3.5 text-[#D6F830] animate-pulse" />
-          <span>Protocol Inspector</span>
-        </button>
-
-        <button
-          onClick={onLaunchApp}
-          className="h-13 px-5 py-3 rounded-full bg-[#D6F830] hover:bg-[#C5E824] active:scale-95 text-[#0C231E] font-black text-xs uppercase tracking-wider shadow-neon border-2 border-white flex items-center space-x-2 transition-all hover:scale-105"
-        >
-          <Smartphone className="w-4 h-4 stroke-[2.5]" />
-          <span>Open Mobile App</span>
-          <span className="w-2 h-2 rounded-full bg-forest-900 animate-ping"></span>
-        </button>
-      </div>
     </div>
   );
 };

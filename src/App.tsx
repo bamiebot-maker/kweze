@@ -25,17 +25,17 @@ import {
   publishToNostrRelays,
 } from './services/nostr';
 import { fetchLiveBitcoinState, createLightningInvoice } from './services/lightning';
-import { ArrowLeft, ExternalLink, Smartphone, Globe, Radio } from 'lucide-react';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 export function App() {
-  // Page Mode: 'landing' (VERTEX-style Marketing Showcase) or 'app' (Mobile Phone App)
+  // Page Mode: 'landing' (Production VERTEX Marketing Website) or 'app' (Mobile Phone App)
   const [pageView, setPageView] = useState<'landing' | 'app'>('landing');
 
   // Currency Selector
   const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'SATS'>('XOF');
 
   // Navigation & View States within App
-  const [isOnboarded, setIsOnboarded] = useState(true); // Default to dashboard for instant exploration
+  const [isOnboarded, setIsOnboarded] = useState(true);
   const [activeTab, setActiveTab] = useState<'home' | 'circles' | 'cards' | 'profile'>('home');
   const [selectedDialect, setSelectedDialect] = useState<Dialect>('wolof');
 
@@ -136,62 +136,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F7F0] text-[#111A14]">
-      {/* Top Controller Bar for Hackathon Judges & Desktop Users */}
-      <div className="sticky top-0 z-50 bg-[#0C1E17] text-white py-2 px-4 border-b border-forest-800/50 flex items-center justify-between shadow-md text-xs">
-        <div className="flex items-center space-x-2">
-          <span className="font-black text-[#D6F830] tracking-wider uppercase flex items-center space-x-1">
-            <span>⚡ KWEZE</span>
-          </span>
-          <span className="text-gray-400 hidden sm:inline">•</span>
-          <span className="text-gray-300 font-medium hidden sm:inline">
-            Dakar Bitcoin Hack 2026 Prototype
-          </span>
-        </div>
-
-        {/* View Switcher: Landing Page vs Mobile App */}
-        <div className="flex items-center space-x-1 bg-white/10 p-1 rounded-full border border-white/15">
-          <button
-            onClick={() => setPageView('landing')}
-            className={`px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 ${
-              pageView === 'landing'
-                ? 'bg-[#D6F830] text-[#0C231E] shadow-sm'
-                : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>Showcase Website</span>
-          </button>
-
-          <button
-            onClick={() => setPageView('app')}
-            className={`px-3 py-1 rounded-full font-bold transition-all flex items-center space-x-1 ${
-              pageView === 'app'
-                ? 'bg-[#D6F830] text-[#0C231E] shadow-sm'
-                : 'text-gray-300 hover:text-white'
-            }`}
-          >
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>Mobile App</span>
-          </button>
-        </div>
-
-        {/* Protocol Inspector Shortcut */}
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={() => setIsInspectorOpen(true)}
-            className="px-2.5 py-1 rounded-full bg-forest-800 hover:bg-forest-700 text-[#D6F830] font-bold text-[11px] border border-[#D6F830]/30 transition-all flex items-center space-x-1"
-          >
-            <Radio className="w-3 h-3 text-[#D6F830] animate-pulse" />
-            <span>Inspector</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main View Router */}
+    <div className="min-h-screen bg-white text-[#111A14]">
+      {/* Main View Router (No artificial preheaders - Pure Production Quality) */}
       {pageView === 'landing' ? (
         <LandingPage
-          onLaunchApp={() => setPageView('app')}
+          onApplyNow={() => setPageView('app')}
           onOpenVoice={() => {
             setPageView('app');
             setIsVoiceOpen(true);
@@ -201,15 +150,15 @@ export function App() {
           onChangeCurrency={setActiveCurrency}
         />
       ) : (
-        /* Mobile App View (With Option to return to landing) */
-        <div className="py-6 px-3 flex flex-col items-center">
+        /* Mobile App View (With Option to return to landing website) */
+        <div className="py-6 px-3 flex flex-col items-center bg-[#F6F7F0] min-h-screen">
           <div className="w-full max-w-[420px] mb-3 flex items-center justify-between text-xs font-bold text-gray-600">
             <button
               onClick={() => setPageView('landing')}
-              className="flex items-center space-x-1 hover:text-black transition-colors"
+              className="flex items-center space-x-1.5 hover:text-black transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Back to Showcase Website</span>
+              <span>Back to Website</span>
             </button>
             <button
               onClick={() => setIsInspectorOpen(true)}
