@@ -19,7 +19,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
               <span className="w-2.5 h-2.5 bg-[#D6F830] rounded-full"></span>
             </div>
             <p className="text-sm sm:text-base text-gray-400 font-medium max-w-md mb-6 leading-relaxed">
-              Africa’s most rewarding zero-fee savings protocol. Backed by Bitcoin Lightning, Nostr relays, and non-custodial mobile money rails.
+              The sovereign African community savings protocol. Protecting rotating tontines, esusu, and chamas with Bitcoin Lightning, Nostr web-of-trust, and local Voice AI.
             </p>
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#D6F830]">
               <span>Issued on Bitcoin Lightning &amp; Nostr Relays</span>
@@ -29,27 +29,27 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
           {/* Col 2: Navigation */}
           <div>
             <h5 className="text-xs font-bold uppercase tracking-wider text-gray-300 mb-4">
-              Products
+              Protocol Solutions
             </h5>
             <ul className="space-y-3 text-sm font-medium text-gray-400">
               <li>
-                <button onClick={onLaunchApp} className="hover:text-white transition-colors">
-                  Zero-Fee Credit Card
+                <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
+                  Provably Fair Cowrie Draw
                 </button>
               </li>
               <li>
-                <button onClick={onLaunchApp} className="hover:text-white transition-colors">
+                <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
                   Community Circles (Tontine)
                 </button>
               </li>
               <li>
-                <button onClick={onLaunchApp} className="hover:text-white transition-colors">
-                  Bitcoin Reserve Vault
+                <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
+                  Bitcoin Lightning Time-Locks
                 </button>
               </li>
               <li>
-                <button onClick={onLaunchApp} className="hover:text-white transition-colors">
-                  Mobile Money Ramps
+                <button onClick={onLaunchApp} className="hover:text-white transition-colors cursor-pointer">
+                  Wave &amp; Orange Money Ramps
                 </button>
               </li>
             </ul>
@@ -63,7 +63,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
             <ul className="space-y-3 text-sm font-medium text-gray-400">
               <li>
                 <a href="#benefits" className="hover:text-white transition-colors">
-                  Rewards &amp; Cashback
+                  The 4 Guarantees
                 </a>
               </li>
               <li>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Zap } from 'lucide-react';
+import { ArrowRight, Zap, ShieldCheck } from 'lucide-react';
 
 interface FloatingCardsSectionProps {
   onExplore: () => void;
@@ -8,30 +8,27 @@ interface FloatingCardsSectionProps {
 export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onExplore }) => {
   return (
     <section id="circles" className="w-full max-w-[1560px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
-      {/* 3 Floating Metallic Cards Showcase (Matches VERTEX Mockup 2) */}
+      {/* 3 Floating Metallic Cards Showcase */}
       <div className="w-full flex flex-col items-center mb-16">
         
         {/* The 3 Overlapping Tilted Cards */}
         <div className="relative w-full max-w-[760px] h-[360px] sm:h-[420px] flex items-center justify-center mb-12 select-none">
           
-          {/* Card 1: White Pearl Textured Card (Left, tilted -15deg) */}
+          {/* Card 1: White Pearl Textured Card (Left, tilted -14deg) */}
           <div className="absolute left-2 sm:left-10 top-4 w-[230px] sm:w-[280px] h-[145px] sm:h-[175px] rounded-2xl bg-gradient-to-br from-white via-[#F5F6EE] to-[#E5E8DC] p-5 shadow-2xl border border-white/60 -rotate-[14deg] hover:-rotate-[10deg] transition-transform duration-300 flex flex-col justify-between text-gray-900 z-10">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black tracking-widest uppercase opacity-70">
-                SANDAGA FABRIC
+                SANDAGA FABRIC TONTINE
               </span>
               <span className="text-xs font-black text-forest-900">KWEZE</span>
             </div>
             <div>
-              <span className="text-[10px] font-semibold text-gray-500 block">Round 4 / 10</span>
+              <span className="text-[10px] font-semibold text-gray-500 block">Round 4 of 10</span>
               <h4 className="text-base sm:text-lg font-black text-gray-950">500,000 CFA</h4>
             </div>
             <div className="flex items-center justify-between text-[9px] text-gray-500 border-t border-gray-200/60 pt-1">
-              <span>Mama Aissatou</span>
-              <div className="flex -space-x-1">
-                <span className="w-3.5 h-3.5 rounded-full bg-red-500 opacity-90 inline-block"></span>
-                <span className="w-3.5 h-3.5 rounded-full bg-amber-400 opacity-90 inline-block"></span>
-              </div>
+              <span>Mama Aissatou • Dakar</span>
+              <span className="font-bold text-emerald-700">Wave Paid ✓</span>
             </div>
           </div>
 
@@ -39,19 +36,19 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
           <div className="absolute center w-[240px] sm:w-[290px] h-[150px] sm:h-[180px] rounded-2xl bg-gradient-to-br from-[#103E33] via-[#0C2D24] to-[#071D17] p-5 shadow-2xl border border-teal-500/30 -rotate-[2deg] hover:rotate-0 transition-transform duration-300 flex flex-col justify-between text-white z-20">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black tracking-widest uppercase text-[#D6F830]">
-                LIGHTNING VAULT
+                LIGHTNING TIME-LOCK VAULT
               </span>
               <Zap className="w-4 h-4 text-[#D6F830] fill-[#D6F830]" />
             </div>
             <div>
-              <span className="text-[10px] font-semibold text-gray-300 block">Sovereign NWC</span>
+              <span className="text-[10px] font-semibold text-gray-300 block">Multi-Sig Escrow</span>
               <h4 className="text-xl sm:text-2xl font-black text-white">185,420 sats</h4>
-              <span className="text-[11px] font-bold text-[#D6F830]">≈ $168.50 USD</span>
+              <span className="text-[11px] font-bold text-[#D6F830]">≈ $168.50 USD • Inflation Protected</span>
             </div>
             <div className="flex items-center justify-between text-[9px] text-gray-300 border-t border-white/10 pt-1">
-              <span>aissatou@kweze.cash</span>
+              <span>Nostr Relays Gossiped</span>
               <span className="text-[8px] font-black bg-[#D6F830] text-forest-900 px-2 py-0.5 rounded-full">
-                ACTIVE
+                NON-CUSTODIAL
               </span>
             </div>
           </div>
@@ -60,41 +57,41 @@ export const FloatingCardsSection: React.FC<FloatingCardsSectionProps> = ({ onEx
           <div className="absolute right-2 sm:right-10 top-8 w-[230px] sm:w-[280px] h-[145px] sm:h-[175px] rounded-2xl bg-gradient-to-br from-[#E2FE45] via-[#D6F830] to-[#BFE31B] p-5 shadow-2xl border border-lime-300 rotate-[12deg] hover:rotate-[8deg] transition-transform duration-300 flex flex-col justify-between text-[#0C231E] z-10">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-black tracking-widest uppercase opacity-80">
-                LAGOS TECH AJO
+                LAGOS TECH UNION AJO
               </span>
               <span className="text-xs font-black text-[#0C231E]">KWEZE</span>
             </div>
             <div>
-              <span className="text-[10px] font-bold opacity-75 block">Weekly Pool</span>
+              <span className="text-[10px] font-bold opacity-75 block">Weekly Pot</span>
               <h4 className="text-base sm:text-lg font-black text-[#0C231E]">₦1,000,000 NGN</h4>
             </div>
             <div className="flex items-center justify-between text-[9px] font-bold opacity-80 border-t border-[#0C231E]/15 pt-1">
-              <span>Round 5 / 10</span>
-              <div className="flex -space-x-1">
-                <span className="w-3.5 h-3.5 rounded-full bg-[#0C231E] opacity-90 inline-block"></span>
-                <span className="w-3.5 h-3.5 rounded-full bg-forest-700 opacity-90 inline-block"></span>
-              </div>
+              <span>Round 5 of 10</span>
+              <span className="font-extrabold text-[#0C231E]">Garant Co-Signed ✓</span>
             </div>
           </div>
         </div>
 
-        {/* Section Headline & Copy (Matches VERTEX Mockup 2 Typography & Layout) */}
+        {/* Section Headline & Copy: Authentic African Community Messaging */}
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center pt-10 border-t border-gray-200/80">
           <div>
+            <span className="text-xs font-bold text-forest-800 uppercase tracking-wider block mb-2">
+              Sovereign Community Finance
+            </span>
             <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-black tracking-[-0.035em] text-[#0C1E17] leading-tight">
-              The credit card that opens doors for everyone
+              The community vault that opens doors for everyone
             </h2>
           </div>
 
           <div className="flex flex-col items-start md:items-end text-left md:text-right space-y-4">
             <p className="text-base sm:text-lg text-gray-600 font-medium max-w-lg leading-relaxed">
-              Ready for a credit card that believes in your potential? We welcome everyone, regardless of credit history.
+              No collateral deed papers. No invasive bank loan officers. Just your trusted circle, secured by Bitcoin cryptographic time-locks and social reputation.
             </p>
             <button
               onClick={onExplore}
               className="h-13 px-8 rounded-full bg-[#D6F830] hover:bg-[#C5E824] active:scale-95 text-[#0C231E] font-black text-xs uppercase tracking-wider shadow-md hover:shadow-neon transition-all flex items-center space-x-2 cursor-pointer"
             >
-              <span>Get a Kweze Circle</span>
+              <span>Explore Active Circles</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>

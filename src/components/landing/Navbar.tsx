@@ -96,9 +96,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary Action Button */}
           <button
             onClick={onApplyNow}
-            className="h-11 px-7 rounded-full bg-[#0C231E] hover:bg-[#071713] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center space-x-2"
+            className="h-11 px-7 rounded-full bg-[#0C231E] hover:bg-[#071713] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
           >
-            <span>Apply Now</span>
+            <span>Launch App</span>
           </button>
         </div>
 
@@ -106,9 +106,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex sm:hidden items-center space-x-2">
           <button
             onClick={onApplyNow}
-            className="h-9 px-4 rounded-full bg-[#0C231E] text-white font-bold text-[11px] uppercase tracking-wider"
+            className="h-9 px-4 rounded-full bg-[#0C231E] text-white font-bold text-[11px] uppercase tracking-wider cursor-pointer"
           >
-            Apply Now
+            Launch App
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
