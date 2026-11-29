@@ -1,24 +1,25 @@
-# KWEZE — Sovereign African Community Savings Protocol (Tontine / Esusu / Susu)
-> Built for the **Dakar Bitcoin Hack by BTrust (2026)**  
-> Enhancing the financial life of African people through **Bitcoin Lightning, Nostr, Local Voice AI, and Mobile Money Rails**.
+# Kweze: Sovereign African Community Savings Protocol
+
+> **Sovereign Rotating Savings (Tontines, Esusu, Susu) on Stellar & Soroban**  
+> Protecting community wealth against inflation and default with **Soroban smart contracts, Stellar USDC, Yellow Card anchors, and Local Voice AI**.
 
 ---
 
 ## 🌍 The Problem Kweze Solves
 
-Over 70% of Sub-Saharan Africa's informal economy saves through community circles: **Tontines** in Senegal and Francophone West Africa, **Esusu / Ajo** in Nigeria, and **Susu** in Ghana. These groups rotate pooled funds to buy wholesale goods, pay school fees, and hedge against bank exclusion.
+Over 350 million Africans rely on informal rotating savings groups: **Tontines** across Senegal and Francophone West Africa, **Esusu / Ajo** in Nigeria, and **Chamas** in East Africa. These cooperatives rotate pooled funds to buy wholesale inventory, pay school fees, and build generational wealth outside bureaucratic commercial banks.
 
-However, traditional informal savings face 4 critical failures:
-1. **The "Win-and-Vanish" Default:** A member collects the jackpot in Round 2, disappears, or changes their phone number.
-2. **Currency Collapse (Inflation):** In Nigeria and Ghana, members who wait 6–10 months for their turn lose up to 30% of their purchasing power to local fiat debasement.
-3. **Rigged Draws:** Organizers often manipulate paper ballots to favor friends or relatives with early payout slots.
-4. **The Crypto Literacy & On-Ramp Hurdle:** Market vendors live in an oral/voice culture and cannot move money without **Wave, Orange Money, or OPay**.
+Traditional informal circles face 4 structural failure modes:
+1. **Treasurer Theft & Embezzlement:** Physical cash kept in wooden lockboxes gets stolen, or organizers abscond with the pool.
+2. **The "Person C" Default Crisis:** A member takes the Week 2 pot and stops paying for the remaining rounds.
+3. **Severe Currency Devaluation:** Saving in local fiat (CFA, Naira, Cedi) over a 6–10 month rotation causes late winners to lose 25%–35% of their purchasing power to inflation.
+4. **Rigged Paper Hat Draws:** Organizers secretly manipulate folded paper tickets to give early payout rounds to favored members.
 
 ---
 
-## ⚡ The Kweze Solution: Protocol Architecture
+## ⭐ The Kweze Solution: Protocol Architecture
 
-Kweze is a mobile-first Progressive Web App (PWA) modeled around modern African digital banking aesthetics that combines four core engines:
+Kweze is a mobile-first application designed for African market vendors and merchant guilds, combining four sovereign layers:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -28,82 +29,97 @@ Kweze is a mobile-first Progressive Web App (PWA) modeled around modern African 
                                     │
     ┌───────────────────┬───────────┴───────────┬───────────────────┐
     ▼                   ▼                       ▼                   ▼
-1. INCLUSIVE AI     2. GAMIFIED BALLOT      3. SOVEREIGN MONEY   4. NOSTR MESH
-• Live Web Speech   • Provably Fair         • Embedded LN wallet • NIP-33 Circle
-  recognition         Cowrie Draw             (BOLT-11 / NWC)      State (Kind 30078)
-• African dialect   • Commit-Reveal seed    • Dual-currency:     • Kind 1059 Group
-  intent parser:      from BTC block hash     CFA/NGN ⇄ Sats       Receipts
-  Wolof, Pidgin,    • Anti-peeking single   • Native Ramps:      • Kind 30079 Proof
-  French, English     pick guarantee          Wave, Orange, OPay   of Default WoT
+1. ORAL-FIRST AI    2. GAMIFIED BALLOT      3. SOROBAN ESCROW   4. MOBILE ANCHORS
+• Web Speech        • Provably Fair         • Non-custodial     • Instant Wave,
+  recognition in      Cowrie Draw             WASM smart          Orange Money &
+  Wolof, Pidgin,    • Commit-reveal math      contracts           OPay anchors
+  French, Swahili     anchored to Stellar   • 70/30 retention   • Physical cash at
+• Zero seed phrases   ledger sequence         and auto-slashing   400k+ MoneyGram
+  or complex forms  • Verifiable on-chain     security bond       agent counters
 ```
 
 ---
 
-## 🛠️ The Real Technical Engines (Not Just a Template)
+## 🛠️ Core Technical Implementation
 
-### 1. Live Bitcoin Mempool & Lightning Integration (`src/services/lightning.ts`)
-* **Real Mempool.space REST API Integration:** Fetches live block height, tip hash, recommended sat/vB fees, and live BTC/USD prices in real time.
-* **Dual-Currency FX Engine:** Calculates live CFA (XOF) and Naira (NGN) rates against Bitcoin satoshis so vendors always know their exact value.
-* **Cryptographic Lightning Invoices:** Generates real BOLT-11 invoices with SHA-256 payment hashes (`r_hash`) and pre-images.
-* **WebLN & Nostr Wallet Connect (NWC / NIP-47):** Ready for self-custodial browser wallet connections (Alby, Mutiny, Voltage).
+### 1. Soroban Rust Smart Contract (`contracts/tontine_pool/src/lib.rs`)
+* **State Machine:** Governs circle lifecycle from registration, bond locking, rotation rounds, to pool completion.
+* **Non-Custodial Escrow:** Pooled funds are held autonomously on Stellar; no single group elder or admin can drain the treasury.
+* **70/30 Liquidity Retention Rule:** Early winners (Rounds 1–3) receive 70% immediate liquidity, while 30% is retained in smart escrow to fund their upcoming weekly contributions.
+* **Automated Bond Slashing:** Upfront security bonds (1x contribution) are automatically slashed and redistributed if a member misses a round deadline.
 
-### 2. Live Nostr Relay Protocol (`src/services/nostr.ts`)
-* **Sovereign Key Management:** Generates secp256k1 keypairs locally in the browser with `npub` and `nsec` bech32 encoding.
-* **BIP-340 Schnorr Signatures:** Cryptographically signs events:
-  * `Kind 30078`: Parameterized Replaceable Event for Circle state, cadences, and roster.
-  * `Kind 1059`: Encrypted contribution proof receipts.
-  * `Kind 30079`: Proof of Default blacklisting event.
-* **Live WebSocket Broadcast:** Establishes live WebSocket connections to public Nostr relays (`wss://relay.damus.io`, `wss://nos.lol`, `wss://relay.primal.net`).
+### 2. Live Stellar Telemetry & Anchor Integration (`src/services/stellar.ts`)
+* **Live Horizon RPC Connection:** Fetches current ledger sequence, Protocol 21 telemetry, and deterministic base fees (0.00001 XLM / $0.000001 per transaction).
+* **Multi-Currency Anchor Quotes:** Real-time conversion between West African CFA (XOF), Nigerian Naira (NGN), and Stellar USDC via Yellow Card and MoneyGram anchors.
+* **Deterministic Finality:** Consensus settlement in 3.5 to 5.0 seconds with zero payment channel routing bottlenecks.
 
-### 3. Provably Fair Commit-Reveal Cowrie Draw (`src/services/provablyFair.ts`)
-* Implements the **Cowrie Ballot Ritual** (*Tirage au Sort*):
-  $$\text{Master Seed} = \text{SHA256}(S_1 \oplus S_2 \dots \oplus S_{10} \oplus \text{BitcoinBlockHash})$$
-* Uses a deterministic Fisher-Yates shuffle seeded by the master entropy.
-* Includes an on-screen **Cryptographic Proof Verifier** so judges can mathematically verify that the draw was 100% un-rigged.
+### 3. Multi-Dialect Voice AI (`src/services/voiceAi.ts`)
+* **Oral Culture First:** Designed for market stall vendors who prefer voice interaction over complex forms.
+* **Supported Languages:** Native speech recognition and audio synthesis in **Wolof, Nigerian Pidgin, French, and Swahili**.
+* **Intent-to-Contract Parsing:** Voice commands ("Contribute 50,000 CFA for Week 3") automatically translate into signed Soroban contract calls.
 
-### 4. Real Voice AI Speech-to-Intent (`src/services/voiceAi.ts`)
-* Uses native browser **Web Speech Recognition** (`webkitSpeechRecognition`) with the user's real microphone.
-* Custom natural language intent parser for African trade expressions:
-  * 🇸🇳 Wolof: *"Mame Diarra, versena 50,000 CFA ci tontine bi."*
-  * 🇳🇬 Pidgin: *"I wan pay my 50k weekly contribution for Sandaga Circle."*
-  * 🇫🇷 French: *"Paiement de 50 000 francs effectué pour la tontine."*
-* SpeechSynthesis audio response played back to the user in their selected language.
-
-### 5. Seamless African On/Off-Ramp Simulator (`src/services/ramp.ts`)
-* Native integration for **Wave**, **Orange Money**, **OPay / Moniepoint**, and **Lightning Network**.
-* Fiat is swapped into Sats inside the time-locked circle vault, and settled directly back to local mobile money on jackpot day.
+### 4. Provably Fair Cowrie Ballot (`src/services/provablyFair.ts`)
+* **The Ritual:** Replaces the opaque paper-hat drawing ritual with cryptographic commit-reveal ballot math.
+* **Verifiable Randomness:** Each member's secret salt is combined with the latest Stellar ledger hash using a deterministic Fisher-Yates shuffle.
+* **Public Verification:** Any member can independently verify the rotation order via the in-app Protocol Inspector.
 
 ---
 
-## 🚀 One-Command Quickstart
+## 🚀 Quickstart & Local Development
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
 
 ```bash
-# Clone and install dependencies
+# Clone the repository
 git clone https://github.com/your-username/kweze.git
 cd kweze
+
+# Install frontend dependencies
 npm install
 
 # Start local development server
 npm run dev
 
-# Open in browser:
-# http://localhost:5173
+# Build production bundle
+npm run build
 ```
 
 ---
 
-## 🔍 How to Test During Hackathon Evaluation
+## 📁 Repository Structure
 
-1. Open **[http://localhost:5173/](http://localhost:5173/)**.
-2. Click **`🔍 Protocol Inspector`** in the top bar to inspect:
-   * Live Bitcoin block height & fee recommendations from mempool.space.
-   * Active Nostr keypair and signed Kind 30078 event.
-   * Broadcast signed events to live Nostr relays and observe real WebSocket replies.
-   * Run the mathematical commit-reveal proof verification.
-3. Click **`🎙️ Live Voice AI`** (or the glowing lime button in bottom nav):
-   * Speak into your microphone or click one of the Wolof/Pidgin/French test phrases.
-   * Watch the AI extract the structured action and sign a Nostr contribution receipt!
-4. Click **`🎲 Cowrie Draw`**:
-   * Experience the 10-cowrie commit-reveal draw with the single-pick rule and confetti.
-5. Click **`Top Up`** or **`Send`**:
-   * Simulate instant funding and cash-out via Wave and Orange Money.
+```
+kweze/
+├── contracts/
+│   └── tontine_pool/
+│       ├── Cargo.toml                # Soroban contract manifest
+│       └── src/lib.rs                # Rust WASM smart contract
+├── src/
+│   ├── components/
+│   │   ├── landing/                  # Responsive public showcase pages
+│   │   ├── HomeDashboardView.tsx     # Mobile dashboard with card stacks
+│   │   ├── CircleAnalyticsView.tsx   # Pot progress & 10-round bar chart
+│   │   ├── CardsVaultView.tsx        # Stellar USDC vault & anchor balances
+│   │   ├── VoiceAssistantModal.tsx   # Multi-dialect voice assistant
+│   │   ├── CowrieBallotModal.tsx     # Cryptographic fair draw modal
+│   │   ├── RampModal.tsx             # Wave/Orange Money/MoneyGram ramps
+│   │   └── ProtocolInspectorModal.tsx# Live Stellar Horizon & Soroban viewer
+│   ├── services/
+│   │   ├── stellar.ts                # Stellar Horizon & Soroban service
+│   │   ├── voiceAi.ts                # Web Speech recognition & synthesis
+│   │   └── provablyFair.ts           # Cryptographic commit-reveal shuffle
+│   ├── types.ts                      # Protocol type definitions
+│   └── App.tsx                       # Root view router
+├── package.json
+└── README.md
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the open-source MIT License.

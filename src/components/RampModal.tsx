@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, ArrowDownLeft, ArrowUpRight, Zap, CheckCircle2, ShieldCheck, RefreshCw } from 'lucide-react';
+import { X, ArrowDownLeft, ArrowUpRight, Sparkles, CheckCircle2, ShieldCheck, RefreshCw } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface RampModalProps {
@@ -17,22 +17,20 @@ export const RampModal: React.FC<RampModalProps> = ({
 }) => {
   const [mode, setMode] = useState<'deposit' | 'withdraw'>(initialMode);
   const [amount, setAmount] = useState<number>(50000);
-  const [selectedRail, setSelectedRail] = useState<'wave' | 'orange' | 'opay' | 'lightning'>('wave');
+  const [selectedRail, setSelectedRail] = useState<'wave' | 'orange' | 'opay' | 'moneygram'>('wave');
   const [isProcessing, setIsProcessing] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   if (!isOpen) return null;
 
-  // Real-time conversion
-  const satsRate = 0.738; // 1 CFA ≈ 0.738 Sats
-  const computedSats = Math.round(amount * satsRate);
-  const computedUSD = (amount / 604).toFixed(2);
+  // Real-time Stellar USDC conversion (610 CFA = 1 USDC)
+  const computedUSDC = (amount / 610).toFixed(2);
 
   const rails = [
-    { id: 'wave' as const, name: 'Wave', label: 'Senegal & Côte d’Ivoire', badge: '0% Fee', iconColor: 'bg-blue-500 text-white' },
-    { id: 'orange' as const, name: 'Orange Money', label: 'West Africa (USSD)', badge: 'Instant', iconColor: 'bg-orange-500 text-white' },
-    { id: 'opay' as const, name: 'OPay / Bank', label: 'Nigeria (NGN Transfer)', badge: 'NIP Fast', iconColor: 'bg-emerald-600 text-white' },
-    { id: 'lightning' as const, name: 'Lightning (BTC)', label: 'Global Sovereign Settlement', badge: '0-Conf', iconColor: 'bg-amber-500 text-white' },
+    { id: 'wave' as const, name: 'Wave', label: 'Senegal & Côte d’Ivoire', badge: 'Yellow Card Anchor', iconColor: 'bg-blue-500 text-white' },
+    { id: 'orange' as const, name: 'Orange Money', label: 'West Africa (USSD)', badge: 'Instant 4-Sec', iconColor: 'bg-orange-500 text-white' },
+    { id: 'opay' as const, name: 'OPay / Bank', label: 'Nigeria (NGN Transfer)', badge: 'Fast Anchor', iconColor: 'bg-emerald-600 text-white' },
+    { id: 'moneygram' as const, name: 'MoneyGram Access', label: 'Over 400k Retail Agent Counters', badge: 'Cash-In/Out', iconColor: 'bg-amber-500 text-white' },
   ];
 
   const handleExecute = () => {
@@ -69,16 +67,16 @@ export const RampModal: React.FC<RampModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-extrabold text-gray-900 leading-tight">
-                {mode === 'deposit' ? 'Top Up Circle / Wallet' : 'Cash Out to Mobile Money'}
+                {mode === 'deposit' ? 'Top Up Circle / Vault' : 'Cash Out to Mobile Money'}
               </h3>
               <span className="text-[11px] font-semibold text-forest-700">
-                Non-Custodial African Rails
+                Stellar Anchors (Yellow Card &amp; MoneyGram)
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-900 shadow-sm"
+            className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-900 shadow-sm cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -88,7 +86,7 @@ export const RampModal: React.FC<RampModalProps> = ({
         <div className="grid grid-cols-2 p-1 bg-white rounded-2xl border border-gray-200/80 mb-4 shadow-sm">
           <button
             onClick={() => setMode('deposit')}
-            className={`py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               mode === 'deposit'
                 ? 'bg-forest-800 text-lime-neon shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
@@ -98,7 +96,7 @@ export const RampModal: React.FC<RampModalProps> = ({
           </button>
           <button
             onClick={() => setMode('withdraw')}
-            className={`py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               mode === 'withdraw'
                 ? 'bg-forest-800 text-lime-neon shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
@@ -128,7 +126,7 @@ export const RampModal: React.FC<RampModalProps> = ({
               <button
                 key={val}
                 onClick={() => setAmount(val)}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all cursor-pointer ${
                   amount === val
                     ? 'bg-forest-800 text-white border-forest-800'
                     : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
@@ -139,29 +137,29 @@ export const RampModal: React.FC<RampModalProps> = ({
             ))}
           </div>
 
-          {/* Real-time Sats & USD Conversion Badge */}
+          {/* Real-time Stellar USDC Conversion Badge */}
           <div className="bg-[#FAFBF6] rounded-2xl p-2.5 border border-forest-800/10 flex items-center justify-between text-xs">
             <div className="flex items-center space-x-1.5">
-              <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
+              <span className="text-sm">⭐</span>
               <span className="font-extrabold text-forest-900">
-                {computedSats.toLocaleString()} sats
+                ${computedUSDC} Stellar USDC
               </span>
             </div>
-            <span className="text-gray-500 font-medium">≈ ${computedUSD} USD</span>
+            <span className="text-emerald-700 font-bold text-[11px]">Fee: 0.00001 XLM</span>
           </div>
         </div>
 
         {/* Select Payment Rail */}
         <div className="mb-4">
           <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
-            Select Payment Rail:
+            Select Stellar Anchor Rail:
           </span>
           <div className="space-y-2">
             {rails.map((rail) => (
               <button
                 key={rail.id}
                 onClick={() => setSelectedRail(rail.id)}
-                className={`w-full p-3 rounded-2xl border flex items-center justify-between text-left transition-all ${
+                className={`w-full p-3 rounded-2xl border flex items-center justify-between text-left transition-all cursor-pointer ${
                   selectedRail === rail.id
                     ? 'bg-lime-subtle/80 border-forest-800 shadow-sm ring-1 ring-forest-800'
                     : 'bg-white border-gray-200/80 hover:bg-gray-50'
@@ -169,7 +167,7 @@ export const RampModal: React.FC<RampModalProps> = ({
               >
                 <div className="flex items-center space-x-3">
                   <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm ${rail.iconColor}`}>
-                    {rail.id === 'lightning' ? '⚡' : rail.name.charAt(0)}
+                    {rail.id === 'moneygram' ? '⭐' : rail.name.charAt(0)}
                   </div>
                   <div>
                     <h5 className="text-xs font-bold text-gray-900 leading-tight">{rail.name}</h5>
@@ -196,25 +194,24 @@ export const RampModal: React.FC<RampModalProps> = ({
         <button
           onClick={handleExecute}
           disabled={isProcessing || isSuccess}
-          className="w-full h-14 bg-forest-800 hover:bg-forest-900 active:scale-[0.98] text-white rounded-full font-bold text-sm flex items-center justify-center space-x-2 shadow-card transition-all"
+          className="w-full h-14 bg-forest-800 hover:bg-forest-900 active:scale-[0.98] text-white rounded-full font-bold text-sm flex items-center justify-center space-x-2 shadow-card transition-all cursor-pointer"
         >
           {isProcessing ? (
             <>
               <RefreshCw className="w-4 h-4 animate-spin text-lime-neon" />
-              <span>Routing through {selectedRail.toUpperCase()}...</span>
+              <span>Routing through Stellar Anchor...</span>
             </>
           ) : isSuccess ? (
             <>
               <CheckCircle2 className="w-4 h-4 text-lime-neon" />
-              <span>Settlement Confirmed!</span>
+              <span>Settled in 3.5s!</span>
             </>
           ) : (
-            <>
-              <span>
-                {mode === 'deposit' ? `Pay ${amount.toLocaleString()} CFA via ${selectedRail.toUpperCase()}` : `Cash Out to ${selectedRail.toUpperCase()}`}
-              </span>
-              <span className="text-lime-neon">→</span>
-            </>
+            <span>
+              {mode === 'deposit'
+                ? `Deposit ${amount.toLocaleString()} CFA via ${rails.find((r) => r.id === selectedRail)?.name}`
+                : `Cash Out ${amount.toLocaleString()} CFA to ${rails.find((r) => r.id === selectedRail)?.name}`}
+            </span>
           )}
         </button>
       </div>

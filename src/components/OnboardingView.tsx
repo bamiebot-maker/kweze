@@ -28,8 +28,8 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
       {/* Top Section: Hero Image Container (Matches leftmost screen in mockup) */}
       <div className="relative w-full h-[360px] rounded-3xl overflow-hidden shadow-soft mb-6 bg-forest-900">
         <img
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80"
-          alt="African woman with smartphone"
+          src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=800&auto=format&fit=crop&q=80"
+          alt="Confident Black African woman market entrepreneur using her mobile phone"
           className="w-full h-full object-cover object-top"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
