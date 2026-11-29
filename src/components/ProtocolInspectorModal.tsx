@@ -278,11 +278,22 @@ impl TontinePool {
                 <pre>{sampleRustCode}</pre>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
-                <span>Contract ID:</span>
-                <span className="font-mono text-[10px] text-white">
-                  {KWEZE_SOROBAN_CONTRACT_ID.slice(0, 18)}...
-                </span>
+              <div className="flex flex-col space-y-1.5 pt-2 border-t border-white/10 text-xs text-gray-400">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-gray-300">Live Deployed Contract ID:</span>
+                  <a
+                    href={`https://stellar.expert/explorer/testnet/contract/${KWEZE_SOROBAN_CONTRACT_ID}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center space-x-1 text-lime-neon hover:underline font-bold text-[11px]"
+                  >
+                    <span>View on Stellar Expert</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+                <div className="bg-black/50 p-2 rounded-lg font-mono text-[11px] text-lime-200 select-all break-all">
+                  {KWEZE_SOROBAN_CONTRACT_ID}
+                </div>
               </div>
             </div>
           </div>

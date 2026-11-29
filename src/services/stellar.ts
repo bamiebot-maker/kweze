@@ -42,8 +42,10 @@ export interface AnchorQuote {
 const HORIZON_TESTNET = 'https://horizon-testnet.stellar.org';
 const SOROBAN_RPC = 'https://soroban-testnet.stellar.org';
 
-// Default Soroban Contract Address for Kweze Tontine Pool
-export const KWEZE_SOROBAN_CONTRACT_ID = 'CCKWEZE7TONTINE7POOL7SOROBAN7ESCROW7WASM7SECURE';
+// Live Deployed Soroban Contract Address for Kweze Tontine Pool on Stellar Testnet
+export const KWEZE_SOROBAN_CONTRACT_ID = 'CAZCFWBOZCZHKE7Q7LP2DC6D2XMEURCEKXM2GKNR7BSEOFWB33MG6AJL';
+export const KWEZE_DEPLOYMENT_TX_HASH = '467c8752c78ea0d009ea656e45695de102aaccf38dc0514ae115d757b2b769fa';
+export const KWEZE_STELLAR_EXPLORER_URL = `https://stellar.expert/explorer/testnet/contract/${KWEZE_SOROBAN_CONTRACT_ID}`;
 
 /**
  * Fetch live network state from Stellar Horizon testnet

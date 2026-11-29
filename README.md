@@ -43,6 +43,9 @@ Kweze is a mobile-first application designed for African market vendors and merc
 ## 🛠️ Core Technical Implementation
 
 ### 1. Soroban Rust Smart Contract (`contracts/tontine_pool/src/lib.rs`)
+* **Live Deployed Contract ID:** [`CAZCFWBOZCZHKE7Q7LP2DC6D2XMEURCEKXM2GKNR7BSEOFWB33MG6AJL`](https://stellar.expert/explorer/testnet/contract/CAZCFWBOZCZHKE7Q7LP2DC6D2XMEURCEKXM2GKNR7BSEOFWB33MG6AJL)
+* **Instantiation Tx Hash:** `467c8752c78ea0d009ea656e45695de102aaccf38dc0514ae115d757b2b769fa`
+* **WASM Hash:** `e6263723f3ad79b3e2f0914f733dcf6c31761a066b2d7a8baffb52ea1dd3d327`
 * **State Machine:** Governs circle lifecycle from registration, bond locking, rotation rounds, to pool completion.
 * **Non-Custodial Escrow:** Pooled funds are held autonomously on Stellar; no single group elder or admin can drain the treasury.
 * **70/30 Liquidity Retention Rule:** Early winners (Rounds 1–3) receive 70% immediate liquidity, while 30% is retained in smart escrow to fund their upcoming weekly contributions.
