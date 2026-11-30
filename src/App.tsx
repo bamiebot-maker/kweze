@@ -12,6 +12,7 @@ import { CowrieBallotModal } from './components/CowrieBallotModal';
 import { RampModal } from './components/RampModal';
 import { SlotSwapModal } from './components/SlotSwapModal';
 import { ProtocolInspectorModal } from './components/ProtocolInspectorModal';
+import { AdminDashboardView } from './components/AdminDashboardView';
 
 import {
   INITIAL_CIRCLES,
@@ -28,8 +29,8 @@ import { fetchLiveBitcoinState, createLightningInvoice } from './services/lightn
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 export function App() {
-  // Page Mode: 'landing' (Production Kweze Protocol Website) or 'app' (Mobile Phone App)
-  const [pageView, setPageView] = useState<'landing' | 'app'>('landing');
+  // Page Mode: 'landing' (Website), 'app' (Mobile Phone App), or 'admin' (Tier-5 Operations Console)
+  const [pageView, setPageView] = useState<'landing' | 'app' | 'admin'>('landing');
 
   // Currency Selector
   const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'USDC' | 'SATS'>('XOF');
@@ -137,8 +138,10 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#111A14]">
-      {/* Main View Router (No artificial preheaders - Pure Production Quality) */}
-      {pageView === 'landing' ? (
+      {/* Main View Router */}
+      {pageView === 'admin' ? (
+        <AdminDashboardView onBackToApp={() => setPageView('landing')} />
+      ) : pageView === 'landing' ? (
         <LandingPage
           onApplyNow={() => setPageView('app')}
           onOpenVoice={() => {
@@ -146,6 +149,7 @@ export function App() {
             setIsVoiceOpen(true);
           }}
           onOpenInspector={() => setIsInspectorOpen(true)}
+          onOpenAdmin={() => setPageView('admin')}
           activeCurrency={activeCurrency}
           onChangeCurrency={setActiveCurrency}
         />
@@ -155,16 +159,22 @@ export function App() {
           <div className="w-full max-w-[420px] mb-3 flex items-center justify-between text-xs font-bold text-gray-600">
             <button
               onClick={() => setPageView('landing')}
-              className="flex items-center space-x-1.5 hover:text-black transition-colors"
+              className="flex items-center space-x-1.5 hover:text-black transition-colors cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Website</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Website</span>
+            </button>
+            <button
+              onClick={() => setPageView('admin')}
+              className="text-[#0C231E] bg-[#D6F830] px-2.5 py-1 rounded-full font-black text-[10px] uppercase hover:bg-[#C5E824] transition-all shadow-sm cursor-pointer"
+            >
+              Admin Console
             </button>
             <button
               onClick={() => setIsInspectorOpen(true)}
-              className="text-forest-800 hover:underline flex items-center space-x-1"
+              className="text-forest-800 hover:underline flex items-center space-x-1 cursor-pointer"
             >
-              <span>Inspect Protocol</span>
+              <span>Protocol</span>
               <ExternalLink className="w-3 h-3" />
             </button>
           </div>

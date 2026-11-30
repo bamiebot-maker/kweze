@@ -16,6 +16,7 @@ interface LandingPageProps {
   onApplyNow: () => void;
   onOpenVoice: () => void;
   onOpenInspector: () => void;
+  onOpenAdmin?: () => void;
   activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
   onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
@@ -24,6 +25,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onApplyNow,
   onOpenVoice,
   onOpenInspector,
+  onOpenAdmin,
   activeCurrency,
   onChangeCurrency,
 }) => {
@@ -35,6 +37,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* 2. Main Navbar with Links to All Pages/Sections */}
       <Navbar
         onApplyNow={onApplyNow}
+        onOpenAdmin={onOpenAdmin}
         activeCurrency={activeCurrency}
         onChangeCurrency={onChangeCurrency}
       />

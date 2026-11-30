@@ -3,12 +3,14 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onApplyNow: () => void;
+  onOpenAdmin?: () => void;
   activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
   onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onApplyNow,
+  onOpenAdmin,
   activeCurrency,
   onChangeCurrency,
 }) => {
@@ -92,6 +94,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             )}
           </div>
+
+          {/* Admin Console Pill */}
+          {onOpenAdmin && (
+            <button
+              onClick={onOpenAdmin}
+              className="h-10 px-3.5 rounded-full bg-forest-800/10 hover:bg-forest-800/20 text-[#0C231E] font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Admin Console</span>
+            </button>
+          )}
 
           {/* Primary Action Button */}
           <button
