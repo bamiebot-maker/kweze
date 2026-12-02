@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  html,
   body {
-    @apply bg-[#F6F7F0] text-gray-900 antialiased selection:bg-lime-neon selection:text-forest-900;
+    @apply bg-[#F6F7F0] text-gray-900 antialiased selection:bg-lime-neon selection:text-forest-900 overflow-x-hidden max-w-full;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }

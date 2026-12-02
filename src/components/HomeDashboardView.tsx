@@ -80,7 +80,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F6F7F0] px-5 pt-3 pb-28 select-none">
+    <div className="flex-1 w-full min-w-0 overflow-x-hidden flex flex-col bg-[#F6F7F0] px-4 sm:px-5 pt-4 pb-28 select-none">
       {/* Top Header: Avatar, Name, Balance & Notification */}
       <div className="flex items-center justify-between mb-3.5">
         <div className="flex items-center space-x-3">
@@ -162,7 +162,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           {/* Card 1: Active Circle Card (Soft Mint Teal) */}
           <div
             onClick={onOpenAnalytics}
-            className="flex-shrink-0 w-[275px] h-[170px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[252px] sm:w-[275px] h-[168px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="absolute -top-10 -right-10 w-36 h-36 bg-white/20 rounded-full blur-xl pointer-events-none"></div>
 
@@ -224,7 +224,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               if (second) onSelectCircle(second);
               onOpenRamp('deposit');
             }}
-            className="flex-shrink-0 w-[275px] h-[170px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[252px] sm:w-[275px] h-[168px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="flex items-start justify-between">
               <span className="text-xs font-bold text-lime-neon uppercase tracking-wide">
@@ -316,35 +316,35 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
       )}
 
       {/* Primary Action Buttons */}
-      <div className="grid grid-cols-3 gap-2.5 mb-3.5">
+      <div className="grid grid-cols-3 gap-2 mb-3.5">
         <button
           onClick={() => onOpenRamp('deposit')}
-          className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+          className="h-12 px-1.5 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1 shadow-sm transition-all cursor-pointer"
         >
-          <div className="w-7 h-7 rounded-full bg-forest-100 flex items-center justify-center text-forest-800">
-            <ArrowDownLeft className="w-4 h-4" />
+          <div className="w-6 h-6 rounded-full bg-forest-100 flex items-center justify-center text-forest-800 flex-shrink-0">
+            <ArrowDownLeft className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-bold text-gray-900">Pay Share</span>
+          <span className="text-[11px] sm:text-xs font-bold text-gray-900 whitespace-nowrap">Pay Share</span>
         </button>
 
         <button
           onClick={() => onOpenRamp('withdraw')}
-          className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+          className="h-12 px-1.5 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1 shadow-sm transition-all cursor-pointer"
         >
-          <div className="w-7 h-7 rounded-full bg-lime-subtle flex items-center justify-center text-forest-900">
-            <ArrowUpRight className="w-4 h-4" />
+          <div className="w-6 h-6 rounded-full bg-lime-subtle flex items-center justify-center text-forest-900 flex-shrink-0">
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-bold text-gray-900">Cash Out</span>
+          <span className="text-[11px] sm:text-xs font-bold text-gray-900 whitespace-nowrap">Cash Out</span>
         </button>
 
         <button
           onClick={onOpenSwap}
-          className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+          className="h-12 px-1.5 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1 shadow-sm transition-all cursor-pointer"
         >
-          <div className="w-7 h-7 rounded-full bg-orange-100 flex items-center justify-center text-orange-700">
+          <div className="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-700 flex-shrink-0">
             <Repeat className="w-3.5 h-3.5" />
           </div>
-          <span className="text-xs font-bold text-gray-900">Swap Week</span>
+          <span className="text-[11px] sm:text-xs font-bold text-gray-900 whitespace-nowrap">Swap Week</span>
         </button>
       </div>
 

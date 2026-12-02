@@ -3,14 +3,12 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onApplyNow: () => void;
-  onOpenAdmin?: () => void;
   activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
   onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   onApplyNow,
-  onOpenAdmin,
   activeCurrency,
   onChangeCurrency,
 }) => {
@@ -95,23 +93,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Admin Console Pill */}
-          {onOpenAdmin && (
-            <button
-              onClick={onOpenAdmin}
-              className="h-10 px-3.5 rounded-full bg-forest-800/10 hover:bg-forest-800/20 text-[#0C231E] font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
-            >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Admin Console</span>
-            </button>
-          )}
-
           {/* Primary Action Button */}
           <button
             onClick={onApplyNow}
             className="h-11 px-7 rounded-full bg-[#0C231E] hover:bg-[#071713] active:scale-95 text-white font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center space-x-2 cursor-pointer"
           >
-            <span>Launch App</span>
+            <span>Get Started</span>
           </button>
         </div>
 
@@ -121,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onApplyNow}
             className="h-9 px-4 rounded-full bg-[#0C231E] text-white font-bold text-[11px] uppercase tracking-wider cursor-pointer"
           >
-            Launch App
+            Get Started
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

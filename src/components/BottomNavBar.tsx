@@ -13,7 +13,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   onOpenVoice,
 }) => {
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-40 bg-[#F6F7F0]/95 backdrop-blur-md border-t border-gray-200/60 px-5 py-2 flex items-center justify-between select-none">
+    <div className="fixed md:absolute bottom-0 left-0 right-0 z-40 bg-[#F6F7F0]/95 backdrop-blur-md border-t border-gray-200/60 px-5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center justify-between select-none">
       {/* Home Tab */}
       <button
         onClick={() => onSelectTab('home')}

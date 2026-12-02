@@ -16,7 +16,6 @@ interface LandingPageProps {
   onApplyNow: () => void;
   onOpenVoice: () => void;
   onOpenInspector: () => void;
-  onOpenAdmin?: () => void;
   activeCurrency: 'XOF' | 'NGN' | 'USDC' | 'SATS';
   onChangeCurrency: (curr: 'XOF' | 'NGN' | 'USDC' | 'SATS') => void;
 }
@@ -25,52 +24,50 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onApplyNow,
   onOpenVoice,
   onOpenInspector,
-  onOpenAdmin,
   activeCurrency,
   onChangeCurrency,
 }) => {
   return (
-    <div className="min-h-screen bg-white text-[#111A14] flex flex-col font-sans selection:bg-[#D6F830] selection:text-[#0C231E] scroll-smooth">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#111A14] flex flex-col font-sans selection:bg-[#D6F830] selection:text-[#0C231E] scroll-smooth">
       {/* 1. Top Announcement Bar */}
       <TopBanner onLearnMore={onApplyNow} />
 
-      {/* 2. Main Navbar with Links to All Pages/Sections */}
+      {/* 2. Main Navbar with Public Links Only */}
       <Navbar
         onApplyNow={onApplyNow}
-        onOpenAdmin={onOpenAdmin}
         activeCurrency={activeCurrency}
         onChangeCurrency={onChangeCurrency}
       />
 
-      {/* 3. Hero Section (Expansive, Wide Layout) */}
+      {/* 3. Hero Section */}
       <HeroSection
         onStartCircle={onApplyNow}
         onOpenVoice={onOpenVoice}
       />
 
-      {/* 4. Circles Directory (Browse Active Community Circles) */}
+      {/* 4. Circles Directory */}
       <CirclesDirectorySection onJoinCircle={onApplyNow} />
 
-      {/* 5. Compare Section (Tontine vs Banks vs Kweze Protocol) */}
+      {/* 5. Compare Section */}
       <CompareSection />
 
       {/* 6. Spend & Daily Susu Ramps */}
       <SpendCashbackSection onLearnRamps={onApplyNow} />
 
-      {/* 7. 3 Floating Sovereign Metallic Cards Showcase */}
+      {/* 7. 3 Floating Metallic Cards Showcase */}
       <FloatingCardsSection onExplore={onApplyNow} />
 
-      {/* 8. Benefits & Product Tier Upgrades */}
+      {/* 8. Benefits & Product Tiers */}
       <BenefitsSection
         onStartCircle={onApplyNow}
         onOpenVoice={onOpenVoice}
         onOpenInspector={onOpenInspector}
       />
 
-      {/* 9. Community Stories & Reviews (Dakar, Lagos, Kumasi) */}
+      {/* 9. Community Stories & Reviews */}
       <ReviewsSection />
 
-      {/* 10. Security Architecture (5-Layer Shield) */}
+      {/* 10. Security Architecture */}
       <SecuritySection onOpenInspector={onOpenInspector} />
 
       {/* 11. FAQ & Regional Community Hub Contacts */}

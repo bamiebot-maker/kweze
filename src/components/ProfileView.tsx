@@ -24,7 +24,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   const [showHelp, setShowHelp] = useState(false);
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F6F7F0] px-5 pt-3 pb-28 select-none">
+    <div className="flex-1 w-full min-w-0 overflow-x-hidden flex flex-col bg-[#F6F7F0] px-4 sm:px-5 pt-4 pb-28 select-none">
       <div className="mb-4">
         <h3 className="text-xl font-extrabold text-gray-900 tracking-tight">
           My Merchant Profile

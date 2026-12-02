@@ -40,7 +40,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartCircle, onOpenV
         </div>
 
         {/* Hero Content (Punchy, Real African Hook on Stellar) */}
-        <div className="relative z-10 max-w-3xl mt-12 sm:mt-16 lg:mt-20">
+        <div className="relative z-10 max-w-2xl xl:max-w-3xl mt-10 sm:mt-14 lg:mt-16">
           <h1 className="text-4xl sm:text-6xl lg:text-[70px] xl:text-[76px] font-black tracking-[-0.035em] text-white leading-[1.04] mb-5">
             Save Together. Beat Inflation.{' '}
             <span className="text-[#D6F830] font-black underline decoration-[#D6F830]/40 underline-offset-8">
@@ -90,8 +90,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onStartCircle, onOpenV
           </div>
         </div>
 
-        {/* Floating Promo Card on Bottom-Right */}
-        <div className="relative sm:absolute sm:bottom-10 sm:right-12 z-20 mt-6 sm:mt-0 max-w-[330px] bg-white rounded-2xl p-4 shadow-2xl border border-gray-100 flex items-start space-x-3 text-gray-900 animate-in fade-in zoom-in-95 duration-300">
+        {/* Floating Promo Card on Bottom-Right (stacked cleanly below on tablet/mobile, floating on large desktop) */}
+        <div className="relative xl:absolute xl:bottom-12 xl:right-12 z-20 mt-8 xl:mt-0 max-w-[330px] bg-white rounded-2xl p-4 shadow-2xl border border-gray-100 flex items-start space-x-3 text-gray-900 animate-in fade-in zoom-in-95 duration-300">
           <div className="w-10 h-10 rounded-xl bg-forest-800 text-[#D6F830] flex items-center justify-center flex-shrink-0 shadow-sm font-extrabold text-sm">
             ⭐
           </div>

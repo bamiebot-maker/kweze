@@ -31,13 +31,8 @@ import { speakLocalAudio } from './services/voiceAi';
 import { ArrowLeft, ExternalLink, RefreshCw, WifiOff } from 'lucide-react';
 
 export function App() {
-  // Mobile-First Default: phones (< 768px) land straight in the clean Mobile App
-  const [pageView, setPageView] = useState<'landing' | 'app' | 'admin'>(() => {
-    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-      return 'app';
-    }
-    return 'landing';
-  });
+  // Both mobile and web start on the Landing Page, which funnels directly into Onboarding -> App
+  const [pageView, setPageView] = useState<'landing' | 'app' | 'admin'>('landing');
 
   const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'USDC' | 'SATS'>('XOF');
 
@@ -447,7 +442,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#111A14]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#111A14]">
       {pageView === 'admin' ? (
         <AdminDashboardView
           circles={circles}
@@ -468,14 +463,13 @@ export function App() {
             setIsVoiceOpen(true);
           }}
           onOpenInspector={() => setIsInspectorOpen(true)}
-          onOpenAdmin={() => setPageView('admin')}
           activeCurrency={activeCurrency}
           onChangeCurrency={setActiveCurrency}
         />
       ) : (
-        <div className="md:py-6 md:px-3 flex flex-col items-center bg-[#F6F7F0] min-h-screen">
+        <div className="w-full max-w-full overflow-x-hidden md:py-6 md:px-3 flex flex-col items-center bg-[#F6F7F0] min-h-[100dvh]">
           {/* Desktop-only Mode Switcher */}
-          <div className="hidden md:flex w-full max-w-[420px] mb-3 items-center justify-between text-xs font-bold text-gray-600">
+          <div className="hidden md:flex w-full max-w-[412px] mb-3 items-center justify-between text-xs font-bold text-gray-600">
             <button
               onClick={() => setPageView('landing')}
               className="flex items-center space-x-1.5 hover:text-black transition-colors cursor-pointer"
