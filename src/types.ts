@@ -4,7 +4,7 @@ export interface CircleMember {
   id: string;
   name: string;
   avatar: string;
-  npub: string;
+  accountCode: string; // Masked Stellar account / guild ID
   phoneOrHandle: string;
   status: 'paid' | 'pending' | 'winner' | 'guarantor';
   turnWeek: number;
@@ -20,7 +20,7 @@ export interface Circle {
   currency: 'XOF' | 'NGN' | 'GHS' | 'KES';
   symbol: string;
   weeklyAmount: number;
-  satsEquivalent: number;
+  usdcEquivalent: number;
   totalPot: number;
   currentRound: number;
   totalRounds: number;
@@ -33,7 +33,7 @@ export interface Circle {
     round: number;
     winnerName: string;
     amount: number;
-    payoutRail: 'Wave' | 'Orange Money' | 'OPay' | 'Lightning';
+    payoutRail: 'Wave' | 'Orange Money' | 'OPay' | 'MoneyGram';
     timestamp: string;
     txHash: string;
     status: 'settled' | 'current' | 'upcoming';
@@ -46,11 +46,11 @@ export interface Transaction {
   subtitle: string;
   amount: number;
   currency: string;
-  sats: number;
+  usdcAmount: number;
   type: 'contribution' | 'payout' | 'bond' | 'swap' | 'onramp';
   isCredit: boolean;
   date: string;
-  iconType: 'wave' | 'orange' | 'opay' | 'lightning' | 'bond';
+  iconType: 'wave' | 'orange' | 'opay' | 'moneygram' | 'bond' | 'safe';
   status: 'confirmed' | 'pending';
 }
 

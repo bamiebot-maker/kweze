@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, Volume2, Globe } from 'lucide-react';
+import { ArrowRight, Volume2, Globe, ShieldCheck } from 'lucide-react';
 import { Dialect } from '../types';
+import { speakLocalAudio } from '../services/voiceAi';
 
 interface OnboardingViewProps {
   onComplete: () => void;
@@ -16,49 +17,101 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
   const [activeSlide, setActiveSlide] = useState(0);
 
   const dialects: { id: Dialect; label: string; flag: string; greeting: string }[] = [
-    { id: 'wolof', label: 'Wolof', flag: '🇸🇳', greeting: 'Dalal ak jàmm ci Kweze' },
-    { id: 'pidgin', label: 'Pidgin', flag: '🇳🇬', greeting: 'Welcome to Kweze' },
-    { id: 'french', label: 'Français', flag: '🇫🇷', greeting: 'Bienvenue sur Kweze' },
-    { id: 'english', label: 'English', flag: '🇬🇧', greeting: 'Welcome to Kweze' },
-    { id: 'swahili', label: 'Kiswahili', flag: '🇰🇪', greeting: 'Karibu Kweze' },
+    { id: 'wolof', label: 'Wolof', flag: '🇸🇳', greeting: 'Dalal ak jàmm ci Kweze! Save together safely.' },
+    { id: 'pidgin', label: 'Pidgin', flag: '🇳🇬', greeting: 'Welcome to Kweze! Your guild money dey safe.' },
+    { id: 'french', label: 'Français', flag: '🇫🇷', greeting: 'Bienvenue sur Kweze! Votre tontine protégée.' },
+    { id: 'english', label: 'English', flag: '🇬🇧', greeting: 'Welcome to Kweze! Zero lost pots.' },
+    { id: 'swahili', label: 'Kiswahili', flag: '🇰🇪', greeting: 'Karibu Kweze! Akiba yako iko salama.' },
   ];
 
-  return (
-    <div className="flex-1 flex flex-col justify-between p-6 bg-[#F6F7F0] select-none">
-      {/* Top Section: Hero Image Container (Matches leftmost screen in mockup) */}
-      <div className="relative w-full h-[360px] rounded-3xl overflow-hidden shadow-soft mb-6 bg-forest-900">
-        <img
-          src="https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=800&auto=format&fit=crop&q=80"
-          alt="Confident Black African woman market entrepreneur using her mobile phone"
-          className="w-full h-full object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+  const slides = [
+    {
+      title: 'Save Together. Zero Stolen Pots.',
+      subtitle:
+        'Your trusted market tontine, esusu & susu—protected in a shared digital safe that no single person can run away with.',
+      image:
+        'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=800&auto=format&fit=crop&q=80',
+      badge: 'Community Safe',
+    },
+    {
+      title: 'Pay with Wave. Never Lose Value.',
+      subtitle:
+        'Contribute weekly in CFA or Naira from Wave, Orange Money, or OPay. Your savings stay inflation-protected until your payout turn.',
+      image:
+        'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&auto=format&fit=crop&q=80',
+      badge: 'Instant Cash In & Out',
+    },
+    {
+      title: 'Speak Your Language. Fair Turns.',
+      subtitle:
+        'Use voice notes in Wolof, Pidgin, or French. Every turn is drawn fairly with our Cowrie Shell ballot—never rigged.',
+      image:
+        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&auto=format&fit=crop&q=80',
+      badge: 'Voice-First & Fair',
+    },
+  ];
 
-        {/* Dialect selector floating chip */}
-        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center space-x-1.5 shadow-sm border border-white/40">
+  const currentSlide = slides[activeSlide];
+  const currentDialect = dialects.find((d) => d.id === selectedDialect) || dialects[0];
+
+  const handleSelectDialect = (d: Dialect) => {
+    onSelectDialect(d);
+    const chosen = dialects.find((item) => item.id === d);
+    if (chosen) {
+      speakLocalAudio(chosen.greeting, d);
+    }
+  };
+
+  const handleNext = () => {
+    if (activeSlide < slides.length - 1) {
+      setActiveSlide(activeSlide + 1);
+    } else {
+      onComplete();
+    }
+  };
+
+  return (
+    <div className="flex-1 flex flex-col justify-between p-5 bg-[#F6F7F0] select-none min-h-full">
+      {/* Top Hero Image Container */}
+      <div className="relative w-full h-[300px] sm:h-[330px] rounded-3xl overflow-hidden shadow-soft mb-5 bg-forest-900">
+        <img
+          src={currentSlide.image}
+          alt="Confident Black African woman entrepreneur using Kweze"
+          className="w-full h-full object-cover object-top transition-all duration-300"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+
+        {/* Top Left Slide Badge */}
+        <div className="absolute top-4 left-4 bg-forest-900/85 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center space-x-1.5 border border-white/15">
+          <ShieldCheck className="w-3.5 h-3.5 text-lime-neon" />
+          <span className="text-[11px] font-bold text-white">{currentSlide.badge}</span>
+        </div>
+
+        {/* Dialect floating chip */}
+        <div className="absolute top-4 right-4 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center space-x-1.5 shadow-sm">
           <Globe className="w-3.5 h-3.5 text-forest-800" />
-          <span className="text-xs font-semibold text-forest-800">
-            {dialects.find((d) => d.id === selectedDialect)?.flag} {dialects.find((d) => d.id === selectedDialect)?.label}
+          <span className="text-xs font-bold text-forest-800">
+            {currentDialect.flag} {currentDialect.label}
           </span>
         </div>
       </div>
 
-      {/* Middle Section: Typography & Dialect Selection */}
-      <div className="flex-1 flex flex-col items-center text-center px-2">
-        <h1 className="text-[28px] leading-[34px] font-extrabold text-[#111A14] tracking-tight mb-3">
-          All Your Finances. One Powerful Platform.
+      {/* Middle Section: Plain-Language Copy & Dialect Selector */}
+      <div className="flex-1 flex flex-col items-center text-center px-1">
+        <h1 className="text-[26px] leading-[32px] font-extrabold text-[#111A14] tracking-tight mb-2.5">
+          {currentSlide.title}
         </h1>
-        <p className="text-sm leading-relaxed text-[#6E7569] font-medium max-w-[320px] mb-5">
-          Save, rotate, and manage your money effortlessly fast, secure, and designed for everyday life.
+        <p className="text-sm leading-relaxed text-[#5B6356] font-medium max-w-[330px] mb-4">
+          {currentSlide.subtitle}
         </p>
 
-        {/* Dialect Selector Carousel / Pills */}
-        <div className="w-full flex items-center justify-center gap-1.5 flex-wrap mb-4">
+        {/* Dialect Selector Pills */}
+        <div className="w-full flex items-center justify-center gap-1.5 flex-wrap mb-3">
           {dialects.map((d) => (
             <button
               key={d.id}
-              onClick={() => onSelectDialect(d.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 transition-all ${
+              onClick={() => handleSelectDialect(d.id)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center space-x-1 transition-all cursor-pointer ${
                 selectedDialect === d.id
                   ? 'bg-forest-800 text-lime-neon shadow-sm scale-105'
                   : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
@@ -71,28 +124,48 @@ export const OnboardingView: React.FC<OnboardingViewProps> = ({
           ))}
         </div>
 
-        {/* Audio Greeting preview */}
-        <div className="text-[11px] text-forest-700 bg-lime-subtle/80 px-3 py-1 rounded-full font-medium mb-3">
-          🎙️ {dialects.find((d) => d.id === selectedDialect)?.greeting}
-        </div>
+        {/* Audio Greeting Preview */}
+        <button
+          onClick={() => speakLocalAudio(currentDialect.greeting, selectedDialect)}
+          className="text-[11px] text-forest-800 bg-lime-subtle/90 hover:bg-lime-subtle px-3.5 py-1.5 rounded-full font-bold mb-3 flex items-center space-x-1.5 cursor-pointer transition-colors"
+        >
+          <span>🎙️</span>
+          <span>{currentDialect.greeting}</span>
+        </button>
 
-        {/* Pagination Dots (Matches 3 dots in mockup) */}
+        {/* Pagination Dots */}
         <div className="flex items-center space-x-1.5 my-2">
-          <div className="w-5 h-1.5 bg-forest-800 rounded-full transition-all"></div>
-          <div className="w-1.5 h-1.5 bg-gray-300 rounded-full"></div>
-          <div className="w-1.5 h-1.5 bg-gray-300 rounded-full"></div>
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveSlide(idx)}
+              aria-label={`Slide ${idx + 1}`}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                activeSlide === idx ? 'w-6 bg-forest-800' : 'w-2 bg-gray-300'
+              }`}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Bottom Section: Primary Action Button (Matches deep green pill in mockup) */}
-      <div className="pt-2">
+      {/* Bottom Section: Primary Action & Quick Skip */}
+      <div className="pt-2 space-y-2">
         <button
-          onClick={onComplete}
-          className="w-full h-14 bg-forest-800 hover:bg-forest-900 active:scale-[0.98] text-white rounded-full font-bold text-base flex items-center justify-center space-x-2 shadow-card transition-all"
+          onClick={handleNext}
+          className="w-full h-14 bg-forest-800 hover:bg-forest-900 active:scale-[0.98] text-white rounded-full font-bold text-base flex items-center justify-center space-x-2 shadow-card transition-all cursor-pointer"
         >
-          <span>Next</span>
+          <span>{activeSlide === slides.length - 1 ? 'Enter My Market Safe' : 'Next'}</span>
           <ArrowRight className="w-4 h-4 text-lime-neon" />
         </button>
+
+        {activeSlide < slides.length - 1 && (
+          <button
+            onClick={onComplete}
+            className="w-full py-1.5 text-xs font-bold text-gray-500 hover:text-gray-800 cursor-pointer"
+          >
+            Skip Intro &amp; Enter App
+          </button>
+        )}
       </div>
     </div>
   );

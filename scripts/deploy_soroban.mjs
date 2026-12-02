@@ -122,9 +122,7 @@ async function main() {
   }
 
   // Extract Contract ID from result
-  const contractId = Address.fromScAddress(
-    createGet.returnValue.address()
-  ).toString();
+  const contractId = Address.fromScVal(createGet.returnValue).toString();
 
   console.log('\n🎉 SUCCESS! KWEZE TONTINE POOL CONTRACT DEPLOYED TO STELLAR TESTNET!');
   console.log(`⭐ Contract ID: ${contractId}`);

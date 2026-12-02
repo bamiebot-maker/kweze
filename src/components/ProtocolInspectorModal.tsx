@@ -87,7 +87,7 @@ export const ProtocolInspectorModal: React.FC<ProtocolInspectorModalProps> = ({
     const valid = await verifyProvablyFairDraw(
       drawResult.circleId,
       secrets,
-      drawResult.bitcoinBlockHash,
+      drawResult.stellarLedgerHash,
       drawResult.masterSeed
     );
     setVerificationPassed(valid);
@@ -314,7 +314,7 @@ impl TontinePool {
                 <div className="bg-black/40 p-3 rounded-xl border border-white/5 space-y-2 text-xs">
                   <div className="flex justify-between">
                     <span className="text-gray-400">Anchor Ledger:</span>
-                    <span className="font-mono text-white">#{drawResult.bitcoinBlockHeight}</span>
+                    <span className="font-mono text-white">#{drawResult.stellarLedgerSequence}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-gray-400">Master Seed:</span>

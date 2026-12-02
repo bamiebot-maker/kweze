@@ -10,10 +10,10 @@ license = "MIT"
 crate-type = ["cdylib"]
 
 [dependencies]
-soroban-sdk = "21.0.0"
+soroban-sdk = "22.0.8"
 
-[dev_dependencies]
-soroban-sdk = { version = "21.0.0", features = ["testutils"] }
+[dev-dependencies]
+soroban-sdk = { version = "22.0.8", features = ["testutils"] }
 
 [profile.release]
 opt-level = "z"

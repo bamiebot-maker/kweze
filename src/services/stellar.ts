@@ -43,8 +43,8 @@ const HORIZON_TESTNET = 'https://horizon-testnet.stellar.org';
 const SOROBAN_RPC = 'https://soroban-testnet.stellar.org';
 
 // Live Deployed Soroban Contract Address for Kweze Tontine Pool on Stellar Testnet
-export const KWEZE_SOROBAN_CONTRACT_ID = 'CAZCFWBOZCZHKE7Q7LP2DC6D2XMEURCEKXM2GKNR7BSEOFWB33MG6AJL';
-export const KWEZE_DEPLOYMENT_TX_HASH = '467c8752c78ea0d009ea656e45695de102aaccf38dc0514ae115d757b2b769fa';
+export const KWEZE_SOROBAN_CONTRACT_ID = 'CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT';
+export const KWEZE_DEPLOYMENT_TX_HASH = '43d06ac0b9779a53d20e094ab0be098b8365e904bcf59184a1e33425fd6ef3a6';
 export const KWEZE_STELLAR_EXPLORER_URL = `https://stellar.expert/explorer/testnet/contract/${KWEZE_SOROBAN_CONTRACT_ID}`;
 
 /**

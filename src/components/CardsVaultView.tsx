@@ -1,34 +1,41 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, ArrowDownLeft, ArrowUpRight, Copy, Check, ExternalLink, QrCode } from 'lucide-react';
+import { Sparkles, ShieldCheck, ArrowDownLeft, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { Circle } from '../types';
 
 interface CardsVaultViewProps {
   circles: Circle[];
+  totalBalanceCFA: number;
+  accountPublicKey: string;
   onOpenRamp: (mode: 'deposit' | 'withdraw') => void;
 }
 
-export const CardsVaultView: React.FC<CardsVaultViewProps> = ({ circles, onOpenRamp }) => {
+export const CardsVaultView: React.FC<CardsVaultViewProps> = ({
+  totalBalanceCFA,
+  accountPublicKey,
+  onOpenRamp,
+}) => {
   const [copied, setCopied] = React.useState(false);
-  const sampleStellarAddress = 'GD3K7WEZE4TONTINE8SOROBAN9ANCHOR2ESCROW1AFRICA';
+  const protectedUsd = (totalBalanceCFA / 610).toFixed(2);
+  const safeId = accountPublicKey || 'GD3K7WEZE4TONTINE8SAFE';
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(sampleStellarAddress);
+    navigator.clipboard?.writeText(safeId);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-[#F6F7F0] px-5 pt-3 pb-24 select-none">
+    <div className="flex-1 flex flex-col bg-[#F6F7F0] px-5 pt-3 pb-28 select-none">
       <div className="mb-4">
         <h3 className="text-xl font-extrabold text-gray-900 tracking-tight">
-          Cards &amp; Sovereign Vault
+          Community Safe &amp; Deposits
         </h3>
         <span className="text-xs font-medium text-gray-500">
-          Stellar Soroban Escrow &amp; Anchor Balances
+          Your Inflation-Protected Savings &amp; Refundable Safety Deposit
         </span>
       </div>
 
-      {/* Main Stellar Card (Forest Green & Electric Lime) */}
+      {/* Main Protected Safe Card */}
       <div className="w-full rounded-3xl bg-forest-800 p-5 shadow-card text-white mb-5 relative overflow-hidden">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
@@ -37,26 +44,30 @@ export const CardsVaultView: React.FC<CardsVaultViewProps> = ({ circles, onOpenR
             </div>
             <div>
               <span className="text-xs font-bold text-lime-neon uppercase tracking-wider block">
-                Stellar USDC Vault
+                Protected Market Safe
               </span>
-              <span className="text-[10px] text-gray-300">Soroban Smart Escrow</span>
+              <span className="text-[10px] text-gray-300">Backed 1:1 against inflation</span>
             </div>
           </div>
           <span className="bg-lime-neon text-forest-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">
-            4-SEC SETTLED
+            INSTANT WAVE
           </span>
         </div>
 
         <div className="mb-4">
-          <span className="text-xs text-gray-300 font-medium">Available Balance</span>
-          <h2 className="text-3xl font-black text-white tracking-tight">$1,250.00 USDC</h2>
-          <span className="text-xs font-bold text-lime-neon">≈ 762,500 CFA • Zero Devaluation</span>
+          <span className="text-xs text-gray-300 font-medium">Available Protected Savings</span>
+          <h2 className="text-3xl font-black text-white tracking-tight">
+            {totalBalanceCFA.toLocaleString()} CFA
+          </h2>
+          <span className="text-xs font-bold text-lime-neon">
+            Equal to ${protectedUsd} USD • Value stays strong
+          </span>
         </div>
 
-        {/* Stellar Public Key Bar */}
+        {/* Simple Account Reference */}
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-2.5 flex items-center justify-between border border-white/10 text-xs">
-          <span className="text-gray-200 font-mono text-[11px] truncate max-w-[240px]">
-            ⭐ {sampleStellarAddress.slice(0, 16)}...{sampleStellarAddress.slice(-6)}
+          <span className="text-gray-200 font-mono text-[11px] truncate max-w-[230px]">
+            Safe ID: {safeId.slice(0, 12)}...{safeId.slice(-6)}
           </span>
           <button
             onClick={handleCopy}
@@ -68,14 +79,14 @@ export const CardsVaultView: React.FC<CardsVaultViewProps> = ({ circles, onOpenR
         </div>
       </div>
 
-      {/* Quick Vault Actions via Yellow Card & MoneyGram */}
+      {/* Quick Actions */}
       <div className="grid grid-cols-2 gap-3 mb-5">
         <button
           onClick={() => onOpenRamp('deposit')}
           className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-2 shadow-sm font-bold text-xs text-gray-900 cursor-pointer"
         >
           <ArrowDownLeft className="w-4 h-4 text-forest-700" />
-          <span>Top Up (Wave/OPay)</span>
+          <span>Add Money (Wave/OPay)</span>
         </button>
 
         <button
@@ -83,11 +94,11 @@ export const CardsVaultView: React.FC<CardsVaultViewProps> = ({ circles, onOpenR
           className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-2 shadow-sm font-bold text-xs text-gray-900 cursor-pointer"
         >
           <ArrowUpRight className="w-4 h-4 text-forest-700" />
-          <span>Cash Out (MoneyGram)</span>
+          <span>Withdraw Cash</span>
         </button>
       </div>
 
-      {/* Security Bonds Active on Soroban */}
+      {/* Refundable Safety Deposit Card */}
       <div className="bg-white rounded-3xl p-4 border border-gray-200/80 shadow-soft mb-4">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center space-x-2">
@@ -95,20 +106,30 @@ export const CardsVaultView: React.FC<CardsVaultViewProps> = ({ circles, onOpenR
               <ShieldCheck className="w-4 h-4" />
             </div>
             <h4 className="text-xs font-bold text-gray-900">
-              Upfront Security Bond (Soroban)
+              Refundable Safety Deposit
             </h4>
           </div>
           <span className="text-xs font-extrabold text-forest-800 bg-forest-100 px-2.5 py-0.5 rounded-full">
-            Locked
+            Protected
           </span>
         </div>
         <p className="text-xs text-gray-600 mb-2 leading-relaxed">
-          50,000 CFA ($81.96 USDC) is locked in Soroban escrow as your collateral for Marché Sandaga Fabric Tontine. Automatically refunded upon cycle completion!
+          50,000 CFA is safely held as your circle guarantee for Marché Sandaga Fabric Circle. It automatically returns to your Wave wallet on the last day of the cycle.
         </p>
         <div className="flex items-center justify-between text-[11px] text-gray-500 pt-2 border-t border-gray-100">
-          <span>Release Date: Dec 16, 2026</span>
-          <span className="font-bold text-forest-900">100% Non-Custodial</span>
+          <span>Refund Date: Dec 16, 2026</span>
+          <span className="font-bold text-forest-900">No one can touch it</span>
         </div>
+      </div>
+
+      {/* Plain-language 70/30 Rule Explanation */}
+      <div className="bg-[#EDF9D6] rounded-3xl p-4 border border-[#DEEFBF]">
+        <h5 className="text-xs font-black text-forest-900 mb-1">
+          How Early Payouts Stay Safe (70/30 Rule)
+        </h5>
+        <p className="text-[11px] text-forest-900/80 leading-relaxed font-medium">
+          If you win in Week 1, 2, or 3, you receive 70% cash right away in Wave, and 30% stays in the safe to pay your next weeks automatically—so nobody in the guild ever worries about missed payments!
+        </p>
       </div>
     </div>
   );

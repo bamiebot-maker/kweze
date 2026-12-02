@@ -1,6 +1,7 @@
 /**
  * Real Voice AI & Speech Processing Engine for Kweze
  * Supports live Web Speech API recognition (real microphone) + robust African dialect intent parsing.
+ * Designed for oral-first market vendors with zero crypto jargon.
  */
 
 import { Dialect } from '../types';
@@ -8,7 +9,7 @@ import { Dialect } from '../types';
 export interface ParsedVoiceIntent {
   intent: 'CONTRIBUTE' | 'CHECK_BALANCE' | 'CASH_OUT' | 'SWAP_SLOT' | 'DRAW_BALLOT' | 'UNKNOWN';
   amountCFA: number;
-  amountSats: number;
+  amountUSDC: number;
   circleName: string;
   targetMember?: string;
   rawTranscript: string;
@@ -33,7 +34,7 @@ export function createSpeechRecognizer(
   dialect: Dialect = 'wolof'
 ) {
   if (!isSpeechRecognitionSupported()) {
-    onError('Speech recognition not supported in this browser. Please use test phrases.');
+    onError('Voice microphone is unavailable in this browser. Tap a sample phrase below instead.');
     return null;
   }
 
@@ -79,7 +80,14 @@ export function createSpeechRecognizer(
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   recognition.onerror = (event: any) => {
-    onError(event.error || 'Speech recognition error');
+    const code = event.error || 'unknown';
+    if (code === 'not-allowed' || code === 'service-not-allowed') {
+      onError('Microphone permission was blocked. Please allow mic access or tap a phrase below.');
+    } else if (code === 'no-speech') {
+      onError('No voice heard—tap the microphone and speak closer to your phone.');
+    } else {
+      onError('Could not hear clearly. Tap a quick phrase below or try again.');
+    }
   };
 
   return recognition;
@@ -88,13 +96,16 @@ export function createSpeechRecognizer(
 /**
  * Natural Language Intent Extractor for African Informal Finance
  */
-export function parseAfricanVoiceIntent(text: string, currentCircleName = 'Marché Sandaga Fabric Circle'): ParsedVoiceIntent {
+export function parseAfricanVoiceIntent(
+  text: string,
+  currentCircleName = 'Marché Sandaga Fabric Circle'
+): ParsedVoiceIntent {
   const lower = text.toLowerCase();
 
   // Extract amount
   let amountCFA = 50000; // default standard round
-  const numberMatches = lower.match(/(\d+[\d,\.]*)\s*(k|thousand|mille|cfa|francs|naira|sats)?/i);
-  
+  const numberMatches = lower.match(/(\d+[\d,\.]*)\s*(k|thousand|mille|cfa|francs|naira)?/i);
+
   if (numberMatches) {
     let rawNum = parseFloat(numberMatches[1].replace(/,/g, ''));
     const unit = (numberMatches[2] || '').toLowerCase();
@@ -112,7 +123,7 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
     amountCFA = 10000;
   }
 
-  const amountSats = Math.round(amountCFA * 0.738);
+  const amountUSDC = Number((amountCFA / 610).toFixed(2));
 
   // Intent classification
   if (
@@ -128,11 +139,11 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
     return {
       intent: 'CONTRIBUTE',
       amountCFA,
-      amountSats,
+      amountUSDC,
       circleName: currentCircleName,
       rawTranscript: text,
       confidence: 0.95,
-      audioFeedback: `Payment intent recognized: ${amountCFA.toLocaleString()} CFA for ${currentCircleName}. Routing via Wave...`,
+      audioFeedback: `Got it: ${amountCFA.toLocaleString()} CFA weekly payment for ${currentCircleName}. Ready to pay with Wave.`,
     };
   }
 
@@ -146,11 +157,11 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
     return {
       intent: 'CASH_OUT',
       amountCFA: 500000,
-      amountSats: 369000,
+      amountUSDC: 819.67,
       circleName: currentCircleName,
       rawTranscript: text,
       confidence: 0.92,
-      audioFeedback: `Cash out request for round jackpot of 500,000 CFA. Initiating Wave transfer...`,
+      audioFeedback: `Sending your 500,000 CFA circle payout straight to your Wave mobile wallet.`,
     };
   }
 
@@ -163,11 +174,11 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
     return {
       intent: 'SWAP_SLOT',
       amountCFA: 0,
-      amountSats: 1000,
+      amountUSDC: 0,
       circleName: currentCircleName,
       rawTranscript: text,
       confidence: 0.9,
-      audioFeedback: `Opening peer-to-peer slot swap with members on Nostr...`,
+      audioFeedback: `Opening week swap so you can trade payout turns with a trusted circle friend.`,
     };
   }
 
@@ -181,22 +192,22 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
     return {
       intent: 'CHECK_BALANCE',
       amountCFA: 450000,
-      amountSats: 324500,
+      amountUSDC: 737.7,
       circleName: currentCircleName,
       rawTranscript: text,
       confidence: 0.96,
-      audioFeedback: `Your balance is 450,000 CFA, equivalent to 324,500 satoshis. 7 of 10 members paid this week.`,
+      audioFeedback: `Your saved balance is 450,000 CFA, protected against inflation. 7 of 10 sisters paid this week.`,
     };
   }
 
   return {
     intent: 'CONTRIBUTE',
     amountCFA,
-    amountSats,
+    amountUSDC,
     circleName: currentCircleName,
     rawTranscript: text,
-    confidence: 0.8,
-    audioFeedback: `Processing contribution for ${currentCircleName}...`,
+    confidence: 0.85,
+    audioFeedback: `Ready to record your ${amountCFA.toLocaleString()} CFA payment for ${currentCircleName}.`,
   };
 }
 
@@ -206,16 +217,24 @@ export function parseAfricanVoiceIntent(text: string, currentCircleName = 'March
 export function speakLocalAudio(text: string, dialect: Dialect = 'wolof') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-  window.speechSynthesis.cancel(); // cancel any active speech
+  window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 1.0;
-  utterance.pitch = 1.0;
 
-  if (dialect === 'french' || dialect === 'wolof') {
-    utterance.lang = 'fr-FR';
-  } else {
-    utterance.lang = 'en-US';
+  switch (dialect) {
+    case 'french':
+    case 'wolof':
+      utterance.lang = 'fr-FR';
+      break;
+    case 'swahili':
+      utterance.lang = 'sw-KE';
+      break;
+    default:
+      utterance.lang = 'en-US';
+      break;
   }
+
+  utterance.rate = 0.95;
+  utterance.pitch = 1.05;
 
   window.speechSynthesis.speak(utterance);
 }

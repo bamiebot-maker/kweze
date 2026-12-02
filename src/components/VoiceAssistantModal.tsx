@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { X, Mic, Volume2, Sparkles, ArrowRight, Radio } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Mic, Volume2, Sparkles, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { Dialect } from '../types';
 import {
@@ -9,11 +9,6 @@ import {
   speakLocalAudio,
   ParsedVoiceIntent,
 } from '../services/voiceAi';
-import {
-  getOrCreateNostrIdentity,
-  createContributionEvent,
-  publishToNostrRelays,
-} from '../services/nostr';
 
 interface VoiceAssistantModalProps {
   isOpen: boolean;
@@ -33,8 +28,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   const [transcript, setTranscript] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [parsedIntent, setParsedIntent] = useState<ParsedVoiceIntent | null>(null);
-  const [isLiveMic, setIsLiveMic] = useState(false);
-  const [nostrPublishNotice, setNostrPublishNotice] = useState<string | null>(null);
+  const [micError, setMicError] = useState<string | null>(null);
+  const [receiptNotice, setReceiptNotice] = useState<string | null>(null);
 
   const sampleVoicePrompts: { dialect: Dialect; text: string; label: string; flag: string }[] = [
     {
@@ -66,16 +61,17 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   if (!isOpen) return null;
 
   const handleStartLiveMic = () => {
+    setMicError(null);
     if (!isSpeechRecognitionSupported()) {
+      setMicError('Live voice microphone is not available in this browser. Tap any phrase below to test.');
       handleSimulatePrompt(sampleVoicePrompts[0].text);
       return;
     }
 
-    setIsLiveMic(true);
     setIsListening(true);
     setTranscript('');
     setParsedIntent(null);
-    setNostrPublishNotice(null);
+    setReceiptNotice(null);
 
     const recognizer = createSpeechRecognizer(
       (text, isFinal) => {
@@ -86,10 +82,11 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
           const intent = parseAfricanVoiceIntent(text);
           setParsedIntent(intent);
           setIsProcessing(false);
+          speakLocalAudio(intent.audioFeedback, selectedDialect);
         }
       },
       (error) => {
-        console.warn('Speech error:', error);
+        setMicError(error);
         setIsListening(false);
       },
       selectedDialect
@@ -98,20 +95,20 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
     if (recognizer) {
       try {
         recognizer.start();
-      } catch (e) {
-        console.warn(e);
+      } catch {
+        setMicError('Could not open microphone. Tap a sample phrase below.');
+        setIsListening(false);
       }
     }
   };
 
   const handleSimulatePrompt = (promptText: string) => {
-    setIsLiveMic(false);
+    setMicError(null);
     setIsListening(true);
     setTranscript('');
     setParsedIntent(null);
-    setNostrPublishNotice(null);
+    setReceiptNotice(null);
 
-    // Speak audio prompt using browser speech synthesis
     speakLocalAudio(promptText, selectedDialect);
 
     setTimeout(() => {
@@ -123,8 +120,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         setIsProcessing(false);
         const intent = parseAfricanVoiceIntent(promptText);
         setParsedIntent(intent);
-      }, 600);
-    }, 1100);
+      }, 500);
+    }, 900);
   };
 
   const handleConfirmAndPay = async () => {
@@ -137,42 +134,26 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
       colors: ['#D6F830', '#133E2B', '#AEE6E6'],
     });
 
-    // 1. Real Nostr Event creation & signing!
-    const identity = getOrCreateNostrIdentity();
-    const event = await createContributionEvent(
-      'sandaga_circle_1',
-      parsedIntent.amountCFA,
-      `ln_hash_${Date.now()}`,
-      'Wave Mobile Money',
-      identity
-    );
+    setReceiptNotice('Saving your receipt inside your Community Safe...');
 
-    setNostrPublishNotice(`⚡ Nostr Kind 1059 event signed & broadcasting...`);
-
-    // 2. Publish to live Nostr relays in background
-    publishToNostrRelays(event).then((results) => {
-      const okCount = results.filter((r) => r.status === 'ok').length;
-      setNostrPublishNotice(`🟣 Published to ${okCount} Nostr relays (wss://nos.lol, wss://relay.damus.io)`);
-    });
-
-    // 3. Audio voice response back
     const responseAudio =
       selectedDialect === 'wolof'
-        ? 'Sa fay bi jotna. 7 ci 10 nit fay nañu.'
-        : 'Payment confirmed. 7 of 10 members paid.';
+        ? 'Sa fay bi jotna! Jërëjëf.'
+        : 'Payment confirmed! Receipt saved in your Community Safe.';
     speakLocalAudio(responseAudio, selectedDialect);
 
     onPaymentSuccess(parsedIntent.amountCFA, parsedIntent.circleName);
 
     setTimeout(() => {
+      setReceiptNotice(null);
+      setParsedIntent(null);
       onClose();
-    }, 1800);
+    }, 1400);
   };
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 select-none">
       <div className="w-full max-w-[400px] bg-[#F6F7F0] rounded-t-[36px] sm:rounded-[36px] p-6 shadow-2xl border border-gray-200/50 flex flex-col max-h-[90vh] overflow-y-auto no-scrollbar animate-in slide-in-from-bottom duration-300">
-        
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center space-x-2">
@@ -181,25 +162,25 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             </div>
             <div>
               <h3 className="text-base font-extrabold text-gray-900 leading-tight">
-                Kweze Voice Assistant
+                Kweze Voice Helper
               </h3>
               <span className="text-[11px] font-semibold text-forest-700">
-                Real Web Speech AI & Nostr Event Signing
+                Speak naturally in Wolof, Pidgin, or French
               </span>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-900 shadow-sm"
+            aria-label="Close Voice Helper"
+            className="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-900 shadow-sm cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Central Pulsating Voice Orb / Wave */}
+        {/* Central Pulsating Voice Orb */}
         <div className="w-full flex flex-col items-center justify-center py-6 bg-white rounded-3xl border border-gray-200/80 shadow-soft mb-4">
           <div className="relative flex items-center justify-center">
-            {/* Animated rings */}
             <div
               className={`absolute w-32 h-32 rounded-full bg-lime-neon/20 transition-all duration-700 ${
                 isListening ? 'scale-125 animate-ping opacity-75' : 'scale-100'
@@ -211,26 +192,25 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
               }`}
             ></div>
 
-            {/* Main Microphone Button */}
             <button
               onClick={handleStartLiveMic}
-              className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center shadow-card transition-all active:scale-95 ${
+              className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center shadow-card transition-all active:scale-95 cursor-pointer ${
                 isListening
                   ? 'bg-lime-neon text-forest-900 ring-4 ring-forest-800'
                   : 'bg-forest-800 hover:bg-forest-900 text-lime-neon'
               }`}
-              title="Click to speak with your real microphone"
+              title="Tap to speak with your microphone"
             >
               <Mic className="w-7 h-7 stroke-[2.5]" />
             </button>
           </div>
 
-          <span className="text-xs font-bold text-gray-700 mt-4">
+          <span className="text-xs font-bold text-gray-700 mt-4 text-center px-4">
             {isListening
-              ? '🎙️ Listening to real microphone...'
+              ? '🎙️ Listening to your voice...'
               : isProcessing
-              ? '⚡ AI parsing intent into Nostr event...'
-              : 'Tap mic to speak with real audio or test below'}
+              ? 'Understanding what you asked...'
+              : 'Tap the green microphone to speak, or tap a phrase below'}
           </span>
 
           {transcript && (
@@ -242,17 +222,25 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
           )}
         </div>
 
+        {/* Clear Friendly Mic Error Notice */}
+        {micError && (
+          <div className="mb-4 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold flex items-start space-x-2">
+            <AlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+            <span>{micError}</span>
+          </div>
+        )}
+
         {/* Quick Click-to-Test Dialect Prompts */}
         <div className="mb-4">
           <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block mb-2">
-            Try African Voice Prompts:
+            Try Speaking Phrases:
           </span>
           <div className="space-y-1.5">
             {sampleVoicePrompts.map((p) => (
               <button
                 key={p.dialect}
                 onClick={() => handleSimulatePrompt(p.text)}
-                className="w-full text-left px-3.5 py-2.5 bg-white hover:bg-lime-subtle/80 active:scale-[0.99] border border-gray-200/80 rounded-2xl flex items-center justify-between text-xs transition-all shadow-sm group"
+                className="w-full text-left px-3.5 py-2.5 bg-white hover:bg-lime-subtle/80 active:scale-[0.99] border border-gray-200/80 rounded-2xl flex items-center justify-between text-xs transition-all shadow-sm group cursor-pointer"
               >
                 <div className="flex items-center space-x-2 truncate">
                   <span className="text-base">{p.flag}</span>
@@ -277,10 +265,10 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center space-x-1.5 text-forest-900 font-extrabold text-xs">
                 <Sparkles className="w-4 h-4 text-forest-800" />
-                <span>Extracted Action: {parsedIntent.intent}</span>
+                <span>Ready to Pay</span>
               </div>
               <span className="text-[10px] font-extrabold bg-forest-800 text-lime-neon px-2 py-0.5 rounded-full">
-                {Math.round(parsedIntent.confidence * 100)}% Match
+                Understood ({Math.round(parsedIntent.confidence * 100)}%)
               </span>
             </div>
 
@@ -293,25 +281,25 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 <span className="text-forest-900/70">Amount:</span>
                 <span className="font-black text-sm">
                   {parsedIntent.amountCFA.toLocaleString()} CFA{' '}
-                  <span className="text-[10px] font-medium text-forest-800">
-                    (≈ {parsedIntent.amountSats.toLocaleString()} sats)
+                  <span className="text-[10px] font-semibold text-forest-800">
+                    (${parsedIntent.amountUSDC} USD protected)
                   </span>
                 </span>
               </div>
             </div>
 
-            {nostrPublishNotice && (
-              <div className="text-[10px] font-mono text-forest-900 bg-white/70 p-2 rounded-xl mb-3 flex items-center space-x-1.5">
-                <Radio className="w-3.5 h-3.5 text-forest-800 animate-pulse" />
-                <span>{nostrPublishNotice}</span>
+            {receiptNotice && (
+              <div className="text-[11px] font-bold text-forest-900 bg-white/80 p-2.5 rounded-xl mb-3 flex items-center space-x-1.5">
+                <ShieldCheck className="w-4 h-4 text-forest-800 animate-pulse" />
+                <span>{receiptNotice}</span>
               </div>
             )}
 
             <button
               onClick={handleConfirmAndPay}
-              className="w-full h-12 bg-forest-800 hover:bg-forest-900 text-white rounded-full font-bold text-xs flex items-center justify-center space-x-2 shadow-card active:scale-95 transition-all"
+              className="w-full h-12 bg-forest-800 hover:bg-forest-900 text-white rounded-full font-bold text-xs flex items-center justify-center space-x-2 shadow-card active:scale-95 transition-all cursor-pointer"
             >
-              <span>Sign Nostr Event & Pay {parsedIntent.amountCFA.toLocaleString()} CFA</span>
+              <span>Confirm &amp; Pay {parsedIntent.amountCFA.toLocaleString()} CFA with Wave</span>
               <ArrowRight className="w-4 h-4 text-lime-neon" />
             </button>
           </div>

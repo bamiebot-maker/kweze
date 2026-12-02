@@ -1,6 +1,6 @@
 /**
  * Provably Fair Commit-Reveal Engine for Kweze
- * Implements cryptographic commit-reveal lottery for the Cowrie Ballot ritual.
+ * Implements cryptographic commit-reveal lottery for the Cowrie Ballot ritual anchored to Stellar ledger entropy.
  */
 
 export interface BallotCommitment {
@@ -13,8 +13,8 @@ export interface BallotCommitment {
 
 export interface ProvablyFairDrawResult {
   circleId: string;
-  bitcoinBlockHeight: number;
-  bitcoinBlockHash: string;
+  stellarLedgerSequence: number;
+  stellarLedgerHash: string;
   masterSeed: string;
   commitments: BallotCommitment[];
   slotAssignments: {
@@ -60,7 +60,7 @@ export async function generateClientCommitment(memberId: string, memberName: str
 function createSeededRng(seedHex: string) {
   let h = 0;
   for (let i = 0; i < seedHex.length; i++) {
-    h = Math.imul(31, h) + seedHex.charCodeAt(i) | 0;
+    h = (Math.imul(31, h) + seedHex.charCodeAt(i)) | 0;
   }
   return function () {
     h |= 0;
@@ -71,13 +71,13 @@ function createSeededRng(seedHex: string) {
 }
 
 /**
- * Compute the Provably Fair Draw using commit-reveal + Bitcoin Block Hash
+ * Compute the Provably Fair Draw using commit-reveal + Stellar Ledger Hash
  */
 export async function executeProvablyFairDraw(
   circleId: string,
   members: { id: string; name: string }[],
-  bitcoinBlockHeight: number,
-  bitcoinBlockHash: string
+  stellarLedgerSequence: number,
+  stellarLedgerHash: string
 ): Promise<ProvablyFairDrawResult> {
   const commitments: BallotCommitment[] = [];
   const secrets: string[] = [];
@@ -93,8 +93,8 @@ export async function executeProvablyFairDraw(
     secrets.push(secret);
   }
 
-  // Master Seed = SHA256(Secrets combined + Bitcoin Block Hash)
-  const combinedEntropy = `${secrets.join(':')}:${bitcoinBlockHash}:${circleId}`;
+  // Master Seed = SHA256(Secrets combined + Stellar Ledger Hash)
+  const combinedEntropy = `${secrets.join(':')}:${stellarLedgerHash}:${circleId}`;
   const masterSeed = await sha256(combinedEntropy);
 
   // Deterministic Fisher-Yates Shuffle of Weeks 1 to N
@@ -122,8 +122,8 @@ export async function executeProvablyFairDraw(
 
   return {
     circleId,
-    bitcoinBlockHeight,
-    bitcoinBlockHash,
+    stellarLedgerSequence,
+    stellarLedgerHash,
     masterSeed,
     commitments,
     slotAssignments,
@@ -137,10 +137,10 @@ export async function executeProvablyFairDraw(
 export async function verifyProvablyFairDraw(
   circleId: string,
   secrets: string[],
-  bitcoinBlockHash: string,
+  stellarLedgerHash: string,
   expectedMasterSeed: string
 ): Promise<boolean> {
-  const combinedEntropy = `${secrets.join(':')}:${bitcoinBlockHash}:${circleId}`;
+  const combinedEntropy = `${secrets.join(':')}:${stellarLedgerHash}:${circleId}`;
   const calculatedSeed = await sha256(combinedEntropy);
   return calculatedSeed === expectedMasterSeed;
 }

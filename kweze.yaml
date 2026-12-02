@@ -1,0 +1,39 @@
+title: Kweze
+other_names:
+  - Kweze Protocol
+  - Kweze Tontine Safe
+parent: null
+description: >-
+  Mobile-first, oral-first rotating community savings (Tontine, Esusu, Susu, Chama) protocol built on Stellar and Soroban. Protects African market traders from currency devaluation, treasurer theft, and early-round defaults using Soroban smart escrow, 70/30 retention buffers, Yellow Card and MoneyGram anchors, SEP-30 peer account recovery, and local-dialect Voice AI (Wolof, Nigerian Pidgin, French, Swahili).
+links:
+  website:
+    - https://github.com/bamiebot-maker/kweze
+  github:
+    - https://github.com/bamiebot-maker/kweze
+attributes:
+  category: Applications
+  tags:
+    - Soroban
+    - Savings
+    - Mobile
+    - Financial Inclusion
+    - Anchors
+    - Stablecoins
+  operating_region:
+    - Sub-Saharan Africa
+    - Senegal
+    - Nigeria
+    - Ghana
+    - Kenya
+  based_in: Senegal
+ecosystem_integrations:
+  - yellow-card
+  - moneygram
+  - stellar-usdc
+testnet:
+  contracts:
+    - name: KwezeTontinePool
+      address: CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT
+      explorer: https://stellar.expert/explorer/testnet/contract/CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT
+      source: contracts/tontine_pool/src/lib.rs
+      license: MIT
