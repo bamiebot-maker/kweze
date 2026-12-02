@@ -13,6 +13,7 @@ import { RampModal } from './components/RampModal';
 import { SlotSwapModal } from './components/SlotSwapModal';
 import { ProtocolInspectorModal } from './components/ProtocolInspectorModal';
 import { AdminDashboardView } from './components/AdminDashboardView';
+import { CreateCircleModal } from './components/CreateCircleModal';
 
 import {
   INITIAL_CIRCLES,
@@ -43,15 +44,66 @@ export function App() {
     return false;
   });
   const [activeTab, setActiveTab] = useState<'home' | 'circles' | 'cards' | 'profile'>('home');
-  const [selectedDialect, setSelectedDialect] = useState<Dialect>('wolof');
+  const [selectedDialect, setSelectedDialect] = useState<Dialect>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kweze_mvp_state_v1');
+      if (saved) {
+        try {
+          return JSON.parse(saved).selectedDialect || 'wolof';
+        } catch { /* ignore */ }
+      }
+    }
+    return 'wolof';
+  });
 
-  // Core Shared MVP State
-  const [circles, setCircles] = useState<Circle[]>(INITIAL_CIRCLES);
+  // Core Shared MVP State (persisted cleanly across page reloads)
+  const [circles, setCircles] = useState<Circle[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kweze_mvp_state_v1');
+      if (saved) {
+        try {
+          return JSON.parse(saved).circles || INITIAL_CIRCLES;
+        } catch { /* ignore */ }
+      }
+    }
+    return INITIAL_CIRCLES;
+  });
   const [selectedCircleId, setSelectedCircleId] = useState<string>(INITIAL_CIRCLES[0].id);
-  const [transactions, setTransactions] = useState<Transaction[]>(INITIAL_TRANSACTIONS);
-  const [cowries, setCowries] = useState<CowrieToken[]>(INITIAL_COWRIES);
+  const [transactions, setTransactions] = useState<Transaction[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kweze_mvp_state_v1');
+      if (saved) {
+        try {
+          return JSON.parse(saved).transactions || INITIAL_TRANSACTIONS;
+        } catch { /* ignore */ }
+      }
+    }
+    return INITIAL_TRANSACTIONS;
+  });
+  const [cowries, setCowries] = useState<CowrieToken[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kweze_mvp_state_v1');
+      if (saved) {
+        try {
+          return JSON.parse(saved).cowries || INITIAL_COWRIES;
+        } catch { /* ignore */ }
+      }
+    }
+    return INITIAL_COWRIES;
+  });
   const [applicants, setApplicants] = useState<GuildApplicant[]>(INITIAL_APPLICANTS);
-  const [userBalanceCFA, setUserBalanceCFA] = useState<number>(450000);
+  const [userBalanceCFA, setUserBalanceCFA] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('kweze_mvp_state_v1');
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (typeof parsed.userBalanceCFA === 'number') return parsed.userBalanceCFA;
+        } catch { /* ignore */ }
+      }
+    }
+    return 450000;
+  });
   const [userBondLocked, setUserBondLocked] = useState<boolean>(true);
   const [userTrustScore, setUserTrustScore] = useState<number>(98);
   const [circlesDone, setCirclesDone] = useState<number>(14);
@@ -66,6 +118,7 @@ export function App() {
   const [isRampOpen, setIsRampOpen] = useState(false);
   const [rampMode, setRampMode] = useState<'deposit' | 'withdraw'>('deposit');
   const [isSwapOpen, setIsSwapOpen] = useState(false);
+  const [isCreateCircleOpen, setIsCreateCircleOpen] = useState(false);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
   const [bannerNotice, setBannerNotice] = useState<string | null>(null);
 
@@ -85,6 +138,53 @@ export function App() {
   useEffect(() => {
     syncNetwork();
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'kweze_mvp_state_v1',
+        JSON.stringify({ circles, transactions, cowries, userBalanceCFA, selectedDialect })
+      );
+    } catch { /* ignore storage quota errors */ }
+  }, [circles, transactions, cowries, userBalanceCFA, selectedDialect]);
+
+  // Create a new Circle
+  const handleCreateCircle = (data: {
+    name: string;
+    category: Circle['category'];
+    weeklyAmount: number;
+    totalRounds: number;
+  }) => {
+    const newId = `c_${Date.now()}`;
+    const totalPot = data.weeklyAmount * data.totalRounds;
+    const newCircle: Circle = {
+      id: newId,
+      name: data.name,
+      category: data.category,
+      currency: 'XOF',
+      symbol: 'CFA',
+      weeklyAmount: data.weeklyAmount,
+      usdcEquivalent: Number((data.weeklyAmount / 610).toFixed(2)),
+      totalPot,
+      currentRound: 1,
+      totalRounds: data.totalRounds,
+      nextPayoutDate: 'Friday, 18:00 GMT',
+      recipientMemberId: 'm1',
+      status: 'active',
+      cardColor: 'mint',
+      members: INITIAL_CIRCLES[0].members.slice(0, data.totalRounds).map((m, idx) => ({
+        ...m,
+        turnWeek: idx + 1,
+        hasWon: false,
+        status: idx === 0 ? ('pending' as const) : m.status,
+      })),
+      roundHistory: [],
+    };
+    setCircles((prev) => [newCircle, ...prev]);
+    setSelectedCircleId(newId);
+    setUserBondLocked(false);
+    showNotice(`🎉 "${data.name}" created! Lock your safety deposit to begin Round 1.`);
+  };
 
   const showNotice = (msg: string) => {
     setBannerNotice(msg);
@@ -550,6 +650,7 @@ export function App() {
                     onOpenAnalytics={() => setActiveTab('circles')}
                     onOpenBallot={() => setIsBallotOpen(true)}
                     onOpenSwap={() => setIsSwapOpen(true)}
+                    onOpenCreateCircle={() => setIsCreateCircleOpen(true)}
                   />
                 )}
 
@@ -588,6 +689,7 @@ export function App() {
                     userPhone={userPhone}
                     onReplayWelcome={handleReplayOnboarding}
                     onOpenAdmin={() => setPageView('admin')}
+                    onBackToWebsite={() => setPageView('landing')}
                   />
                 )}
 
@@ -632,6 +734,12 @@ export function App() {
         members={selectedCircle.members}
         userTurnWeek={userMember.turnWeek}
         onConfirmSwap={handleConfirmSwap}
+      />
+
+      <CreateCircleModal
+        isOpen={isCreateCircleOpen}
+        onClose={() => setIsCreateCircleOpen(false)}
+        onCreateCircle={handleCreateCircle}
       />
 
       <ProtocolInspectorModal

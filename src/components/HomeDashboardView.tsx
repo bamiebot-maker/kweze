@@ -35,6 +35,7 @@ interface HomeDashboardViewProps {
   onOpenAnalytics: () => void;
   onOpenBallot: () => void;
   onOpenSwap: () => void;
+  onOpenCreateCircle?: () => void;
 }
 
 export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
@@ -54,6 +55,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   onOpenAnalytics,
   onOpenBallot,
   onOpenSwap,
+  onOpenCreateCircle,
 }) => {
   const [showBalance, setShowBalance] = useState(true);
   const [cheered, setCheered] = useState(false);
@@ -152,8 +154,9 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
       <div className="mb-3.5">
         <div className="flex items-center space-x-3 overflow-x-auto no-scrollbar py-1">
           <button
-            onClick={() => onOpenRamp('deposit')}
-            aria-label="Pay share or add savings"
+            onClick={() => (onOpenCreateCircle ? onOpenCreateCircle() : onOpenRamp('deposit'))}
+            aria-label="Start a new circle"
+            title="Start a new savings circle"
             className="flex-shrink-0 w-12 h-[170px] rounded-3xl border-2 border-dashed border-gray-300 hover:border-forest-700 bg-white/60 flex items-center justify-center text-gray-500 hover:text-forest-800 transition-colors cursor-pointer"
           >
             <Plus className="w-5 h-5" />

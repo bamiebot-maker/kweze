@@ -47,10 +47,27 @@ Kweze is a mobile-first application designed for African market vendors and merc
 * **Live Deployed Contract ID:** [`CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT`](https://stellar.expert/explorer/testnet/contract/CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT)
 * **Instantiation Tx Hash:** `43d06ac0b9779a53d20e094ab0be098b8365e904bcf59184a1e33425fd6ef3a6`
 * **WASM Hash:** `b38b07cc9b32bb01289fa405078f6cd141afb94b0fef5dbd927338b93db47e1a`
-* **State Machine:** Governs circle lifecycle from registration, bond locking, rotation rounds, to pool completion.
+* **Verified On-Chain Testnet Lifecycle Transactions:**
+  * `initialize`: [`320e0cce2e5dc2d482901b00b51b2cb07ab83b88a282846c2351bfc5bf135dd1`](https://stellar.expert/explorer/testnet/tx/320e0cce2e5dc2d482901b00b51b2cb07ab83b88a282846c2351bfc5bf135dd1)
+  * `register_member`: [`c6f2d4c05a48a0b824b514ff91743a40a6a959b17e46a46f011287bfb4ed7539`](https://stellar.expert/explorer/testnet/tx/c6f2d4c05a48a0b824b514ff91743a40a6a959b17e46a46f011287bfb4ed7539)
+  * `assign_slot`: [`f942b07fdb7ded9148c27c8a06218243fbb07d6936b07bed8d169af6ebbaacfc`](https://stellar.expert/explorer/testnet/tx/f942b07fdb7ded9148c27c8a06218243fbb07d6936b07bed8d169af6ebbaacfc)
+  * `deposit_security_bond`: [`fffd7fc055098bcf87ce6dd080a6ffff7fda70e1459b5ae5df067aa9f0cdd89b`](https://stellar.expert/explorer/testnet/tx/fffd7fc055098bcf87ce6dd080a6ffff7fda70e1459b5ae5df067aa9f0cdd89b)
+  * `contribute_round`: [`8c1e723c61684b9cbda63f831347c7c3745e8659e9aacc7959eb5404306791c2`](https://stellar.expert/explorer/testnet/tx/8c1e723c61684b9cbda63f831347c7c3745e8659e9aacc7959eb5404306791c2)
+* **State Machine & Persistent TTL:** Governs circle lifecycle across Soroban `persistent()` storage with `extend_ttl` archival protection.
 * **Non-Custodial Escrow:** Pooled funds are held autonomously on Stellar; no single group elder or admin can drain the treasury.
 * **70/30 Liquidity Retention Rule:** Early winners (Rounds 1–3) receive 70% immediate liquidity, while 30% is retained in smart escrow to fund their upcoming weekly contributions.
 * **Automated Bond Slashing:** Upfront security bonds (1x contribution) are automatically slashed and redistributed if a member misses a round deadline.
+
+---
+
+## 🎯 60-Second Judge & Reviewer Walkthrough ([https://kweze.web.app](https://kweze.web.app))
+
+1. **Open [https://kweze.web.app](https://kweze.web.app)** on desktop or mobile and click **Get Started** to enter the guided Onboarding.
+2. **Oral-First Onboarding:** Pick **Wolof, Pidgin, French, or Kiswahili** to hear voice greetings, enter a phone/4-digit PIN, and enter the Market Safe (zero seed phrases).
+3. **Pay Weekly Share (Wave / Voice AI):** Notice Mama Aissatou starts **Pending (🟡)** for Round 3. Tap **Pay with Wave** or press the green **Speak** mic button to test voice payments—her ring immediately turns **Emerald (🟢)**.
+4. **Fair Cowrie Shell Draw:** Tap **🐚 Cowrie Draw** to open one shell on the woven raffia mat (strict one-pick enforcement locks your payout week).
+5. **Emergency Turn Swap & New Circle:** Tap **Swap Week** to trade payout weeks, or tap **`+`** in the card carousel to create a custom Tontine/Esusu/Susu circle.
+6. **Guild President & Protocol Specs:** Open **Profile → Guild Admin** to approve new members, send a live WhatsApp reminder back to the user's phone, trigger Round Payouts (70/30 auto-split), and verify the live Soroban contract!
 
 ### 2. Live Stellar Telemetry & Anchor Integration (`src/services/stellar.ts`)
 * **Live Horizon RPC Connection:** Fetches current ledger sequence, Protocol 21 telemetry, and deterministic base fees (0.00001 XLM / $0.000001 per transaction).

@@ -6,5 +6,18 @@
   "uploadTxHash": "e1e33d4216c84e0f7c5c40e89a59a53906e1cd938ca6a4751bfcf78ea34163d6",
   "createTxHash": "43d06ac0b9779a53d20e094ab0be098b8365e904bcf59184a1e33425fd6ef3a6",
   "deployedAt": "2026-12-02T06:48:47.383Z",
-  "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT"
+  "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CD6CJ5DFFYA6BZ4P4437IUKP3R2EETBQX3GURPLJAVU2GEVFH2ND6GAT",
+  "initializedPool": {
+    "adminPublicKey": "GA27HTOSLCUFJQL24CUFV6VUQOPPBYGBBFS7HWVGXVJO6KRJL5TE4CHT",
+    "sampleMemberPublicKey": "GC6AWZHCNRMADYFXRJNGPG6EMKWTB4D24XK3MWR74YBAFL3NOGEU4TYY",
+    "tokenContract": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "transactions": {
+      "initialize": "320e0cce2e5dc2d482901b00b51b2cb07ab83b88a282846c2351bfc5bf135dd1",
+      "register_member": "c6f2d4c05a48a0b824b514ff91743a40a6a959b17e46a46f011287bfb4ed7539",
+      "assign_slot": "f942b07fdb7ded9148c27c8a06218243fbb07d6936b07bed8d169af6ebbaacfc",
+      "deposit_security_bond": "fffd7fc055098bcf87ce6dd080a6ffff7fda70e1459b5ae5df067aa9f0cdd89b",
+      "contribute_round": "8c1e723c61684b9cbda63f831347c7c3745e8659e9aacc7959eb5404306791c2"
+    },
+    "updatedAt": "2026-12-02T23:35:51.111Z"
+  }
 }

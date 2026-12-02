@@ -10,6 +10,7 @@ interface ProfileViewProps {
   userPhone?: string;
   onReplayWelcome?: () => void;
   onOpenAdmin?: () => void;
+  onBackToWebsite?: () => void;
 }
 
 export const ProfileView: React.FC<ProfileViewProps> = ({
@@ -20,6 +21,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   userPhone = '+221 77 452 8901',
   onReplayWelcome,
   onOpenAdmin,
+  onBackToWebsite,
 }) => {
   const [showHelp, setShowHelp] = useState(false);
 
@@ -176,6 +178,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </button>
           )}
         </div>
+
+        {onBackToWebsite && (
+          <button
+            onClick={onBackToWebsite}
+            className="w-full py-2 px-3 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-600 cursor-pointer"
+          >
+            Back to Kweze Home Website
+          </button>
+        )}
       </div>
     </div>
   );
