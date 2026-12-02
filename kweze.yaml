@@ -7,7 +7,7 @@ description: >-
   Mobile-first, oral-first rotating community savings (Tontine, Esusu, Susu, Chama) protocol built on Stellar and Soroban. Protects African market traders from currency devaluation, treasurer theft, and early-round defaults using Soroban smart escrow, 70/30 retention buffers, Yellow Card and MoneyGram anchors, SEP-30 peer account recovery, and local-dialect Voice AI (Wolof, Nigerian Pidgin, French, Swahili).
 links:
   website:
-    - https://github.com/bamiebot-maker/kweze
+    - https://kweze.web.app
   github:
     - https://github.com/bamiebot-maker/kweze
 attributes:

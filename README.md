@@ -1,5 +1,6 @@
 # Kweze: Sovereign African Community Savings Protocol
 
+> **Live App & Demo:** [https://kweze.web.app](https://kweze.web.app)  
 > **Sovereign Rotating Savings (Tontines, Esusu, Susu) on Stellar & Soroban**  
 > Protecting community wealth against inflation and default with **Soroban smart contracts, Stellar USDC, Yellow Card anchors, and Local Voice AI**.
 

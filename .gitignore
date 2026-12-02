@@ -26,3 +26,7 @@ dist-ssr
 # Rust target directories
 **/target/
 
+# Firebase CLI cache
+.firebase/
+
+
