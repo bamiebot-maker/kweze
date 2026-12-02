@@ -11,14 +11,24 @@ import {
   ShieldCheck,
   CheckCircle2,
   Mic,
+  Volume2,
+  Sparkles,
+  Lock,
 } from 'lucide-react';
-import { Circle } from '../types';
+import { Circle, Dialect } from '../types';
+import { speakLocalAudio } from '../services/voiceAi';
 
 interface HomeDashboardViewProps {
   circles: Circle[];
   selectedCircle: Circle;
   totalBalanceCFA: number;
   userTurnWeek: number;
+  userPaidCurrentRound: boolean;
+  userBondLocked: boolean;
+  adminReminder: string | null;
+  selectedDialect: Dialect;
+  onDismissReminder: () => void;
+  onLockSafetyDeposit: () => void;
   onSelectCircle: (circle: Circle) => void;
   onOpenVoice: () => void;
   onOpenRamp: (mode: 'deposit' | 'withdraw') => void;
@@ -32,6 +42,12 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   selectedCircle,
   totalBalanceCFA,
   userTurnWeek,
+  userPaidCurrentRound,
+  userBondLocked,
+  adminReminder,
+  selectedDialect,
+  onDismissReminder,
+  onLockSafetyDeposit,
   onSelectCircle,
   onOpenVoice,
   onOpenRamp,
@@ -40,19 +56,33 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
   onOpenSwap,
 }) => {
   const [showBalance, setShowBalance] = useState(true);
+  const [cheered, setCheered] = useState(false);
 
   const paidCount = selectedCircle.members.filter(
     (m) => m.status === 'paid' || m.status === 'winner'
   ).length;
   const totalMembers = selectedCircle.members.length;
+  const pendingCount = selectedCircle.members.filter((m) => m.status === 'pending').length;
   const protectedUsd = (totalBalanceCFA / 610).toFixed(2);
   const potUsd = (selectedCircle.totalPot / 610).toFixed(0);
+  const isCompleted = selectedCircle.status === 'completed';
+
+  const handleCheerSisters = () => {
+    const cheerMsg =
+      selectedDialect === 'wolof'
+        ? 'Allez les sœurs! Nañu fay tontine bi tay!'
+        : selectedDialect === 'pidgin'
+        ? 'My sisters make we complete today contribution sharp sharp!'
+        : 'Come on sisters, let us complete today’s pot!';
+    speakLocalAudio(cheerMsg, selectedDialect);
+    setCheered(true);
+    setTimeout(() => setCheered(false), 3000);
+  };
 
   return (
     <div className="flex-1 flex flex-col bg-[#F6F7F0] px-5 pt-3 pb-28 select-none">
       {/* Top Header: Avatar, Name, Balance & Notification */}
-      <div className="flex items-center justify-between mb-4">
-        {/* Left: Avatar & Guild Name */}
+      <div className="flex items-center justify-between mb-3.5">
         <div className="flex items-center space-x-3">
           <div className="relative">
             <img
@@ -70,7 +100,6 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           </div>
         </div>
 
-        {/* Right: Balance & Bell */}
         <div className="flex items-center space-x-2.5">
           <div className="text-right">
             <div className="flex items-center justify-end space-x-1">
@@ -94,19 +123,38 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
             className="w-9 h-9 rounded-full bg-white border border-gray-200/80 flex items-center justify-center text-gray-700 shadow-sm relative hover:bg-gray-50 cursor-pointer"
           >
             <Bell className="w-4 h-4" />
-            <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-forest-800 rounded-full"></span>
+            {(adminReminder || !userPaidCurrentRound) && (
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+            )}
           </button>
         </div>
       </div>
 
+      {/* Incoming Guild President WhatsApp/SMS Reminder */}
+      {adminReminder && (
+        <div className="mb-3 bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start justify-between text-amber-950 shadow-sm animate-in fade-in duration-200">
+          <div className="pr-2">
+            <span className="text-[10px] font-black uppercase tracking-wider text-amber-800 block">
+              💬 Message from Guild President
+            </span>
+            <p className="text-xs font-semibold leading-snug mt-0.5">{adminReminder}</p>
+          </div>
+          <button
+            onClick={onDismissReminder}
+            className="text-xs font-bold text-amber-700 hover:text-amber-950 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* Horizontal Circle Card Carousel */}
-      <div className="mb-4">
+      <div className="mb-3.5">
         <div className="flex items-center space-x-3 overflow-x-auto no-scrollbar py-1">
-          {/* Quick Deposit / New Circle Button */}
           <button
             onClick={() => onOpenRamp('deposit')}
             aria-label="Pay share or add savings"
-            className="flex-shrink-0 w-12 h-[175px] rounded-3xl border-2 border-dashed border-gray-300 hover:border-forest-700 bg-white/60 flex items-center justify-center text-gray-500 hover:text-forest-800 transition-colors cursor-pointer"
+            className="flex-shrink-0 w-12 h-[170px] rounded-3xl border-2 border-dashed border-gray-300 hover:border-forest-700 bg-white/60 flex items-center justify-center text-gray-500 hover:text-forest-800 transition-colors cursor-pointer"
           >
             <Plus className="w-5 h-5" />
           </button>
@@ -114,11 +162,10 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           {/* Card 1: Active Circle Card (Soft Mint Teal) */}
           <div
             onClick={onOpenAnalytics}
-            className="flex-shrink-0 w-[275px] h-[175px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[275px] h-[170px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="absolute -top-10 -right-10 w-36 h-36 bg-white/20 rounded-full blur-xl pointer-events-none"></div>
 
-            {/* Top row */}
             <div className="flex items-start justify-between relative z-10">
               <span className="text-xs font-bold text-teal-950/80 tracking-wide uppercase">
                 {selectedCircle.category} Circle
@@ -128,7 +175,6 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               </div>
             </div>
 
-            {/* Circle Name & Pot */}
             <div className="relative z-10 my-auto">
               <div className="flex items-center space-x-2 mb-1">
                 <div className="w-7 h-5 bg-[#C9B037]/80 rounded-md border border-[#8C7B26]/30 flex items-center justify-center">
@@ -149,7 +195,6 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               </p>
             </div>
 
-            {/* Bottom Row: Rotation & Week */}
             <div className="flex items-end justify-between relative z-10 pt-1.5 border-t border-teal-950/10 text-teal-950">
               <div>
                 <span className="text-[9px] uppercase tracking-wider font-semibold opacity-70 block">
@@ -164,7 +209,9 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
                   Cycle
                 </span>
                 <span className="text-xs font-extrabold bg-teal-950 text-lime-neon px-2 py-0.5 rounded-full">
-                  Round {selectedCircle.currentRound} / {selectedCircle.totalRounds}
+                  {isCompleted
+                    ? 'Completed ✓'
+                    : `Round ${selectedCircle.currentRound} / ${selectedCircle.totalRounds}`}
                 </span>
               </div>
             </div>
@@ -177,7 +224,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               if (second) onSelectCircle(second);
               onOpenRamp('deposit');
             }}
-            className="flex-shrink-0 w-[275px] h-[175px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[275px] h-[170px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="flex items-start justify-between">
               <span className="text-xs font-bold text-lime-neon uppercase tracking-wide">
@@ -206,8 +253,70 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
         </div>
       </div>
 
-      {/* Primary Action Buttons: Pay Share, Cash Out, Swap Week */}
-      <div className="grid grid-cols-3 gap-2.5 mb-4">
+      {/* Step 3 / Step 5 / Step 8 Dynamic Status Card */}
+      {isCompleted ? (
+        <div className="mb-3.5 bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 flex items-center justify-between shadow-sm">
+          <div>
+            <span className="text-[10px] font-black uppercase text-emerald-800 flex items-center space-x-1">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>10-Week Cycle Complete!</span>
+            </span>
+            <p className="text-xs font-bold text-emerald-950 mt-0.5">
+              50,000 CFA safety deposit returned to your Wave wallet. Trust Score: 100!
+            </p>
+          </div>
+        </div>
+      ) : !userBondLocked ? (
+        <div className="mb-3.5 bg-[#D6F830] rounded-2xl p-3.5 flex items-center justify-between shadow-sm border border-forest-900/15">
+          <div>
+            <span className="text-[10px] font-black uppercase text-forest-900 block">
+              Step 3 • Before Round 1 Starts
+            </span>
+            <p className="text-xs font-extrabold text-forest-950">
+              Lock 50,000 CFA Refundable Safety Deposit
+            </p>
+          </div>
+          <button
+            onClick={onLockSafetyDeposit}
+            className="px-3.5 py-2 rounded-full bg-forest-900 text-lime-neon text-xs font-black flex items-center space-x-1 cursor-pointer active:scale-95 transition-all"
+          >
+            <Lock className="w-3 h-3" />
+            <span>Lock Now</span>
+          </button>
+        </div>
+      ) : !userPaidCurrentRound ? (
+        <div className="mb-3.5 bg-[#D6F830] rounded-2xl p-3.5 flex items-center justify-between shadow-sm border border-forest-900/15">
+          <div>
+            <span className="text-[10px] font-black uppercase text-forest-900 block">
+              Round {selectedCircle.currentRound} Due Today
+            </span>
+            <p className="text-sm font-black text-forest-950">
+              {selectedCircle.weeklyAmount.toLocaleString()} {selectedCircle.symbol} Weekly Share
+            </p>
+          </div>
+          <button
+            onClick={() => onOpenRamp('deposit')}
+            className="px-4 py-2 rounded-full bg-forest-900 hover:bg-black text-lime-neon text-xs font-black cursor-pointer active:scale-95 transition-all shadow-sm"
+          >
+            Pay with Wave
+          </button>
+        </div>
+      ) : (
+        <div className="mb-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between text-emerald-900">
+          <div className="flex items-center space-x-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+            <span className="text-xs font-extrabold">
+              You paid Round {selectedCircle.currentRound}! Ring is Green.
+            </span>
+          </div>
+          <span className="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full border border-emerald-200">
+            Turn: Week {userTurnWeek}
+          </span>
+        </div>
+      )}
+
+      {/* Primary Action Buttons */}
+      <div className="grid grid-cols-3 gap-2.5 mb-3.5">
         <button
           onClick={() => onOpenRamp('deposit')}
           className="h-12 bg-white hover:bg-gray-50 active:scale-95 border border-gray-200/80 rounded-2xl flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer"
@@ -242,7 +351,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
       {/* Oral-First Voice Prompt Banner */}
       <div
         onClick={onOpenVoice}
-        className="w-full bg-[#1B4232] hover:bg-forest-900 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-white shadow-sm mb-4 cursor-pointer transition-all"
+        className="w-full bg-[#1B4232] hover:bg-forest-900 active:scale-[0.99] rounded-2xl p-3.5 flex items-center justify-between text-white shadow-sm mb-3.5 cursor-pointer transition-all"
       >
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl bg-[#D6F830] flex items-center justify-center text-forest-900">
@@ -260,19 +369,31 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
         <ChevronRight className="w-4 h-4 text-lime-neon" />
       </div>
 
-      {/* Circle Members Section */}
+      {/* Circle Members Section + Peer Audio Cheer */}
       <div className="mb-3">
-        <div className="flex items-center justify-between mb-2.5">
+        <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider">
-            Members Paid • {paidCount}/{totalMembers} This Week
+            Members Paid • {paidCount}/{totalMembers}
           </h4>
-          <button
-            onClick={onOpenAnalytics}
-            className="text-xs font-bold text-forest-700 hover:text-forest-900 flex items-center cursor-pointer"
-          >
-            <span>See Schedule</span>
-            <ChevronRight className="w-3 h-3 ml-0.5" />
-          </button>
+
+          <div className="flex items-center space-x-2">
+            {pendingCount > 0 && (
+              <button
+                onClick={handleCheerSisters}
+                className="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-extrabold flex items-center space-x-1 cursor-pointer transition-colors"
+              >
+                <Volume2 className="w-3 h-3" />
+                <span>{cheered ? 'Cheered!' : `Cheer (${pendingCount})`}</span>
+              </button>
+            )}
+            <button
+              onClick={onOpenAnalytics}
+              className="text-xs font-bold text-forest-700 hover:text-forest-900 flex items-center cursor-pointer"
+            >
+              <span>Schedule</span>
+              <ChevronRight className="w-3 h-3 ml-0.5" />
+            </button>
+          </div>
         </div>
 
         {/* Horizontal Avatar List with Live Status Rings */}
@@ -334,7 +455,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           </div>
           <div>
             <span className="text-xs font-bold text-gray-900 block leading-tight">
-              Safety Deposit Active
+              {userBondLocked ? 'Safety Deposit Locked' : 'Safety Deposit Needed'}
             </span>
             <span className="text-[10px] text-gray-500">
               50,000 CFA refundable • Zero theft risk

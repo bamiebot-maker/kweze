@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Sparkles, ShieldCheck } from 'lucide-react';
+import { X, Sparkles, ShieldCheck, Lock } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CowrieToken } from '../types';
 
@@ -10,16 +10,40 @@ interface CowrieBallotModalProps {
   onPickCowrie: (cowrieId: number) => void;
 }
 
+function playShellFlipChime() {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+    osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14); // G5
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.36);
+  } catch {
+    // Audio playback optional
+  }
+}
+
 export const CowrieBallotModal: React.FC<CowrieBallotModalProps> = ({
   cowries,
   isOpen,
   onClose,
   onPickCowrie,
 }) => {
-  const [selectedToken, setSelectedToken] = useState<CowrieToken | null>(null);
-  const [hasPicked, setHasPicked] = useState(false);
+  const existingUserPick = cowries.find((c) => c.pickedBy?.includes('You')) || null;
+  const [selectedToken, setSelectedToken] = useState<CowrieToken | null>(existingUserPick);
 
   if (!isOpen) return null;
+
+  const hasPicked = Boolean(existingUserPick);
+  const displayedToken = selectedToken || existingUserPick;
 
   const handleSelect = (cowrie: CowrieToken) => {
     if (cowrie.isRevealed) {
@@ -29,16 +53,16 @@ export const CowrieBallotModal: React.FC<CowrieBallotModalProps> = ({
 
     if (hasPicked) return;
 
+    playShellFlipChime();
     confetti({
-      particleCount: 80,
-      spread: 60,
+      particleCount: 85,
+      spread: 65,
       origin: { y: 0.6 },
       colors: ['#D6F830', '#133E2B', '#AEE6E6', '#FFB800'],
     });
 
     onPickCowrie(cowrie.id);
     setSelectedToken({ ...cowrie, isRevealed: true, pickedBy: 'Mama Aissatou (You)' });
-    setHasPicked(true);
   };
 
   return (
@@ -69,73 +93,108 @@ export const CowrieBallotModal: React.FC<CowrieBallotModalProps> = ({
         {/* Traditional Market Ballot Rule Banner */}
         <div className="bg-lime-subtle border border-lime-neon/60 rounded-2xl p-3 mb-4 text-forest-900">
           <div className="flex items-start space-x-2">
-            <Sparkles className="w-4 h-4 text-forest-800 flex-shrink-0 mt-0.5" />
+            {hasPicked ? (
+              <Lock className="w-4 h-4 text-forest-800 flex-shrink-0 mt-0.5" />
+            ) : (
+              <Sparkles className="w-4 h-4 text-forest-800 flex-shrink-0 mt-0.5" />
+            )}
             <p className="text-xs font-semibold leading-relaxed">
-              <span className="font-extrabold">The One-Pick Rule:</span> Tap any closed shell once to open your payout week. Nobody can peek, redraw, or change your turn!
+              {hasPicked ? (
+                <>
+                  <span className="font-extrabold">Your Turn Is Locked:</span> You opened Shell #
+                  {existingUserPick?.id} (Week {existingUserPick?.assignedWeek}). One pick per member keeps the draw 100% fair!
+                </>
+              ) : (
+                <>
+                  <span className="font-extrabold">The One-Pick Rule:</span> Tap any closed shell once to open your payout week. Nobody can peek, redraw, or change your turn!
+                </>
+              )}
             </p>
           </div>
         </div>
 
-        {/* 10 Cowrie Shells Grid */}
-        <div className="grid grid-cols-5 gap-2.5 mb-5">
-          {cowries.map((cowrie) => {
-            const isUserPick = cowrie.pickedBy?.includes('You');
-            return (
-              <button
-                key={cowrie.id}
-                onClick={() => handleSelect(cowrie)}
-                disabled={cowrie.isRevealed && !isUserPick}
-                className={`h-20 rounded-2xl flex flex-col items-center justify-center p-1.5 transition-all relative ${
-                  isUserPick
-                    ? 'bg-forest-800 text-lime-neon ring-4 ring-lime-neon/40 shadow-card scale-105 cursor-pointer'
-                    : cowrie.isRevealed
-                    ? 'bg-white border border-gray-200 opacity-75 text-gray-500'
-                    : 'bg-white hover:bg-lime-subtle border-2 border-forest-800/20 active:scale-95 shadow-sm cursor-pointer'
-                }`}
-              >
-                {cowrie.isRevealed ? (
-                  <>
-                    <span className={`text-sm font-black mb-0.5 ${isUserPick ? 'text-lime-neon' : 'text-gray-900'}`}>
-                      W{cowrie.assignedWeek}
-                    </span>
-                    <span className={`text-[8px] font-semibold truncate w-full text-center ${isUserPick ? 'text-white' : 'text-gray-500'}`}>
-                      {isUserPick ? 'YOU' : cowrie.pickedBy?.split(' ')[0]}
-                    </span>
-                    <div className="w-3 h-3 rounded-full bg-forest-700 text-white flex items-center justify-center text-[7px] mt-1">
-                      ✓
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-2xl filter drop-shadow hover:scale-110 transition-transform">
-                      🐚
-                    </span>
-                    <span className="text-[9px] font-extrabold text-forest-800 mt-1">
-                      #{cowrie.id}
-                    </span>
-                  </>
-                )}
-              </button>
-            );
-          })}
+        {/* Traditional Woven Raffia Mat Container for 10 Cowrie Shells */}
+        <div
+          className="rounded-3xl p-3.5 mb-5 border-2 border-[#CBB98A] shadow-inner"
+          style={{
+            backgroundImage:
+              'repeating-linear-gradient(45deg, #EFE5C7 0px, #EFE5C7 8px, #E7D9B3 8px, #E7D9B3 16px)',
+          }}
+        >
+          <div className="grid grid-cols-5 gap-2">
+            {cowries.map((cowrie) => {
+              const isUserPick = cowrie.pickedBy?.includes('You');
+              const isDisabledUnpicked = !cowrie.isRevealed && hasPicked;
+              return (
+                <button
+                  key={cowrie.id}
+                  onClick={() => handleSelect(cowrie)}
+                  disabled={isDisabledUnpicked}
+                  className={`h-20 rounded-2xl flex flex-col items-center justify-center p-1.5 transition-all relative ${
+                    isUserPick
+                      ? 'bg-forest-800 text-lime-neon ring-4 ring-lime-neon/60 shadow-card scale-105 cursor-pointer'
+                      : cowrie.isRevealed
+                      ? 'bg-white/95 border border-[#CBB98A] text-gray-600 cursor-pointer'
+                      : isDisabledUnpicked
+                      ? 'bg-white/60 border border-[#CBB98A]/60 opacity-55 cursor-not-allowed'
+                      : 'bg-white hover:bg-lime-subtle border-2 border-forest-800/30 active:scale-95 shadow-sm cursor-pointer'
+                  }`}
+                >
+                  {cowrie.isRevealed ? (
+                    <>
+                      <span
+                        className={`text-sm font-black mb-0.5 ${
+                          isUserPick ? 'text-lime-neon' : 'text-gray-900'
+                        }`}
+                      >
+                        W{cowrie.assignedWeek}
+                      </span>
+                      <span
+                        className={`text-[8px] font-semibold truncate w-full text-center ${
+                          isUserPick ? 'text-white' : 'text-gray-500'
+                        }`}
+                      >
+                        {isUserPick ? 'YOU' : cowrie.pickedBy?.split(' ')[0]}
+                      </span>
+                      <div className="w-3 h-3 rounded-full bg-forest-700 text-white flex items-center justify-center text-[7px] mt-1">
+                        ✓
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <span className="text-2xl filter drop-shadow hover:scale-110 transition-transform">
+                        🐚
+                      </span>
+                      <span className="text-[9px] font-extrabold text-forest-800 mt-1">
+                        #{cowrie.id}
+                      </span>
+                    </>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Result Card if Picked or Selected */}
-        {selectedToken && (
+        {/* Result Card */}
+        {displayedToken && (
           <div className="bg-white rounded-2xl p-4 border border-forest-700/20 shadow-soft mb-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">
-                Payout Turn Result
+                Payout Turn Assignment
               </span>
               <span className="text-xs font-extrabold text-forest-800 bg-forest-100 px-2.5 py-0.5 rounded-full">
-                Week {selectedToken.assignedWeek}
+                Week {displayedToken.assignedWeek}
               </span>
             </div>
             <h4 className="text-lg font-black text-gray-900">
               Pot Payout: 500,000 CFA
             </h4>
             <p className="text-xs text-gray-600 mt-1">
-              Assigned to: <span className="font-bold text-forest-800">{selectedToken.pickedBy || 'Open'}</span>
+              Assigned to:{' '}
+              <span className="font-bold text-forest-800">
+                {displayedToken.pickedBy || 'Open'}
+              </span>
             </p>
           </div>
         )}

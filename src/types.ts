@@ -10,7 +10,18 @@ export interface CircleMember {
   turnWeek: number;
   hasWon: boolean;
   securityBondLocked: boolean;
+  retainedBufferCFA?: number;
+  guarantorName?: string;
   reputationScore: number; // 0 - 100
+}
+
+export interface GuildApplicant {
+  id: string;
+  name: string;
+  stall: string;
+  phone: string;
+  avatar: string;
+  vouchedBy: string;
 }
 
 export interface Circle {

@@ -18,15 +18,16 @@ import {
   INITIAL_CIRCLES,
   INITIAL_TRANSACTIONS,
   INITIAL_COWRIES,
+  INITIAL_APPLICANTS,
 } from './data/mockData';
-import { Circle, Dialect, Transaction, CowrieToken } from './types';
+import { Circle, Dialect, Transaction, CowrieToken, GuildApplicant } from './types';
 import {
   fetchLiveStellarState,
   getStellarAnchorQuote,
   invokeSorobanContract,
   generateStellarKeypair,
-  StellarNetworkState,
 } from './services/stellar';
+import { speakLocalAudio } from './services/voiceAi';
 import { ArrowLeft, ExternalLink, RefreshCw, WifiOff } from 'lucide-react';
 
 export function App() {
@@ -38,30 +39,33 @@ export function App() {
     return 'landing';
   });
 
-  // Currency Selector
   const [activeCurrency, setActiveCurrency] = useState<'XOF' | 'NGN' | 'USDC' | 'SATS'>('XOF');
 
-  // Navigation & Onboarding States within Mobile App
   const [isOnboarded, setIsOnboarded] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('kweze_onboarded') === 'true';
     }
-    return true;
+    return false;
   });
   const [activeTab, setActiveTab] = useState<'home' | 'circles' | 'cards' | 'profile'>('home');
   const [selectedDialect, setSelectedDialect] = useState<Dialect>('wolof');
 
-  // Application Data States
+  // Core Shared MVP State
   const [circles, setCircles] = useState<Circle[]>(INITIAL_CIRCLES);
   const [selectedCircleId, setSelectedCircleId] = useState<string>(INITIAL_CIRCLES[0].id);
   const [transactions, setTransactions] = useState<Transaction[]>(INITIAL_TRANSACTIONS);
   const [cowries, setCowries] = useState<CowrieToken[]>(INITIAL_COWRIES);
+  const [applicants, setApplicants] = useState<GuildApplicant[]>(INITIAL_APPLICANTS);
   const [userBalanceCFA, setUserBalanceCFA] = useState<number>(450000);
-  const [stellarState, setStellarState] = useState<StellarNetworkState | null>(null);
+  const [userBondLocked, setUserBondLocked] = useState<boolean>(true);
+  const [userTrustScore, setUserTrustScore] = useState<number>(98);
+  const [circlesDone, setCirclesDone] = useState<number>(14);
+  const [userPhone, setUserPhone] = useState<string>('+221 77 452 8901');
+  const [adminReminder, setAdminReminder] = useState<string | null>(null);
   const [networkError, setNetworkError] = useState<string | null>(null);
   const [userKeypair] = useState(() => generateStellarKeypair());
 
-  // Modal States
+  // Modals
   const [isVoiceOpen, setIsVoiceOpen] = useState(false);
   const [isBallotOpen, setIsBallotOpen] = useState(false);
   const [isRampOpen, setIsRampOpen] = useState(false);
@@ -72,12 +76,12 @@ export function App() {
 
   const selectedCircle = circles.find((c) => c.id === selectedCircleId) || circles[0];
   const userMember = selectedCircle.members.find((m) => m.id === 'm1') || selectedCircle.members[0];
+  const userPaidCurrentRound = userMember.status === 'paid' || userMember.status === 'winner';
 
   const syncNetwork = async () => {
     setNetworkError(null);
     try {
-      const state = await fetchLiveStellarState();
-      setStellarState(state);
+      await fetchLiveStellarState();
     } catch {
       setNetworkError('Connection is slow. Showing saved offline circle records.');
     }
@@ -92,18 +96,46 @@ export function App() {
     setTimeout(() => setBannerNotice(null), 4000);
   };
 
-  const handleCompleteOnboarding = () => {
+  // Step 1: Join via WhatsApp Invite + Mobile Number + 4-Digit PIN
+  const handleCompleteOnboarding = (phone: string, _pin: string) => {
+    setUserPhone(phone);
     localStorage.setItem('kweze_onboarded', 'true');
     setIsOnboarded(true);
-    showNotice('Welcome Mama Aissatou! Your keyless Market Safe is ready.');
+    showNotice('Welcome Mama Aissatou! Your Market Safe is ready.');
   };
 
-  const handleRestartOnboarding = () => {
+  const handleReplayOnboarding = () => {
     localStorage.removeItem('kweze_onboarded');
     setIsOnboarded(false);
   };
 
-  // Payment completed via Voice AI
+  // Step 3: Lock Refundable Safety Deposit
+  const handleLockSafetyDeposit = () => {
+    invokeSorobanContract('deposit_security_bond', {
+      circleId: selectedCircle.id,
+      member: userKeypair.publicKey,
+      amountUsdc: 81.97,
+    });
+    setUserBondLocked(true);
+    const bondTx: Transaction = {
+      id: `tx_bond_${Date.now()}`,
+      title: 'Safety Deposit Locked',
+      subtitle: `Refundable at end of ${selectedCircle.name}`,
+      amount: -50000,
+      currency: 'CFA',
+      usdcAmount: 81.97,
+      type: 'bond',
+      isCredit: false,
+      date: 'Just Now',
+      iconType: 'bond',
+      status: 'confirmed',
+    };
+    setTransactions((prev) => [bondTx, ...prev]);
+    speakLocalAudio('Your safety deposit is locked. You get it back at the end of the cycle.', selectedDialect);
+    showNotice('🔒 50,000 CFA safety deposit locked! Returned to Wave after Round 10.');
+  };
+
+  // Step 5 (Voice): Pay weekly contribution
   const handlePaymentSuccess = async (amount: number, circleName: string) => {
     const quote = getStellarAnchorQuote(amount, 'XOF', 'Wave');
     invokeSorobanContract('contribute_round', {
@@ -116,7 +148,7 @@ export function App() {
     const newTx: Transaction = {
       id: `tx_${Date.now()}`,
       title: 'Wave Mobile Money',
-      subtitle: `Weekly Share • ${circleName}`,
+      subtitle: `Weekly Share • ${circleName} (Round ${selectedCircle.currentRound})`,
       amount: -amount,
       currency: 'CFA',
       usdcAmount: quote.usdcAmount,
@@ -128,8 +160,6 @@ export function App() {
     };
 
     setTransactions((prev) => [newTx, ...prev]);
-
-    // Update user's payment status ring in the active circle
     setCircles((prev) =>
       prev.map((c) =>
         c.id === selectedCircle.id
@@ -142,11 +172,11 @@ export function App() {
           : c
       )
     );
-
-    showNotice(`✅ ${amount.toLocaleString()} CFA paid via Wave! Safe receipt saved.`);
+    setAdminReminder(null);
+    showNotice(`✅ ${amount.toLocaleString()} CFA paid via Wave! Your ring is now Green.`);
   };
 
-  // Ramp Complete (Wave, Orange Money, OPay, MoneyGram)
+  // Step 5 (Tap Ramp): Wave / Orange Money / OPay / MoneyGram Cash In & Out
   const handleRampComplete = async (amount: number, rail: string, isDeposit: boolean) => {
     const railMap = rail.toLowerCase();
     const mappedRail = railMap.includes('orange')
@@ -166,9 +196,9 @@ export function App() {
 
     const newTx: Transaction = {
       id: `tx_${Date.now()}`,
-      title: `${mappedRail} ${isDeposit ? 'Deposit' : 'Cash Out'}`,
+      title: `${mappedRail} ${isDeposit ? 'Payment' : 'Cash Out'}`,
       subtitle: isDeposit
-        ? 'Added to Protected Savings'
+        ? `Round ${selectedCircle.currentRound} • ${selectedCircle.name}`
         : 'Sent straight to your mobile wallet',
       amount: isDeposit ? amount : -amount,
       currency: 'CFA',
@@ -187,23 +217,39 @@ export function App() {
     };
 
     setTransactions((prev) => [newTx, ...prev]);
+    if (isDeposit) {
+      setCircles((prev) =>
+        prev.map((c) =>
+          c.id === selectedCircle.id
+            ? {
+                ...c,
+                members: c.members.map((m) =>
+                  m.id === 'm1' ? { ...m, status: 'paid' as const } : m
+                ),
+              }
+            : c
+        )
+      );
+      setAdminReminder(null);
+    }
     setUserBalanceCFA((prev) => (isDeposit ? prev + amount : Math.max(0, prev - amount)));
 
     showNotice(
-      `✅ ${mappedRail} ${isDeposit ? 'Top Up' : 'Cash Out'} of ${amount.toLocaleString()} CFA settled!`
+      `✅ ${mappedRail} ${isDeposit ? 'Payment' : 'Cash Out'} of ${amount.toLocaleString()} CFA settled!`
     );
   };
 
-  // Cowrie Pick Handler
+  // Step 4: Fair Cowrie Pick
   const handlePickCowrie = (cowrieId: number) => {
     const picked = cowries.find((c) => c.id === cowrieId);
     const assignedWeek = picked?.assignedWeek || 4;
-    const updated = cowries.map((c) =>
-      c.id === cowrieId
-        ? { ...c, isRevealed: true, pickedBy: 'Mama Aissatou (You)' }
-        : c
+    setCowries((prev) =>
+      prev.map((c) =>
+        c.id === cowrieId
+          ? { ...c, isRevealed: true, pickedBy: 'Mama Aissatou (You)' }
+          : c
+      )
     );
-    setCowries(updated);
     setCircles((prev) =>
       prev.map((c) =>
         c.id === selectedCircle.id
@@ -219,7 +265,7 @@ export function App() {
     showNotice(`🐚 Shell #${cowrieId} opened! Your payout turn is Week ${assignedWeek}.`);
   };
 
-  // Slot Swap Handler
+  // Step 7: Peer-to-Peer Turn Swap
   const handleConfirmSwap = (targetName: string, targetWeek: number, bonusCFA: number) => {
     const oldWeek = userMember.turnWeek;
     setCircles((prev) =>
@@ -243,11 +289,177 @@ export function App() {
     );
   };
 
+  // Admin Action 1: Approve Pending Guild Applicant
+  const handleApproveApplicant = (applicantId: string) => {
+    const applicant = applicants.find((a) => a.id === applicantId);
+    if (!applicant) return;
+    setApplicants((prev) => prev.filter((a) => a.id !== applicantId));
+    setCircles((prev) =>
+      prev.map((c, idx) =>
+        idx === 0
+          ? {
+              ...c,
+              members: [
+                ...c.members,
+                {
+                  id: applicant.id,
+                  name: applicant.name,
+                  avatar: applicant.avatar,
+                  accountCode: 'GD...NEW',
+                  phoneOrHandle: applicant.phone,
+                  status: 'pending',
+                  turnWeek: c.members.length + 1,
+                  hasWon: false,
+                  securityBondLocked: false,
+                  guarantorName: applicant.vouchedBy,
+                  reputationScore: 90,
+                },
+              ],
+            }
+          : c
+      )
+    );
+  };
+
+  // Admin Action 2: Assign Guarantor Co-Signer
+  const handleAssignGuarantor = (memberId: string, guarantorName: string) => {
+    setCircles((prev) =>
+      prev.map((c, idx) =>
+        idx === 0
+          ? {
+              ...c,
+              members: c.members.map((m) =>
+                m.id === memberId ? { ...m, guarantorName } : m
+              ),
+            }
+          : c
+      )
+    );
+  };
+
+  // Admin Action 3: Disburse Current Round Pot (Step 6 70/30 Rule + Step 8 Completion Refund)
+  const handleDisburseCurrentRound = () => {
+    const c = circles[0];
+    if (c.status === 'completed') return;
+
+    const current = c.currentRound;
+    const winner = c.members.find((m) => m.turnWeek === current) || c.members[0];
+    const isEarly = current <= 3;
+    const liquidPayout = isEarly ? Math.round(c.totalPot * 0.7) : c.totalPot;
+    const retained = isEarly ? c.totalPot - liquidPayout : 0;
+
+    invokeSorobanContract('disburse_payout', {
+      circleId: c.id,
+      round: current,
+      winner: winner.name,
+      liquidCFA: liquidPayout,
+      retainedCFA: retained,
+    });
+
+    const payoutTx: Transaction = {
+      id: `tx_payout_${Date.now()}`,
+      title: `Round ${current} Pot Payout`,
+      subtitle: isEarly
+        ? `70% (${liquidPayout.toLocaleString()} CFA) to ${winner.name} via Wave • 30% Held Safely`
+        : `100% (${liquidPayout.toLocaleString()} CFA) to ${winner.name} via Wave`,
+      amount: liquidPayout,
+      currency: 'CFA',
+      usdcAmount: Number((liquidPayout / 610).toFixed(2)),
+      type: 'payout',
+      isCredit: true,
+      date: 'Just Now',
+      iconType: 'wave',
+      status: 'confirmed',
+    };
+
+    const nextRound = current + 1;
+    const isCycleNowDone = nextRound > c.totalRounds;
+
+    if (winner.id === 'm1') {
+      setUserBalanceCFA((prev) => prev + liquidPayout);
+    }
+
+    if (isCycleNowDone) {
+      // Step 8: Refund Safety Deposit + Trust Score 100
+      const refundTx: Transaction = {
+        id: `tx_refund_${Date.now() + 1}`,
+        title: 'Safety Deposit Refunded',
+        subtitle: 'Cycle completed 10/10! Returned to Wave',
+        amount: 50000,
+        currency: 'CFA',
+        usdcAmount: 81.97,
+        type: 'bond',
+        isCredit: true,
+        date: 'Just Now',
+        iconType: 'bond',
+        status: 'confirmed',
+      };
+      setTransactions((prev) => [refundTx, payoutTx, ...prev]);
+      setUserBalanceCFA((prev) => prev + 50000);
+      setUserTrustScore(100);
+      setCirclesDone((prev) => prev + 1);
+      speakLocalAudio(
+        'Congratulations Mama! Circle completed with 100% honesty. Your trust score is now 100.',
+        selectedDialect
+      );
+    } else {
+      setTransactions((prev) => [payoutTx, ...prev]);
+    }
+
+    setCircles((prev) =>
+      prev.map((circleItem, idx) => {
+        if (idx !== 0) return circleItem;
+        return {
+          ...circleItem,
+          currentRound: isCycleNowDone ? circleItem.totalRounds : nextRound,
+          status: isCycleNowDone ? 'completed' : 'active',
+          members: circleItem.members.map((m) => {
+            if (m.id === winner.id) {
+              return { ...m, hasWon: true, status: 'paid' as const };
+            }
+            if (!isCycleNowDone && m.turnWeek === nextRound) {
+              return { ...m, status: 'winner' as const };
+            }
+            return {
+              ...m,
+              status: isCycleNowDone
+                ? ('paid' as const)
+                : m.turnWeek >= 8
+                ? ('guarantor' as const)
+                : ('pending' as const),
+            };
+          }),
+        };
+      })
+    );
+  };
+
+  const handleResetCycle = () => {
+    setCircles(INITIAL_CIRCLES);
+    setTransactions(INITIAL_TRANSACTIONS);
+    setCowries(INITIAL_COWRIES);
+    setApplicants(INITIAL_APPLICANTS);
+    setUserBalanceCFA(450000);
+    setUserBondLocked(true);
+    setUserTrustScore(98);
+    setCirclesDone(14);
+    setAdminReminder(null);
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#111A14]">
-      {/* Main View Router */}
       {pageView === 'admin' ? (
-        <AdminDashboardView onBackToApp={() => setPageView('app')} />
+        <AdminDashboardView
+          circles={circles}
+          applicants={applicants}
+          transactions={transactions}
+          onApproveApplicant={handleApproveApplicant}
+          onAssignGuarantor={handleAssignGuarantor}
+          onSendReminder={(msg) => setAdminReminder(msg)}
+          onDisburseCurrentRound={handleDisburseCurrentRound}
+          onResetCycle={handleResetCycle}
+          onBackToApp={() => setPageView('app')}
+        />
       ) : pageView === 'landing' ? (
         <LandingPage
           onApplyNow={() => setPageView('app')}
@@ -261,9 +473,8 @@ export function App() {
           onChangeCurrency={setActiveCurrency}
         />
       ) : (
-        /* Mobile-First App View: Full-bleed on phones, clean centered phone shell on desktop */
         <div className="md:py-6 md:px-3 flex flex-col items-center bg-[#F6F7F0] min-h-screen">
-          {/* Desktop-only Reviewer / Mode Switcher Bar (hidden on mobile phones for zero clutter) */}
+          {/* Desktop-only Mode Switcher */}
           <div className="hidden md:flex w-full max-w-[420px] mb-3 items-center justify-between text-xs font-bold text-gray-600">
             <button
               onClick={() => setPageView('landing')}
@@ -288,7 +499,6 @@ export function App() {
           </div>
 
           <MobileFrame>
-            {/* Friendly Network Status Retry Banner if offline/slow */}
             {networkError && (
               <div className="mx-4 mt-2 bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold px-3.5 py-2 rounded-2xl flex items-center justify-between">
                 <span className="flex items-center space-x-1.5">
@@ -305,7 +515,6 @@ export function App() {
               </div>
             )}
 
-            {/* Real-time Friendly Notification Banner */}
             {bannerNotice && (
               <div className="sticky top-10 z-40 mx-4 mb-2 bg-forest-900 text-lime-neon text-xs font-bold px-4 py-2.5 rounded-2xl shadow-card flex items-center justify-between border border-lime-neon/30 animate-in fade-in duration-200">
                 <span>{bannerNotice}</span>
@@ -318,7 +527,6 @@ export function App() {
               </div>
             )}
 
-            {/* View Routing inside Mobile App */}
             {!isOnboarded ? (
               <OnboardingView
                 onComplete={handleCompleteOnboarding}
@@ -333,6 +541,12 @@ export function App() {
                     selectedCircle={selectedCircle}
                     totalBalanceCFA={userBalanceCFA}
                     userTurnWeek={userMember.turnWeek}
+                    userPaidCurrentRound={userPaidCurrentRound}
+                    userBondLocked={userBondLocked}
+                    adminReminder={adminReminder}
+                    selectedDialect={selectedDialect}
+                    onDismissReminder={() => setAdminReminder(null)}
+                    onLockSafetyDeposit={handleLockSafetyDeposit}
                     onSelectCircle={(c) => setSelectedCircleId(c.id)}
                     onOpenVoice={() => setIsVoiceOpen(true)}
                     onOpenRamp={(mode) => {
@@ -375,12 +589,14 @@ export function App() {
                   <ProfileView
                     selectedDialect={selectedDialect}
                     onSelectDialect={setSelectedDialect}
-                    onReplayWelcome={handleRestartOnboarding}
+                    trustScore={userTrustScore}
+                    circlesDone={circlesDone}
+                    userPhone={userPhone}
+                    onReplayWelcome={handleReplayOnboarding}
                     onOpenAdmin={() => setPageView('admin')}
                   />
                 )}
 
-                {/* Bottom Nav Bar with Floating Voice Button */}
                 <BottomNavBar
                   activeTab={activeTab}
                   onSelectTab={setActiveTab}

@@ -1,4 +1,4 @@
-import { Circle, Transaction, CowrieToken } from '../types';
+import { Circle, Transaction, CowrieToken, GuildApplicant } from '../types';
 
 export const INITIAL_MEMBERS = [
   {
@@ -7,10 +7,12 @@ export const INITIAL_MEMBERS = [
     avatar: 'https://images.unsplash.com/photo-1589156280159-27698a70f29e?w=150&auto=format&fit=crop&q=80',
     accountCode: 'GD3K...AFR1',
     phoneOrHandle: '+221 77 452 8901',
-    status: 'paid' as const,
+    status: 'pending' as const, // Due today so user can pay & see Pending -> Paid green ring!
     turnWeek: 4,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
+    guarantorName: 'Ousmane Fall',
     reputationScore: 98,
   },
   {
@@ -23,6 +25,8 @@ export const INITIAL_MEMBERS = [
     turnWeek: 1,
     hasWon: true,
     securityBondLocked: true,
+    retainedBufferCFA: 50000,
+    guarantorName: 'Mariama Diallo',
     reputationScore: 95,
   },
   {
@@ -35,6 +39,8 @@ export const INITIAL_MEMBERS = [
     turnWeek: 2,
     hasWon: true,
     securityBondLocked: true,
+    retainedBufferCFA: 100000,
+    guarantorName: 'Ousmane Fall',
     reputationScore: 94,
   },
   {
@@ -45,8 +51,10 @@ export const INITIAL_MEMBERS = [
     phoneOrHandle: '+221 77 821 0033',
     status: 'winner' as const, // This week's scheduled recipient
     turnWeek: 3,
-    hasWon: true,
+    hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
+    guarantorName: 'Babatunde Adeleke',
     reputationScore: 92,
   },
   {
@@ -59,6 +67,7 @@ export const INITIAL_MEMBERS = [
     turnWeek: 5,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 96,
   },
   {
@@ -71,6 +80,7 @@ export const INITIAL_MEMBERS = [
     turnWeek: 6,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 89,
   },
   {
@@ -83,6 +93,7 @@ export const INITIAL_MEMBERS = [
     turnWeek: 7,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 91,
   },
   {
@@ -95,6 +106,7 @@ export const INITIAL_MEMBERS = [
     turnWeek: 8,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 99,
   },
   {
@@ -107,6 +119,7 @@ export const INITIAL_MEMBERS = [
     turnWeek: 9,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 97,
   },
   {
@@ -119,7 +132,27 @@ export const INITIAL_MEMBERS = [
     turnWeek: 10,
     hasWon: false,
     securityBondLocked: true,
+    retainedBufferCFA: 0,
     reputationScore: 100,
+  },
+];
+
+export const INITIAL_APPLICANTS: GuildApplicant[] = [
+  {
+    id: 'app-1',
+    name: 'Ndèye Coumba Mbaye',
+    stall: 'Sandaga Textile Stall #24',
+    phone: '+221 77 519 4021',
+    avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=150&auto=format&fit=crop&q=80',
+    vouchedBy: 'Fatou Sène',
+  },
+  {
+    id: 'app-2',
+    name: 'Samba Gueye',
+    stall: 'HLM Tailoring Co-op',
+    phone: '+221 78 304 1190',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
+    vouchedBy: 'Cheikh Diop',
   },
 ];
 
@@ -230,23 +263,23 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   {
     id: 't1',
     title: 'Wave Mobile Money',
-    subtitle: 'Weekly Share • Sandaga Circle',
+    subtitle: 'Weekly Share • Sandaga Circle (Round 2)',
     amount: -50000,
     currency: 'CFA',
     usdcAmount: 81.97,
     type: 'contribution',
     isCredit: false,
-    date: 'Today, 09:14 AM',
+    date: 'Nov 11, 2026',
     iconType: 'wave',
     status: 'confirmed',
   },
   {
     id: 't2',
     title: 'Circle Payout (Round 2)',
-    subtitle: 'Sent to Orange Money • Cheikh Diop',
-    amount: 500000,
+    subtitle: '70% Sent to Orange Money • Cheikh Diop',
+    amount: 350000,
     currency: 'CFA',
-    usdcAmount: 819.67,
+    usdcAmount: 573.77,
     type: 'payout',
     isCredit: true,
     date: 'Nov 11, 2026',
@@ -281,8 +314,9 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
   },
 ];
 
+// Initial cowries start with 4 already picked by peers and #1..#6 remaining open so the user can experience picking ONCE!
 export const INITIAL_COWRIES: CowrieToken[] = [
-  { id: 1, assignedWeek: 4, pickedBy: 'Mama Aissatou (You)', isRevealed: true },
+  { id: 1, assignedWeek: 4, pickedBy: null, isRevealed: false },
   { id: 2, assignedWeek: 1, pickedBy: 'Fatou Sène', isRevealed: true },
   { id: 3, assignedWeek: 2, pickedBy: 'Cheikh Diop', isRevealed: true },
   { id: 4, assignedWeek: 3, pickedBy: 'Moussa Sow', isRevealed: true },

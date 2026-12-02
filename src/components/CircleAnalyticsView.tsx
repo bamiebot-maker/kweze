@@ -26,16 +26,16 @@ export const CircleAnalyticsView: React.FC<CircleAnalyticsViewProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<'activity' | 'schedule'>('activity');
 
-  const roundBars = Array.from({ length: 6 }, (_, i) => {
+  const roundBars = Array.from({ length: circle.totalRounds }, (_, i) => {
     const r = i + 1;
-    const isPast = r < circle.currentRound;
-    const isCurrent = r === circle.currentRound;
+    const isCompleted = circle.status === 'completed' || r < circle.currentRound;
+    const isCurrent = circle.status !== 'completed' && r === circle.currentRound;
     const isUser = r === userTurnWeek;
     return {
       round: r,
       label: `W${r}`,
-      height: isCurrent ? 'h-20' : isPast ? 'h-16' : isUser ? 'h-14' : 'h-10',
-      status: isCurrent ? 'current' : isPast ? 'completed' : isUser ? 'you' : 'upcoming',
+      height: isCurrent ? 'h-20' : isCompleted ? 'h-16' : isUser ? 'h-14' : 'h-10',
+      status: isCurrent ? 'current' : isCompleted ? 'completed' : isUser ? 'you' : 'upcoming',
     };
   });
 
@@ -73,7 +73,7 @@ export const CircleAnalyticsView: React.FC<CircleAnalyticsViewProps> = ({
               {circle.name}
             </h4>
             <span className="text-[11px] font-semibold text-forest-900/75">
-              Your payout is Week {userTurnWeek} • Next payday: {circle.nextPayoutDate}
+              Your payout: Week {userTurnWeek} • {circle.status === 'completed' ? 'All 10 Rounds Paid' : `Next: ${circle.nextPayoutDate}`}
             </span>
           </div>
 
@@ -81,7 +81,7 @@ export const CircleAnalyticsView: React.FC<CircleAnalyticsViewProps> = ({
             onClick={() => setViewMode(viewMode === 'activity' ? 'schedule' : 'activity')}
             className="bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full flex items-center space-x-1 border border-forest-900/10 text-forest-900 text-xs font-bold cursor-pointer"
           >
-            <span>Weekly</span>
+            <span>{circle.totalRounds} Wks</span>
             <ChevronDown className="w-3 h-3 text-forest-900" />
           </button>
         </div>
@@ -107,30 +107,30 @@ export const CircleAnalyticsView: React.FC<CircleAnalyticsViewProps> = ({
           </div>
         </div>
 
-        {/* Bar Chart */}
+        {/* Full 10-Week Bar Chart */}
         <div className="pt-2 pb-1">
-          <div className="flex items-end justify-between px-3 h-24">
+          <div className="flex items-end justify-between px-1 h-24 gap-1">
             {roundBars.map((bar) => (
-              <div key={bar.round} className="flex flex-col items-center space-y-1.5">
+              <div key={bar.round} className="flex-1 flex flex-col items-center space-y-1.5">
                 <div
-                  className={`w-7 rounded-full transition-all flex items-center justify-center ${
+                  className={`w-full max-w-[24px] rounded-full transition-all flex items-center justify-center ${
                     bar.status === 'completed'
                       ? 'bg-forest-900'
                       : bar.status === 'current'
                       ? 'bg-forest-900 ring-4 ring-forest-900/20'
                       : bar.status === 'you'
                       ? 'bg-teal-700'
-                      : 'bg-forest-900/30'
+                      : 'bg-forest-900/25'
                   } ${bar.height}`}
                 >
                   {bar.status === 'current' && (
                     <span className="w-1.5 h-1.5 bg-lime-neon rounded-full"></span>
                   )}
                   {bar.status === 'you' && (
-                    <span className="text-[8px] font-bold text-white">YOU</span>
+                    <span className="text-[7px] font-black text-white">YOU</span>
                   )}
                 </div>
-                <span className="text-[10px] font-extrabold text-forest-900/80">
+                <span className="text-[9px] font-extrabold text-forest-900/80">
                   {bar.label}
                 </span>
               </div>
@@ -276,16 +276,27 @@ export const CircleAnalyticsView: React.FC<CircleAnalyticsViewProps> = ({
                         ? 'Early Turn (70% Cash + 30% Held Safely)'
                         : 'Full 100% Pot Payout'}
                     </span>
+                    {m.guarantorName && (
+                      <span className="text-[10px] text-teal-700 font-semibold block">
+                        Co-Signer: {m.guarantorName}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <span
                   className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${
                     m.hasWon
                       ? 'bg-emerald-100 text-emerald-800'
+                      : m.turnWeek === circle.currentRound
+                      ? 'bg-[#D6F830] text-forest-900'
                       : 'bg-gray-100 text-gray-700'
                   }`}
                 >
-                  {m.hasWon ? 'Paid Out ✓' : 'Scheduled'}
+                  {m.hasWon
+                    ? 'Paid Out ✓'
+                    : m.turnWeek === circle.currentRound
+                    ? 'This Week'
+                    : 'Scheduled'}
                 </span>
               </div>
             ))}

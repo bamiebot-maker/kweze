@@ -5,6 +5,9 @@ import { Dialect } from '../types';
 interface ProfileViewProps {
   selectedDialect: Dialect;
   onSelectDialect: (dialect: Dialect) => void;
+  trustScore?: number;
+  circlesDone?: number;
+  userPhone?: string;
   onReplayWelcome?: () => void;
   onOpenAdmin?: () => void;
 }
@@ -12,6 +15,9 @@ interface ProfileViewProps {
 export const ProfileView: React.FC<ProfileViewProps> = ({
   selectedDialect,
   onSelectDialect,
+  trustScore = 98,
+  circlesDone = 14,
+  userPhone = '+221 77 452 8901',
   onReplayWelcome,
   onOpenAdmin,
 }) => {
@@ -47,17 +53,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </p>
 
         <div className="mt-2.5 px-3 py-1 bg-emerald-50 rounded-full text-[11px] font-bold text-emerald-800 border border-emerald-200">
-          ✓ Verified Guild Member • +221 77 452 8901
+          ✓ Verified Guild Member • {userPhone}
         </div>
 
         {/* Community Trust Score */}
         <div className="w-full grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-gray-100">
           <div className="text-center">
-            <span className="text-xs font-extrabold text-forest-800 block">98/100</span>
+            <span className="text-xs font-extrabold text-forest-800 block">{trustScore}/100</span>
             <span className="text-[10px] text-gray-500">Trust Score</span>
           </div>
           <div className="text-center border-x border-gray-100">
-            <span className="text-xs font-extrabold text-forest-800 block">14</span>
+            <span className="text-xs font-extrabold text-forest-800 block">{circlesDone}</span>
             <span className="text-[10px] text-gray-500">Circles Done</span>
           </div>
           <div className="text-center">
