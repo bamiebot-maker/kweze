@@ -157,7 +157,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
             onClick={() => (onOpenCreateCircle ? onOpenCreateCircle() : onOpenRamp('deposit'))}
             aria-label="Start a new circle"
             title="Start a new savings circle"
-            className="flex-shrink-0 w-12 h-[170px] rounded-3xl border-2 border-dashed border-gray-300 hover:border-forest-700 bg-white/60 flex items-center justify-center text-gray-500 hover:text-forest-800 transition-colors cursor-pointer"
+            className="flex-shrink-0 w-12 h-[186px] rounded-3xl border-2 border-dashed border-gray-300 hover:border-forest-700 bg-white/60 flex items-center justify-center text-gray-500 hover:text-forest-800 transition-colors cursor-pointer"
           >
             <Plus className="w-5 h-5" />
           </button>
@@ -165,7 +165,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
           {/* Card 1: Active Circle Card (Soft Mint Teal) */}
           <div
             onClick={onOpenAnalytics}
-            className="flex-shrink-0 w-[252px] sm:w-[275px] h-[168px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[258px] sm:w-[278px] h-[186px] rounded-3xl bg-[#AEE6E6] p-4 flex flex-col justify-between shadow-card relative overflow-hidden cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="absolute -top-10 -right-10 w-36 h-36 bg-white/20 rounded-full blur-xl pointer-events-none"></div>
 
@@ -227,7 +227,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
               if (second) onSelectCircle(second);
               onOpenRamp('deposit');
             }}
-            className="flex-shrink-0 w-[252px] sm:w-[275px] h-[168px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
+            className="flex-shrink-0 w-[258px] sm:w-[278px] h-[186px] rounded-3xl bg-forest-800 p-4 flex flex-col justify-between shadow-card relative overflow-hidden text-white cursor-pointer hover:scale-[1.01] transition-transform"
           >
             <div className="flex items-start justify-between">
               <span className="text-xs font-bold text-lime-neon uppercase tracking-wide">

@@ -86,16 +86,16 @@ export const FooterSection: React.FC<FooterSectionProps> = ({ onOpenInspector, o
         </div>
 
         {/* Bottom row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-medium">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left text-xs text-gray-500 font-medium gap-3">
           <p>© 2026 Kweze Protocol. Built on Stellar &amp; Soroban. Open-source FOSS.</p>
-          <div className="flex items-center space-x-4 mt-4 sm:mt-0">
-            <span>Non-Custodial</span>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-2.5 gap-y-1 text-[11px]">
+            <span className="whitespace-nowrap">Non-Custodial</span>
             <span>•</span>
-            <span>Soroban WASM</span>
+            <span className="whitespace-nowrap">Soroban WASM</span>
             <span>•</span>
-            <span>4-Sec Finality</span>
+            <span className="whitespace-nowrap">4-Sec Finality</span>
             <span>•</span>
-            <span>0.00001 XLM Fees</span>
+            <span className="whitespace-nowrap">0.00001 XLM Fees</span>
           </div>
         </div>
       </div>

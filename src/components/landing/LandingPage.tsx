@@ -1,5 +1,4 @@
 import React from 'react';
-import { TopBanner } from './TopBanner';
 import { Navbar } from './Navbar';
 import { HeroSection } from './HeroSection';
 import { CirclesDirectorySection } from './CirclesDirectorySection';
@@ -29,10 +28,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 }) => {
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#111A14] flex flex-col font-sans selection:bg-[#D6F830] selection:text-[#0C231E] scroll-smooth">
-      {/* 1. Top Announcement Bar */}
-      <TopBanner onLearnMore={onApplyNow} />
-
-      {/* 2. Main Navbar with Public Links Only */}
+      {/* 1. Main Navbar with Public Links Only */}
       <Navbar
         onApplyNow={onApplyNow}
         activeCurrency={activeCurrency}
